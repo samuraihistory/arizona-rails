@@ -2,27 +2,39 @@ extends SceneTree
 ## Validates every JSON file under res://data. Exit code 1 on any error.
 ## Usage: godot --headless --path . -s tools/validate_data.gd
 
+var _errors := 0
+
 
 func _init() -> void:
-	var errors := 0
-	errors += _check_dir("res://data/routes", func(d): return RouteBuilder.validate(d))
-	print("validate_data: %s" % ("OK" if errors == 0 else "%d error(s)" % errors))
-	quit(1 if errors > 0 else 0)
+	var locos := _check_dir("res://data/locomotives", func(d): return LocoSpec.validate(d))
+	var routes := _check_dir("res://data/routes", func(d): return RouteBuilder.validate(d))
+	for path in routes:
+		var loco: String = routes[path].get("locomotive", "")
+		if loco != "" and not locos.values().any(func(l): return l.get("id") == loco):
+			_fail(path, "locomotive '%s' not found in data/locomotives" % loco)
+	print("validate_data: %s" % ("OK" if _errors == 0 else "%d error(s)" % _errors))
+	quit(1 if _errors > 0 else 0)
 
 
-func _check_dir(dir_path: String, validator: Callable) -> int:
-	var errors := 0
+func _fail(path: String, msg: String) -> void:
+	printerr("%s: %s" % [path, msg])
+	_errors += 1
+
+
+## Returns {path: parsed dict} for every valid-JSON object in the folder.
+func _check_dir(dir_path: String, validator: Callable) -> Dictionary:
+	var out := {}
 	for f in DirAccess.get_files_at(dir_path):
 		if not f.ends_with(".json"):
 			continue
 		var path := dir_path.path_join(f)
-		var text := FileAccess.get_file_as_string(path)
-		var data = JSON.parse_string(text)
+		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if typeof(data) != TYPE_DICTIONARY:
-			printerr("%s: not a JSON object" % path)
-			errors += 1
+			_fail(path, "not a JSON object")
 			continue
+		out[path] = data
+		if data.get("id", "") != f.get_basename():
+			_fail(path, "id '%s' does not match file name" % data.get("id", ""))
 		for e in validator.call(data):
-			printerr("%s: %s" % [path, e])
-			errors += 1
-	return errors
+			_fail(path, e)
+	return out

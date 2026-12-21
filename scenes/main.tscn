@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/world/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/world/track.gd" id="2_track"]
 [ext_resource type="Script" path="res://src/world/train.gd" id="3_train"]
 [ext_resource type="Script" path="res://src/ui/cab_hud.gd" id="4_cab"]
+[ext_resource type="Script" path="res://src/world/placeholder_terrain.gd" id="5_terrain"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.29, 0.5, 0.78, 1)
@@ -27,13 +28,6 @@ fog_light_color = Color(0.78, 0.76, 0.72, 1)
 fog_density = 0.00025
 fog_sky_affect = 0.15
 
-[sub_resource type="PlaneMesh" id="ground_mesh"]
-size = Vector2(8000, 8000)
-
-[sub_resource type="StandardMaterial3D" id="ground_mat"]
-albedo_color = Color(0.55, 0.4, 0.28, 1)
-roughness = 1.0
-
 [sub_resource type="BoxMesh" id="body_mesh"]
 size = Vector3(3.0, 3.6, 18.0)
 
@@ -41,15 +35,6 @@ size = Vector3(3.0, 3.6, 18.0)
 albedo_color = Color(0.878, 0.541, 0.29, 1)
 metallic = 0.3
 roughness = 0.5
-
-[sub_resource type="StyleBoxFlat" id="hud_box"]
-bg_color = Color(0.17, 0.12, 0.09, 0.85)
-border_width_top = 2
-border_color = Color(0.878, 0.541, 0.29, 1)
-content_margin_left = 16.0
-content_margin_right = 16.0
-content_margin_top = 8.0
-content_margin_bottom = 8.0
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -66,9 +51,7 @@ shadow_enabled = true
 directional_shadow_max_distance = 200.0
 
 [node name="Terrain" type="MeshInstance3D" parent="World"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 600, -0.05, -1500)
-mesh = SubResource("ground_mesh")
-surface_material_override/0 = SubResource("ground_mat")
+script = ExtResource("5_terrain")
 
 [node name="Track" type="Path3D" parent="World"]
 script = ExtResource("2_track")
@@ -97,19 +80,3 @@ far = 4000.0
 
 [node name="Cab" type="CanvasLayer" parent="."]
 script = ExtResource("4_cab")
-
-[node name="Panel" type="PanelContainer" parent="Cab"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -48.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/panel = SubResource("hud_box")
-
-[node name="Readout" type="Label" parent="Cab/Panel"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.937, 0.89, 0.8, 1)
-theme_override_font_sizes/font_size = 22
-text = "--"

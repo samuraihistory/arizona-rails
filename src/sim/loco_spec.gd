@@ -1,0 +1,47 @@
+class_name LocoSpec
+extends RefCounted
+## Locomotive and consist numbers in SI units, read from data/locomotives/*.json.
+
+const T_TO_KG := 1000.0
+const MPH_TO_MPS := 0.44704
+
+var id := ""
+var mass_kg := 0.0
+var max_tractive_n := 0.0
+var power_w := 0.0
+var max_speed_mps := 0.0
+var power_notches := 5
+var brake_notches := 8
+var service_brake_mps2 := 1.0
+var emergency_brake_mps2 := 1.3
+var rolling_resistance := 0.002
+var aero_drag := 8.0
+
+
+static func from_dict(d: Dictionary) -> LocoSpec:
+	var s := LocoSpec.new()
+	s.id = d.get("id", "")
+	s.mass_kg = (float(d["mass_t"]) + float(d.get("consist_mass_t", 0))) * T_TO_KG
+	s.max_tractive_n = float(d["max_tractive_effort_kn"]) * 1000.0
+	s.power_w = float(d["power_kw"]) * 1000.0
+	s.max_speed_mps = float(d["max_speed_mph"]) * MPH_TO_MPS
+	s.power_notches = int(d["power_notches"])
+	s.brake_notches = int(d["brake_notches"])
+	s.service_brake_mps2 = float(d["max_service_brake_mps2"])
+	s.emergency_brake_mps2 = float(d["emergency_brake_mps2"])
+	s.rolling_resistance = float(d.get("rolling_resistance", 0.002))
+	s.aero_drag = float(d.get("aero_drag_n_per_mps2", 8.0))
+	return s
+
+
+static func validate(d: Dictionary) -> PackedStringArray:
+	var errors := PackedStringArray()
+	for key in ["id", "name", "kind", "mass_t", "max_tractive_effort_kn", "power_kw", "max_speed_mph",
+			"power_notches", "brake_notches", "max_service_brake_mps2", "emergency_brake_mps2"]:
+		if not d.has(key):
+			errors.append("missing '%s'" % key)
+	for key in ["mass_t", "max_tractive_effort_kn", "power_kw", "max_speed_mph",
+			"power_notches", "brake_notches", "max_service_brake_mps2", "emergency_brake_mps2"]:
+		if d.has(key) and (typeof(d[key]) not in [TYPE_INT, TYPE_FLOAT] or float(d[key]) <= 0.0):
+			errors.append("'%s' must be a positive number" % key)
+	return errors

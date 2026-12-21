@@ -5,7 +5,28 @@ signal route_loaded(route: Dictionary)
 
 const DATA_DIR := "res://data"
 
+## Keyboard controls. Arrow keys or W/S move the one-handle controller.
+const KEYS := {
+	"handle_up": [KEY_UP, KEY_W],        # toward power (B8 → … → N → P5)
+	"handle_down": [KEY_DOWN, KEY_S],    # toward brake
+	"emergency": [KEY_SPACE],
+	"neutral": [KEY_N],
+	"reverser_forward": [KEY_E],
+	"reverser_back": [KEY_Q],
+	"toggle_camera": [KEY_C],
+}
+
 var current_route: Dictionary = {}
+
+
+func _ready() -> void:
+	for action in KEYS:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for key in KEYS[action]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = key
+			InputMap.action_add_event(action, ev)
 
 
 func load_json(path: String) -> Variant:
@@ -30,3 +51,14 @@ func load_route(id: String) -> Dictionary:
 	current_route = route
 	route_loaded.emit(route)
 	return route
+
+
+func load_locomotive(id: String) -> LocoSpec:
+	var d = load_json("%s/locomotives/%s.json" % [DATA_DIR, id])
+	if typeof(d) != TYPE_DICTIONARY:
+		return null
+	var errors := LocoSpec.validate(d)
+	if not errors.is_empty():
+		push_error("Locomotive %s: %s" % [id, ", ".join(errors)])
+		return null
+	return LocoSpec.from_dict(d)

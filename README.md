@@ -2,7 +2,9 @@
 
 A Godot 4 game about driving trains on Arizona's copper-mining railroads through different eras, and learning the history along the way. Made for classroom and public play in a browser.
 
-**Status:** Milestone 1 done: a placeholder train runs along a made-up test track in the browser, seen from the cab. See `DESIGN.md` for the plan and `CLAUDE.md` for project rules.
+**Status:** Milestone 2 done: drive a placeholder train on a made-up test track with gentle grades, in the browser. One-handle controller (EB, B8–B1, N, P1–P5), reverser, and a cab dashboard. See `DESIGN.md` for the plan and `CLAUDE.md` for project rules.
+
+**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera.
 
 ## Run
 
@@ -10,7 +12,7 @@ Needs Godot 4.8 (GL Compatibility renderer) and, for the browser build, its sing
 
 ```
 godot --headless --path . --import       # first time, builds the class cache
-godot --path .                            # play (C switches cab/chase camera)
+godot --path .                            # play
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 godot --headless --path . -s tools/validate_data.gd
 godot --headless --path . --export-release "Web" build/web/index.html

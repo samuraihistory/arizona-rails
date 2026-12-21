@@ -1,12 +1,144 @@
 extends CanvasLayer
-## Milestone 1 placeholder HUD: speed and distance. Full cab dashboard in Milestone 2.
+## Cab dashboard: analog speedometer, one-handle notch strip, and readouts.
+## Built in code so it stays easy to read and diff.
 
 const MPS_TO_MPH := 2.236936
 const M_TO_MI := 0.000621371
 
-@onready var readout: Label = $Panel/Readout
+const UMBER := Color("2b1f17")
+const PANEL := Color(0.17, 0.12, 0.09, 0.92)
+const PARCHMENT := Color("efe3cc")
+const COPPER := Color("e08a4a")
+const VERDIGRIS := Color("4fa391")
+const EMERGENCY := Color("c8473a")
+
+var _speedo: Speedometer
+var _notch_labels: Dictionary = {}   # handle int -> Label
+var _readouts: Dictionary = {}       # key -> Label
+var _built_for := ""
+var _shown_handle := 999
 
 
-func show_state(s: float, v: float, length: float) -> void:
-	readout.text = "%3d mph     %.2f / %.2f mi     [C] camera" % [
-		roundi(v * MPS_TO_MPH), s * M_TO_MI, length * M_TO_MI]
+func _ready() -> void:
+	var bar := PanelContainer.new()
+	bar.anchor_left = 0.0
+	bar.anchor_right = 1.0
+	bar.anchor_top = 1.0
+	bar.anchor_bottom = 1.0
+	bar.offset_top = -170
+	var style := StyleBoxFlat.new()
+	style.bg_color = PANEL
+	style.border_width_top = 3
+	style.border_color = COPPER
+	style.content_margin_left = 16
+	style.content_margin_right = 16
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	bar.add_theme_stylebox_override("panel", style)
+	add_child(bar)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 28)
+	bar.add_child(row)
+
+	_speedo = Speedometer.new()
+	_speedo.custom_minimum_size = Vector2(150, 150)
+	row.add_child(_speedo)
+
+	var mid := VBoxContainer.new()
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.alignment = BoxContainer.ALIGNMENT_CENTER
+	mid.add_theme_constant_override("separation", 10)
+	row.add_child(mid)
+	mid.add_child(_caption("CONTROLLER"))
+	var strip := HBoxContainer.new()
+	strip.name = "NotchStrip"
+	strip.add_theme_constant_override("separation", 4)
+	mid.add_child(strip)
+	mid.add_child(_caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   C camera", 13))
+
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 2)
+	row.add_child(grid)
+	for key in ["REVERSER", "GRADE", "LIMIT", "DISTANCE", "TIME"]:
+		grid.add_child(_caption(key))
+		var value := _value("--")
+		grid.add_child(value)
+		_readouts[key] = value
+
+
+func _caption(text: String, size := 14) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_color_override("font_color", PARCHMENT.darkened(0.35))
+	l.add_theme_font_size_override("font_size", size)
+	return l
+
+
+func _value(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_color_override("font_color", PARCHMENT)
+	l.add_theme_font_size_override("font_size", 20)
+	return l
+
+
+func _build_strip(sim: TrainSim) -> void:
+	var strip: HBoxContainer = find_child("NotchStrip", true, false)
+	for c in strip.get_children():
+		c.queue_free()
+	_notch_labels.clear()
+	for n in range(sim.min_handle(), sim.spec.power_notches + 1):
+		var l := Label.new()
+		l.text = sim.label_for(n)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.custom_minimum_size = Vector2(38, 40)
+		l.add_theme_font_size_override("font_size", 16)
+		strip.add_child(l)
+		_notch_labels[n] = l
+	_built_for = sim.spec.id
+	_shown_handle = 999
+
+
+func _notch_color(sim: TrainSim, n: int) -> Color:
+	if n == sim.min_handle():
+		return EMERGENCY
+	if n < 0:
+		return COPPER
+	if n == 0:
+		return PARCHMENT
+	return VERDIGRIS
+
+
+func show_state(sim: TrainSim) -> void:
+	if _built_for != sim.spec.id:
+		_build_strip(sim)
+	_speedo.mph = absf(sim.v) * MPS_TO_MPH
+	if sim.handle != _shown_handle:
+		_style_strip(sim)
+	_readouts["REVERSER"].text = ["R", "N", "F"][sim.reverser + 1]
+	# Grade as the driver sees it: + is uphill in the direction the reverser points.
+	var facing := -1.0 if sim.reverser < 0 else 1.0
+	_readouts["GRADE"].text = "%+.1f%%" % (sim.profile.grade(sim.s) * 100.0 * facing)
+	_readouts["LIMIT"].text = "—"
+	_readouts["DISTANCE"].text = "%.2f / %.2f mi" % [sim.s * M_TO_MI, sim.profile.length * M_TO_MI]
+	var t := int(sim.time)
+	_readouts["TIME"].text = "%02d:%02d:%02d" % [t / 3600, (t / 60) % 60, t % 60]
+
+
+func _style_strip(sim: TrainSim) -> void:
+	_shown_handle = sim.handle
+	for n in _notch_labels:
+		var l: Label = _notch_labels[n]
+		var col := _notch_color(sim, n)
+		var on: bool = n == sim.handle
+		var box := StyleBoxFlat.new()
+		box.bg_color = col if on else UMBER
+		box.border_color = col
+		box.set_border_width_all(2 if on else 1)
+		box.set_corner_radius_all(3)
+		l.add_theme_stylebox_override("normal", box)
+		l.add_theme_color_override("font_color", UMBER if on else col.darkened(0.15))

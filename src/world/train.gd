@@ -1,36 +1,56 @@
 class_name Train
 extends Node3D
-## Places a placeholder locomotive body on the track at the sim's position `s`.
-## Holds the cab camera (driver's eye) and a chase camera.
+## Places the placeholder locomotive body on the track at the sim's position `s`,
+## reads the driver's controls, and holds the cab and chase cameras.
 
-signal position_changed(s: float, v: float)
-
-const CAB_EYE := Vector3(-0.6, 3.3, -7.2)   ## left-hand driver seat, near the front
-const CRUISE_MPS := 40.0 / 3.6
+signal state_changed(sim: TrainSim)
 
 var track: Track
-var motion: TrainMotion
+var sim: TrainSim
 
 @onready var cab_camera: Camera3D = $CabCamera
 @onready var chase_camera: Camera3D = $ChaseCamera
 
 
-func setup(p_track: Track) -> void:
+func setup(p_track: Track, spec: LocoSpec) -> void:
 	track = p_track
-	motion = TrainMotion.new(track.length(), 0.0, CRUISE_MPS)
+	sim = TrainSim.new(spec, TrackProfile.from_curve(track.curve), 20.0)
+	sim.set_handle(-spec.brake_notches)   # start stopped with full service brake, like a real cab
 	_place()
 
 
 func _physics_process(delta: float) -> void:
-	if motion == null:
+	if sim == null:
 		return
-	if motion.advance(delta) > 0:
+	if sim.advance(delta) > 0:
 		_place()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if sim == null or event.is_echo():
+		return
+	if event.is_action_pressed("handle_up"):
+		sim.set_handle(sim.handle + 1)
+	elif event.is_action_pressed("handle_down"):
+		sim.set_handle(sim.handle - 1)
+	elif event.is_action_pressed("emergency"):
+		sim.set_handle(sim.min_handle())
+	elif event.is_action_pressed("neutral"):
+		sim.set_handle(0)
+	elif event.is_action_pressed("reverser_forward"):
+		sim.set_reverser(sim.reverser + 1)
+	elif event.is_action_pressed("reverser_back"):
+		sim.set_reverser(sim.reverser - 1)
+	elif event.is_action_pressed("toggle_camera"):
+		toggle_camera()
+	else:
+		return
+	state_changed.emit(sim)
+
+
 func _place() -> void:
-	global_transform = track.global_transform * track.frame_at(motion.s)
-	position_changed.emit(motion.s, motion.v)
+	global_transform = track.global_transform * track.frame_at(sim.s)
+	state_changed.emit(sim)
 
 
 func toggle_camera() -> void:

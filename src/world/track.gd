@@ -18,7 +18,9 @@ func build(route: Dictionary) -> void:
 	curve = RouteBuilder.build_curve(route["points"])
 	for c in get_children():
 		c.queue_free()
-	_add_ribbon("Ballast", -BALLAST_W * 0.5, BALLAST_W * 0.5, 0.02, ballast_color)
+	_add_ribbon("Ballast", -BALLAST_W * 0.5, BALLAST_W * 0.5, 0.02, 0.02, ballast_color)
+	_add_ribbon("ShoulderLeft", -BALLAST_W * 0.5 - 1.2, -BALLAST_W * 0.5, -0.6, 0.02, ballast_color.darkened(0.15))
+	_add_ribbon("ShoulderRight", BALLAST_W * 0.5, BALLAST_W * 0.5 + 1.2, 0.02, -0.6, ballast_color.darkened(0.15))
 	var half := GAUGE * 0.5
 	_add_box_strip("RailLeft", -half, RAIL_W, RAIL_H, 0.2, rail_color, 0.6)
 	_add_box_strip("RailRight", half, RAIL_W, RAIL_H, 0.2, rail_color, 0.6)
@@ -52,19 +54,18 @@ func _mat(color: Color, metallic := 0.0) -> StandardMaterial3D:
 	return m
 
 
-## Flat strip between two lateral offsets, raised by y.
-func _add_ribbon(node_name: String, left: float, right: float, y: float, color: Color) -> void:
+## Strip between two lateral offsets, each edge at its own height.
+func _add_ribbon(node_name: String, left: float, right: float, y_left: float, y_right: float, color: Color) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var frames := _samples()
 	for i in frames.size() - 1:
 		var a := frames[i]
 		var b := frames[i + 1]
-		var a_l := a * Vector3(left, y, 0)
-		var a_r := a * Vector3(right, y, 0)
-		var b_l := b * Vector3(left, y, 0)
-		var b_r := b * Vector3(right, y, 0)
-		st.set_normal(Vector3.UP)
+		var a_l := a * Vector3(left, y_left, 0)
+		var a_r := a * Vector3(right, y_right, 0)
+		var b_l := b * Vector3(left, y_left, 0)
+		var b_r := b * Vector3(right, y_right, 0)
 		st.add_vertex(a_l); st.add_vertex(b_l); st.add_vertex(a_r)
 		st.add_vertex(a_r); st.add_vertex(b_l); st.add_vertex(b_r)
 	st.generate_normals()

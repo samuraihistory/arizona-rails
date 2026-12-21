@@ -1,0 +1,18 @@
+{
+  "id": "placeholder_diesel",
+  "name": "Placeholder diesel",
+  "placeholder": true,
+  "note": "Made-up round numbers for testing driving feel. Not any real locomotive. Replace with a researched locomotive per era.",
+  "kind": "diesel",
+  "mass_t": 110,
+  "consist_mass_t": 160,
+  "max_tractive_effort_kn": 250,
+  "power_kw": 1500,
+  "max_speed_mph": 60,
+  "power_notches": 5,
+  "brake_notches": 8,
+  "max_service_brake_mps2": 1.0,
+  "emergency_brake_mps2": 1.3,
+  "rolling_resistance": 0.002,
+  "aero_drag_n_per_mps2": 8.0
+}
