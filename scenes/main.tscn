@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/world/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/world/track.gd" id="2_track"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://src/ui/cab_hud.gd" id="4_cab"]
 [ext_resource type="Script" path="res://src/world/placeholder_terrain.gd" id="5_terrain"]
 [ext_resource type="Script" path="res://src/world/terrain.gd" id="6_real_terrain"]
+[ext_resource type="Script" path="res://src/world/lineside.gd" id="7_lineside"]
+[ext_resource type="Script" path="res://src/ui/stop_card.gd" id="8_stop_card"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.29, 0.5, 0.78, 1)
@@ -80,7 +82,13 @@ transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 4, 9, 30)
 fov = 60.0
 far = 9000.0
 
+[node name="Lineside" type="Node3D" parent="World"]
+script = ExtResource("7_lineside")
+
 [node name="HistoryZones" type="Node3D" parent="World"]
 
 [node name="Cab" type="CanvasLayer" parent="."]
 script = ExtResource("4_cab")
+
+[node name="StopCard" type="CanvasLayer" parent="."]
+script = ExtResource("8_stop_card")

@@ -14,6 +14,7 @@ const KEYS := {
 	"reverser_forward": [KEY_E],
 	"reverser_back": [KEY_Q],
 	"toggle_camera": [KEY_C],
+	"autopilot": [KEY_P],
 }
 
 var current_route: Dictionary = {}
@@ -64,6 +65,17 @@ func load_terrain(id: String) -> Dictionary:
 		return {}
 	current_terrain = d
 	return d
+
+
+func load_timetable(id: String) -> Timetable:
+	var d = load_json("%s/timetables/%s.json" % [DATA_DIR, id])
+	if typeof(d) != TYPE_DICTIONARY:
+		return null
+	var errors := Timetable.validate(d)
+	if not errors.is_empty():
+		push_error("Timetable %s: %s" % [id, ", ".join(errors)])
+		return null
+	return Timetable.from_dict(d)
 
 
 func load_locomotive(id: String) -> LocoSpec:

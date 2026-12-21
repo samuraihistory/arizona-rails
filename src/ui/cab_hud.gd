@@ -16,6 +16,8 @@ var _speedo: Speedometer
 var _notch_labels: Dictionary = {}   # handle int -> Label
 var _readouts: Dictionary = {}       # key -> Label
 var datum_m := 0.0                   # added to track heights to give real elevation
+var timetable: Timetable
+var monitor: RunMonitor
 var _built_for := ""
 var _shown_handle := 999
 
@@ -56,14 +58,14 @@ func _ready() -> void:
 	strip.name = "NotchStrip"
 	strip.add_theme_constant_override("separation", 4)
 	mid.add_child(strip)
-	mid.add_child(_caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   C camera", 13))
+	mid.add_child(_caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   C camera   P autopilot", 13))
 
 	var grid := GridContainer.new()
-	grid.columns = 2
+	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 2)
 	row.add_child(grid)
-	for key in ["REVERSER", "GRADE", "LIMIT", "ELEVATION", "DISTANCE", "TIME"]:
+	for key in ["LIMIT", "NEXT", "REVERSER", "TO STOP", "GRADE", "DUE", "ELEVATION", "TIME"]:
 		grid.add_child(_caption(key))
 		var value := _value("--")
 		grid.add_child(value)
@@ -124,11 +126,33 @@ func show_state(sim: TrainSim) -> void:
 	# Grade as the driver sees it: + is uphill in the direction the reverser points.
 	var facing := -1.0 if sim.reverser < 0 else 1.0
 	_readouts["GRADE"].text = "%+.1f%%" % (sim.profile.grade(sim.s) * 100.0 * facing)
-	_readouts["LIMIT"].text = "—"
 	_readouts["ELEVATION"].text = "%d ft" % roundi((sim.profile.elevation(sim.s) + datum_m) * 3.28084)
-	_readouts["DISTANCE"].text = "%.2f / %.2f mi" % [sim.s * M_TO_MI, sim.profile.length * M_TO_MI]
-	var t := int(sim.time)
-	_readouts["TIME"].text = "%02d:%02d:%02d" % [t / 3600, (t / 60) % 60, t % 60]
+	if timetable == null:
+		_readouts["LIMIT"].text = "—"
+		_readouts["TIME"].text = Timetable.format_time(sim.time)
+		return
+	var limit := timetable.limit_at(sim.s)
+	_readouts["LIMIT"].text = "%d mph" % roundi(limit * MPS_TO_MPH)
+	var over := absf(sim.v) > limit + 0.45
+	_readouts["LIMIT"].add_theme_color_override("font_color", EMERGENCY if over else PARCHMENT)
+	_speedo.limit_mph = limit * MPS_TO_MPH
+	_readouts["TIME"].text = Timetable.format_time(timetable.clock(sim.time))
+	var stop := monitor.next_stop() if monitor else {}
+	if stop.is_empty():
+		_readouts["NEXT"].text = "End of run"
+		_readouts["TO STOP"].text = "—"
+		_readouts["DUE"].text = "—"
+		return
+	_readouts["NEXT"].text = _short(stop["name"])
+	var d: float = stop["s"] - sim.s
+	var ft := d * 3.28084
+	_readouts["TO STOP"].text = ("%d ft" % roundi(ft)) if absf(ft) < 2000.0 else ("%.2f mi" % (d * M_TO_MI))
+	_readouts["DUE"].text = Timetable.format_time(stop["arrive"])
+
+
+func _short(name: String) -> String:
+	var i := name.find(" (")
+	return name.substr(0, i) if i > 0 else name
 
 
 func _style_strip(sim: TrainSim) -> void:

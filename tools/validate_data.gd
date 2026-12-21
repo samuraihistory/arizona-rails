@@ -9,6 +9,11 @@ func _init() -> void:
 	var locos := _check_dir("res://data/locomotives", func(d): return LocoSpec.validate(d))
 	var terrains := _check_dir("res://data/terrain", func(d): return TerrainInfo.validate(d))
 	var routes := _check_dir("res://data/routes", func(d): return RouteBuilder.validate(d))
+	var timetables := _check_dir("res://data/timetables", func(d): return Timetable.validate(d))
+	for path in timetables:
+		var r: String = timetables[path].get("route", "")
+		if not routes.values().any(func(x): return x.get("id") == r):
+			_fail(path, "route '%s' not found in data/routes" % r)
 	for path in routes:
 		var loco: String = routes[path].get("locomotive", "")
 		if loco != "" and not locos.values().any(func(l): return l.get("id") == loco):

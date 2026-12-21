@@ -14,6 +14,11 @@ var mph := 0.0:
 	set(value):
 		mph = value
 		queue_redraw()
+var limit_mph := -1.0:      ## draws a red mark at the current speed limit; < 0 hides it
+	set(value):
+		if absf(value - limit_mph) > 0.01:
+			limit_mph = value
+			queue_redraw()
 
 
 func _draw() -> void:
@@ -34,6 +39,10 @@ func _draw() -> void:
 			var tsize := font.get_string_size(label, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
 			draw_string(font, c + dir * (r - 26.0) - Vector2(tsize.x * 0.5, -fs * 0.35), label,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+	if limit_mph >= 0.0:
+		var la := deg_to_rad(START_DEG + SWEEP_DEG * clampf(limit_mph, 0.0, max_mph) / max_mph)
+		var ld := Vector2(cos(la), sin(la))
+		draw_line(c + ld * (r - 16.0), c + ld * (r - 1.0), Color("c8473a"), 5.0, true)
 	var a := deg_to_rad(START_DEG + SWEEP_DEG * clampf(mph, 0.0, max_mph) / max_mph)
 	draw_line(c, c + Vector2(cos(a), sin(a)) * (r - 14.0), accent, 3.0, true)
 	draw_circle(c, 5.0, accent)

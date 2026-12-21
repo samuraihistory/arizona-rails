@@ -1,4 +1,4 @@
-# Arizona Rails: Copper Country — Design Document (v0.4)
+# Arizona Rails: Copper Country — Design Document (v0.5)
 
 ## 1. Concept
 Drive trains across Arizona through different eras of its history. Driving is the hook; the history is the point. Each era changes the locomotive, the landscape, the people you meet, and the story you learn. The player earns understanding, not just points.
@@ -45,6 +45,9 @@ Route stored as control points (x, elevation, z) in `data/routes/`. Built into a
 
 ### 4.2 Train physics (1D, pure functions)
 State: `s`, `v`, throttle notch, brake notch. Each notch maps to a fraction of tractive effort or brake force, set per locomotive. Forces: tractive effort curve (per locomotive), rolling resistance, grade resistance (mass × g × grade), curve resistance (simple), braking. Integrate at fixed timestep. Per-locomotive data: mass, power or tractive effort curve, max speed, brake strength, consist weight. Needs unit tests (hill climbing, stopping distance, determinism).
+
+### 4.2a Timetables and scoring
+`data/timetables/<id>.json`: route id, start clock, stops (name, stop-mark `s`, arrive/depart times), default limit and speed-limit zones. `RunMonitor` (pure, tested) counts a stop once the train has moved and then stands still within 60 m of the mark for a second. Each stop is scored out of 100: position 50 (full within 1 ft, none beyond 30 ft), time 30 (none beyond 90 s off), driving 20 (−2 per second over the limit, −10 per emergency brake). Passing a stop is a miss. `AutoDriver` keeps a timetable automatically; it proves timetables are achievable (a test) and doubles as a demo/autopilot. Curve limits can be suggested by `tools/curve_speed_limits.py` (comfort rule from curve radius). These numbers are gameplay tuning.
 
 ### 4.3 Steam vs diesel
 Same sim, different locomotive definitions. Steam adds simple boiler pressure, water, and coal. Diesel is simpler. Keep the steam model approachable, not a full simulation.

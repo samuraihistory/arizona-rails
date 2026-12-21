@@ -14,6 +14,8 @@ const G := 9.81
 const CURVE_K := 0.6        ## curve resistance = m g K / radius (simple, rough)
 const STOP_EPS := 0.01      ## m/s treated as stopped
 
+signal stepped(sim: TrainSim)   ## after every fixed step (for RunMonitor and the like)
+
 var spec: LocoSpec
 var profile: TrackProfile
 var s := 0.0
@@ -103,6 +105,7 @@ func step() -> void:
 		s = clampf(s, 0.0, profile.length)
 		v = 0.0
 	time += FIXED_DT
+	stepped.emit(self)
 
 
 ## Feed real frame time; runs as many fixed steps as fit. Returns steps run.
