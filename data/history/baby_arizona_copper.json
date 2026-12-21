@@ -35,6 +35,7 @@
   }
  ],
  "verified": false,
- "needs_check": "Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), \"widened and extended the railroads,\" and the 1921 sale to Phelps Dodge. The office building's date is not checked. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1882, Edinburgh and the 1921 sale to Phelps Dodge are in the University of Arizona finding aid; 1882 also in TJMHC and Wikipedia. Sources differ on the path: the Daily Star says the Lesinskys sold to Frank L. Underwood of Kansas City, who sold to the Scottish company; Arizona Highways says the company took over in 1883. Wording now covers both; pick one. 'Built a line to Lordsburg' was not supported: the finding aid says the company owned the A&NM Railway; Arizona Highways says it widened the Lordsburg line in 1901. New smelter: cliftonaz.com gives 1913. SAH Archipedia page refused to load (403).",
- "review_flag": false
+ "needs_check": "Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), \"widened and extended the railroads,\" and the 1921 sale to Phelps Dodge. The office building's date is not checked.",
+ "review_flag": false,
+ "precheck": "1882, Edinburgh and the 1921 sale to Phelps Dodge are in the University of Arizona finding aid; 1882 also in TJMHC and Wikipedia. Sources differ on the path: the Daily Star says the Lesinskys sold to Frank L. Underwood of Kansas City, who sold to the Scottish company; Arizona Highways says the company took over in 1883. Wording now covers both; pick one. 'Built a line to Lordsburg' was not supported: the finding aid says the company owned the A&NM Railway; Arizona Highways says it widened the Lordsburg line in 1901. New smelter: cliftonaz.com gives 1913. SAH Archipedia page refused to load (403)."
 }

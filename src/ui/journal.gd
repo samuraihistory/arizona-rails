@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Field journal: every history entry found so far, with full sources.
 ## J opens and closes it; the game pauses while it is open.
 
-const BG := Color(0.11, 0.08, 0.06, 0.96)
+const BG := Color(0.11, 0.08, 0.06, 1.0)   # opaque: nothing from the cab shows through
 const PAPER := Color("efe3cc")
 const INK := Color("2b1f17")
 const COPPER := Color("e08a4a")

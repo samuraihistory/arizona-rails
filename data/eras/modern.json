@@ -25,8 +25,10 @@
   "ui_secondary": "#4fa391",
   "ui_paper": "#efe3cc",
   "ui_dark": "#2b1f17",
-  "sky_top": "#4a80c7",
-  "fog": "#c7c2b8"
+  "sky_top": "#8eacc4",
+  "fog": "#d9b18a",
+  "sky_horizon": "#efd4b4",
+  "sky_mid": "#d8b98c"
  },
  "scenery_set": "morenci_modern",
  "ui_skin": "default",

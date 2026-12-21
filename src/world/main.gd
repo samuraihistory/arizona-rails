@@ -21,12 +21,14 @@ extends Node3D
 var quality := QualityManager.new()
 var captions := Captions.new()
 var perf := PerfOverlay.new()
+var vignette := CabVignette.new()
 
 
 func _ready() -> void:
 	quality.main = self
 	add_child(quality)
 	add_child(captions)
+	add_child(vignette)
 	perf.quality = quality
 	add_child(perf)
 	var dev := _dev_args()
@@ -82,6 +84,7 @@ func _load_era(era_id: String, start_s: float) -> void:
 	train.state_changed.connect(cab.show_state)
 	train.setup(track, spec, timetable, start_s)
 	train.audio.caption.connect(captions.say)
+	vignette.camera = train.cab_camera
 	quality.start(Game.settings.quality)
 	lineside.build(track, timetable)
 	cab.timetable = timetable
@@ -144,8 +147,12 @@ func _apply_palette(p: Dictionary) -> void:
 	var env := environment.environment
 	if p.has("fog"):
 		env.fog_light_color = Color(p["fog"])
-	if p.has("sky_top") and env.sky and env.sky.sky_material is ProceduralSkyMaterial:
-		env.sky.sky_material.sky_top_color = Color(p["sky_top"])
+	if env.sky and env.sky.sky_material is ShaderMaterial:
+		var sky: ShaderMaterial = env.sky.sky_material
+		for key in ["sky_top:top_color", "sky_mid:mid_color", "sky_horizon:horizon_color", "ground_bounce:ground_color"]:
+			var kv: PackedStringArray = key.split(":")
+			if p.has(kv[0]):
+				sky.set_shader_parameter(kv[1], Color(p[kv[0]]))
 
 
 ## Developer options, for testing and screenshots:

@@ -6,9 +6,10 @@ const START_DEG := 135.0
 const SWEEP_DEG := 270.0
 
 @export var max_mph := 70.0
-@export var face := Color("2b1f17")
-@export var ink := Color("efe3cc")
-@export var accent := Color("e08a4a")
+@export var face := Color("1a120d")      ## espresso dial
+@export var ink := Color("efe3cc")       ## numbers
+@export var accent := Color("c86428")    ## copper ring and ticks
+@export var needle := Color("fff3e0")    ## bright needle
 
 var mph := 0.0:
 	set(value):
@@ -32,7 +33,7 @@ func _draw() -> void:
 		var ang := deg_to_rad(START_DEG + SWEEP_DEG * mark / max_mph)
 		var dir := Vector2(cos(ang), sin(ang))
 		var major := mark % step == 0
-		draw_line(c + dir * (r - (12.0 if major else 6.0)), c + dir * (r - 2.0), ink, 2.0 if major else 1.0, true)
+		draw_line(c + dir * (r - (12.0 if major else 6.0)), c + dir * (r - 2.0), accent, 2.5 if major else 1.5, true)
 		if major:
 			var label := str(mark)
 			var fs := int(r * 0.16)
@@ -44,8 +45,9 @@ func _draw() -> void:
 		var ld := Vector2(cos(la), sin(la))
 		draw_line(c + ld * (r - 16.0), c + ld * (r - 1.0), Color("e86a58"), 5.0, true)
 	var a := deg_to_rad(START_DEG + SWEEP_DEG * clampf(mph, 0.0, max_mph) / max_mph)
-	draw_line(c, c + Vector2(cos(a), sin(a)) * (r - 14.0), accent, 3.0, true)
-	draw_circle(c, 5.0, accent)
+	draw_line(c, c + Vector2(cos(a), sin(a)) * (r - 14.0), needle, 3.0, true)
+	draw_circle(c, 6.0, accent)
+	draw_circle(c, 3.0, needle)
 	var big := str(roundi(mph))
 	var bfs := int(r * 0.32)
 	var bsize := font.get_string_size(big, HORIZONTAL_ALIGNMENT_CENTER, -1, bfs)

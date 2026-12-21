@@ -23,14 +23,16 @@
   "loops_deportations_1917"
  ],
  "palette": {
-  "sky_top": "#5a88c4",
-  "fog": "#cbbfa8"
+  "sky_top": "#93aec2",
+  "fog": "#dbb38c",
+  "sky_horizon": "#f0d5b5",
+  "sky_mid": "#dabb8e"
  },
  "scenery_set": "",
  "ui_skin": "default",
  "music": {
   "path": "res://assets/music/un_desert.ogg",
-  "title": "Un d\u00e9sert",
+  "title": "Un désert",
   "author": "Komiku",
   "license": "CC0",
   "url": "https://opengameart.org/node/82247"

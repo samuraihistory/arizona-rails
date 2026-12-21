@@ -10,6 +10,9 @@ const ACCENT := Color("e08a4a")
 const FRAME := Color("1e1d1c")
 const TRUCK := Color("2c2a28")
 const WINDOW := Color("10161a")
+## Cab interior, seen from the driver's seat: weathered iron with worn, lighter edges.
+const IRON := Color("3d3530")
+const IRON_EDGE := Color("7a6656")
 const RAIL_Y := 0.0
 
 
@@ -35,20 +38,21 @@ static func hood_unit(length := 18.0, open_cab := false) -> ArrayMesh:
 	_box(st, Vector3(0, 1.08, -half + 0.12), Vector3(3.0, 0.5, 0.25), ACCENT)                # front pilot
 	_box(st, Vector3(0, 1.08, half - 0.12), Vector3(3.0, 0.5, 0.25), ACCENT)                 # rear pilot
 	var cab_front := -half + 2.6
-	_box(st, Vector3(0, 2.1, -half + 1.4), Vector3(2.0, 1.35, 2.4), BODY)                    # short hood
 	if open_cab:
-		var interior := Color("3a3f3c")
+		# The lead unit as the driver sees it: short hood and cab frame in weathered iron.
+		_iron(st, Vector3(0, 2.1, -half + 1.4), Vector3(2.0, 1.35, 2.4))                    # short hood
 		var cz := cab_front + 1.25
-		_box(st, Vector3(0, 2.17, cab_front + 0.05), Vector3(3.0, 1.45, 0.1), BODY)          # front wall below windows
+		_iron(st, Vector3(0, 2.17, cab_front + 0.05), Vector3(3.0, 1.45, 0.1))              # front wall below windows
 		for side in [-1.0, 1.0]:
-			_box(st, Vector3(side * 1.45, 2.17, cz), Vector3(0.1, 1.45, 2.5), BODY)            # side walls below windows
-			_box(st, Vector3(side * 1.42, 3.5, cab_front + 0.08), Vector3(0.16, 1.2, 0.16), FRAME)  # front corner posts
-			_box(st, Vector3(side * 1.42, 3.5, cab_front + 2.42), Vector3(0.16, 1.2, 0.16), FRAME)  # rear corner posts
-		_box(st, Vector3(0, 3.5, cab_front + 0.08), Vector3(0.12, 1.2, 0.12), FRAME)          # center window post
-		_box(st, Vector3(0, 2.75, cab_front + 2.45), Vector3(3.0, 2.65, 0.1), interior)       # rear wall
-		_box(st, Vector3(0, 4.12, cz), Vector3(3.05, 0.12, 2.6), interior)                    # roof
-		_box(st, Vector3(0.65, 2.75, cab_front + 0.45), Vector3(1.1, 0.25, 0.5), FRAME)       # control stand
+			_iron(st, Vector3(side * 1.45, 2.17, cz), Vector3(0.1, 1.45, 2.5))                # side walls below windows
+			_iron(st, Vector3(side * 1.42, 3.5, cab_front + 0.08), Vector3(0.16, 1.2, 0.16))  # front corner posts
+			_iron(st, Vector3(side * 1.42, 3.5, cab_front + 2.42), Vector3(0.16, 1.2, 0.16))  # rear corner posts
+		_iron(st, Vector3(0, 3.5, cab_front + 0.08), Vector3(0.12, 1.2, 0.12))              # center window post
+		_box(st, Vector3(0, 2.75, cab_front + 2.45), Vector3(3.0, 2.65, 0.1), IRON.darkened(0.2))  # rear wall
+		_box(st, Vector3(0, 4.12, cz), Vector3(3.05, 0.12, 2.6), IRON.darkened(0.25))       # roof
+		_iron(st, Vector3(0.65, 2.75, cab_front + 0.45), Vector3(1.1, 0.25, 0.5))           # control stand
 	else:
+		_box(st, Vector3(0, 2.1, -half + 1.4), Vector3(2.0, 1.35, 2.4), BODY)                    # short hood
 		_box(st, Vector3(0, 2.75, cab_front + 1.25), Vector3(3.0, 2.65, 2.5), BODY)              # cab
 		_box(st, Vector3(0, 4.12, cab_front + 1.25), Vector3(3.05, 0.1, 2.6), BODY.darkened(0.2))  # cab roof
 		_box(st, Vector3(0, 3.35, cab_front - 0.01), Vector3(2.6, 0.75, 0.04), WINDOW)           # front windows
@@ -96,6 +100,22 @@ static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector
 		st.set_color(col)
 		st.set_normal(n)
 		st.add_vertex(v)
+
+
+## Iron cab part with thin highlight strips on its long edges (worn paint catching light).
+static func _iron(st: SurfaceTool, center: Vector3, size: Vector3) -> void:
+	_box(st, center, size, IRON)
+	var e := 0.018
+	var h := size / 2.0
+	if size.y >= size.x and size.y >= size.z:          # vertical post: highlight vertical edges
+		for sx in [-1.0, 1.0]:
+			for sz in [-1.0, 1.0]:
+				_box(st, center + Vector3(sx * (h.x - e * 0.4), 0, sz * (h.z - e * 0.4)), Vector3(e, size.y, e), IRON_EDGE)
+	else:                                               # panel: highlight the top edges
+		for sz in [-1.0, 1.0]:
+			_box(st, center + Vector3(0, h.y - e * 0.4, sz * (h.z - e * 0.4)), Vector3(size.x, e, e), IRON_EDGE)
+		for sx in [-1.0, 1.0]:
+			_box(st, center + Vector3(sx * (h.x - e * 0.4), h.y - e * 0.4, 0), Vector3(e, e, size.z), IRON_EDGE)
 
 
 static func _box(st: SurfaceTool, center: Vector3, size: Vector3, col: Color) -> void:
@@ -174,13 +194,13 @@ static func steam_2_8_0(length := 17.0, gauge := 0.914, open_cab := false) -> Ar
 	var cab_front := front + 8.2
 	var cab_len := 2.3
 	if open_cab:
-		_box(st, Vector3(0, 1.75, cab_front + 0.05), Vector3(2.3, 1.3, 0.1), black)          # front wall, low
+		_iron(st, Vector3(0, 1.75, cab_front + 0.05), Vector3(2.3, 1.3, 0.1))               # front wall, low
 		for side in [-1.0, 1.0]:
-			_box(st, Vector3(side * 1.12, 1.75, cab_front + cab_len / 2.0), Vector3(0.08, 1.3, cab_len), black)
-			_box(st, Vector3(side * 1.1, 2.85, cab_front + 0.06), Vector3(0.12, 0.95, 0.12), FRAME)
-			_box(st, Vector3(side * 1.1, 2.85, cab_front + cab_len - 0.06), Vector3(0.12, 0.95, 0.12), FRAME)
-		_box(st, Vector3(0, 3.38, cab_front + cab_len / 2.0), Vector3(2.5, 0.1, cab_len + 0.3), Color("2a2622"))
-		_box(st, Vector3(0, 2.0, cab_front + 0.35), Vector3(1.3, 0.9, 0.5), Color("3b3632"))     # backhead
+			_iron(st, Vector3(side * 1.12, 1.75, cab_front + cab_len / 2.0), Vector3(0.08, 1.3, cab_len))
+			_iron(st, Vector3(side * 1.1, 2.85, cab_front + 0.06), Vector3(0.12, 0.95, 0.12))
+			_iron(st, Vector3(side * 1.1, 2.85, cab_front + cab_len - 0.06), Vector3(0.12, 0.95, 0.12))
+		_box(st, Vector3(0, 3.38, cab_front + cab_len / 2.0), Vector3(2.5, 0.1, cab_len + 0.3), IRON.darkened(0.25))
+		_iron(st, Vector3(0, 2.0, cab_front + 0.35), Vector3(1.3, 0.9, 0.5))                 # backhead
 		_box(st, Vector3(0.45, 2.55, cab_front + 0.2), Vector3(0.22, 0.22, 0.08), Color("c8b27a"))  # gauge
 	else:
 		_box(st, Vector3(0, 2.25, cab_front + cab_len / 2.0), Vector3(2.3, 2.3, cab_len), black)
@@ -250,19 +270,22 @@ static func steam_tank_0_4_0(length := 5.0, gauge := 0.508, open_cab := false) -
 		_box(st, Vector3(side * 0.55, 0.62, front + 0.75), Vector3(0.22, 0.3, 0.55), Color("2b2b2a"))
 	_cylinder_z(st, Vector3(0, 1.05, front + 1.75), 0.36, 2.6, black, 14)
 	_cylinder_z(st, Vector3(0, 1.05, front + 0.4), 0.38, 0.4, Color("2b2b2a"), 14)
-	_box(st, Vector3(0, 1.3, front + 1.9), Vector3(0.95, 0.45, 1.9), Color("2a2f2a"))   # saddle tank
+	if open_cab:
+		_iron(st, Vector3(0, 1.3, front + 1.9), Vector3(0.95, 0.45, 1.9))                    # saddle tank, seen from the cab
+	else:
+		_box(st, Vector3(0, 1.3, front + 1.9), Vector3(0.95, 0.45, 1.9), Color("2a2f2a"))   # saddle tank
 	_cylinder_y(st, Vector3(0, 1.4, front + 0.45), 0.12, 0.75, Color("2b2b2a"), 10)       # stack
 	_cylinder_y(st, Vector3(0, 1.55, front + 2.3), 0.15, 0.2, black, 10)                  # dome
 	var cab_front := front + 3.15
 	var cab_len := length - 3.35
 	if open_cab:
-		_box(st, Vector3(0, 0.95, cab_front + 0.03), Vector3(1.2, 0.6, 0.06), black)
+		_iron(st, Vector3(0, 0.95, cab_front + 0.03), Vector3(1.2, 0.6, 0.06))
 		for side in [-1.0, 1.0]:
-			_box(st, Vector3(side * 0.58, 0.95, cab_front + cab_len / 2.0), Vector3(0.05, 0.6, cab_len), black)
+			_iron(st, Vector3(side * 0.58, 0.95, cab_front + cab_len / 2.0), Vector3(0.05, 0.6, cab_len))
 			for z in [cab_front + 0.04, cab_front + cab_len - 0.04]:
-				_box(st, Vector3(side * 0.57, 1.8, z), Vector3(0.07, 1.1, 0.07), FRAME)
-		_box(st, Vector3(0, 2.38, cab_front + cab_len / 2.0), Vector3(1.35, 0.06, cab_len + 0.2), Color("2a2622"))
-		_box(st, Vector3(0, 1.0, cab_front + 0.2), Vector3(0.6, 0.5, 0.3), Color("3b3632"))
+				_iron(st, Vector3(side * 0.57, 1.8, z), Vector3(0.07, 1.1, 0.07))
+		_box(st, Vector3(0, 2.38, cab_front + cab_len / 2.0), Vector3(1.35, 0.06, cab_len + 0.2), IRON.darkened(0.25))
+		_iron(st, Vector3(0, 1.0, cab_front + 0.2), Vector3(0.6, 0.5, 0.3))
 	else:
 		_box(st, Vector3(0, 1.5, cab_front + cab_len / 2.0), Vector3(1.2, 1.7, cab_len), black)
 		_box(st, Vector3(0, 2.38, cab_front + cab_len / 2.0), Vector3(1.35, 0.06, cab_len + 0.2), Color("2a2622"))

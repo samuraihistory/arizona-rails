@@ -42,6 +42,10 @@ func apply(preset: String) -> void:
 	sun.shadow_enabled = p["shadows"]
 	for cam in main.get_tree().get_nodes_in_group("game_cameras"):
 		cam.far = p["far_m"]
+	# Haze thickens toward the far plane, so the edge of the world fades out.
+	var env: Environment = main.get_node("World/Environment").environment
+	env.fog_depth_end = p["far_m"] * 0.92
+	env.fog_depth_begin = p["far_m"] * 0.08
 	var terrain: Terrain = main.get_node("World/Terrain")
 	terrain.set_lod_distance(p["terrain_lod_m"])
 	var scenery: Node3D = main.get_node("World/Scenery")

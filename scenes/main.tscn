@@ -13,13 +13,10 @@
 [ext_resource type="Script" path="res://src/ui/journal.gd" id="11_journal"]
 [ext_resource type="Script" path="res://src/world/scenery.gd" id="12_scenery"]
 [ext_resource type="Script" path="res://src/ui/approach_panel.gd" id="13_approach"]
+[ext_resource type="Shader" path="res://src/world/shaders/desert_sky.gdshader" id="14_sky"]
 
-[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
-sky_top_color = Color(0.29, 0.5, 0.78, 1)
-sky_horizon_color = Color(0.78, 0.8, 0.82, 1)
-ground_bottom_color = Color(0.36, 0.28, 0.21, 1)
-ground_horizon_color = Color(0.7, 0.62, 0.52, 1)
-sun_angle_max = 20.0
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("14_sky")
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("sky_mat")
@@ -28,13 +25,19 @@ sky_material = SubResource("sky_mat")
 background_mode = 2
 sky = SubResource("sky")
 ambient_light_source = 3
-ambient_light_sky_contribution = 0.6
+ambient_light_sky_contribution = 1.0
 ambient_light_energy = 0.6
 tonemap_mode = 3
 fog_enabled = true
-fog_light_color = Color(0.78, 0.76, 0.72, 1)
-fog_density = 0.00012
-fog_sky_affect = 0.15
+fog_mode = 1
+fog_light_color = Color(0.87, 0.72, 0.57, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.15
+fog_density = 1.0
+fog_depth_curve = 1.6
+fog_depth_begin = 600.0
+fog_depth_end = 8000.0
+fog_sky_affect = 0.2
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -46,7 +49,8 @@ environment = SubResource("env")
 
 [node name="Sun" type="DirectionalLight3D" parent="World"]
 transform = Transform3D(0.8192, -0.4056, 0.4056, 0.0000, 0.7071, 0.7071, -0.5736, -0.5792, 0.5792, 0, 100, 0)
-light_energy = 1.2
+light_color = Color(1, 0.87, 0.7, 1)
+light_energy = 1.1
 shadow_enabled = true
 directional_shadow_max_distance = 200.0
 

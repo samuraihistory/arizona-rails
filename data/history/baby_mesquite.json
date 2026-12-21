@@ -30,6 +30,7 @@
   }
  ],
  "verified": false,
- "needs_check": "\"Changed the land\" is a general statement: find a source on how much wood was cut and its effect on the land. \"Later, coal and coke came in by rail\" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Mesquite charcoal is in the Daily Star. Arizona Highways says burros and mules packed ore (not wood), so 'wood and ore' became 'ore'. Removed 'later, coal and coke came in by rail' because no source given says it. 'Changed the land around the camp' has no source yet: needs one or should be cut.",
- "review_flag": false
+ "needs_check": "\"Changed the land\" is a general statement: find a source on how much wood was cut and its effect on the land. \"Later, coal and coke came in by rail\" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek.",
+ "review_flag": false,
+ "precheck": "Mesquite charcoal is in the Daily Star. Arizona Highways says burros and mules packed ore (not wood), so 'wood and ore' became 'ore'. Removed 'later, coal and coke came in by rail' because no source given says it. 'Changed the land around the camp' has no source yet: needs one or should be cut."
 }

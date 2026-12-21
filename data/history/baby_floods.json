@@ -24,6 +24,7 @@
   }
  ],
  "verified": false,
- "needs_check": "Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. \"More than once\" needs at least two dated events. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Read both sources. USGS report (Hjalmarson, 1990): summer thunderstorms cause flash floods; 1891 flood twisted the railroad's rails; June 9, 1903 tailings dam broke, at least 13 dead; 1906 dam broke again, at least 18 dead (the report gives both December 3 and December 4, 1906). Eureka Reporter, Dec 8, 1905: flood down Chase Creek washed out the railroad 'between there and Metcalf' and the smelter was also damaged (OCR reads 'colorado railroad', probably 'Coronado'). Removed 'usually a trickle' (no source). The 1905 report is a newspaper wire story: confirm in an Arizona paper.",
- "review_flag": false
+ "needs_check": "Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. \"More than once\" needs at least two dated events.",
+ "review_flag": false,
+ "precheck": "Read both sources. USGS report (Hjalmarson, 1990): summer thunderstorms cause flash floods; 1891 flood twisted the railroad's rails; June 9, 1903 tailings dam broke, at least 13 dead; 1906 dam broke again, at least 18 dead (the report gives both December 3 and December 4, 1906). Eureka Reporter, Dec 8, 1905: flood down Chase Creek washed out the railroad 'between there and Metcalf' and the smelter was also damaged (OCR reads 'colorado railroad', probably 'Coronado'). Removed 'usually a trickle' (no source). The 1905 report is a newspaper wire story: confirm in an Arizona paper."
 }

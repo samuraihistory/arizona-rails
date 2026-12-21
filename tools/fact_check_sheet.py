@@ -46,8 +46,10 @@ def entry_md(e):
     for s in e["sources"]:
         url = s.get("url", "")
         lines.append(f"- {s.get('what', '')}: {s.get('source', '')}" + (f" <{url}>" if url else ""))
-    lines += ["", f"**What I flagged to check:** {e['needs_check']}", "",
-              "**Corrections:**", "", "&nbsp;", ""]
+    lines += ["", f"**What I flagged to check:** {e['needs_check']}", ""]
+    if e.get("precheck"):
+        lines += [f"**Pre-check against the cited sources (Claude, not verification):** {e['precheck']}", ""]
+    lines += ["**Corrections:**", "", "&nbsp;", ""]
     return lines
 
 

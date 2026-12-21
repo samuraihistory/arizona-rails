@@ -31,7 +31,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - gravity and mules, first locomotive: Arizona Highways archive, "Whistling Down the Canyon" <https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1>
 - first steam railroad in the territory: Arizona Daily Star, Mine Tales <https://tucson.com/news/local/article_835b06a8-7216-59fe-a8cc-6cf0fdd7e0d2.html>
 
-**What I flagged to check:** Year built (1879; one source says 1880), "first narrow gauge in Arizona," the gravity-and-mules account, and when the first locomotive came (1879 or 1880; one source says it came from La Junta). Which way the track ran along the creek is not checked. The photo shows the line in 1903, after it may have been widened. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1879, 20-inch gauge and 'first narrow gauge in Arizona' are in Wikipedia; gravity-and-mules is in Arizona Highways (1961, Freudenthal's recollection) and the Daily Star. Locomotive origin conflicts: Arizona Highways says an H. K. Porter engine ordered from Pittsburgh, celebrated Christmas Day 1879; the Star says 'from La Junta' (probably the rail terminus it came through).
+**What I flagged to check:** Year built (1879; one source says 1880), "first narrow gauge in Arizona," the gravity-and-mules account, and when the first locomotive came (1879 or 1880; one source says it came from La Junta). Which way the track ran along the creek is not checked. The photo shows the line in 1903, after it may have been widened.
+
+**Pre-check against the cited sources (Claude, not verification):** 1879, 20-inch gauge and 'first narrow gauge in Arizona' are in Wikipedia; gravity-and-mules is in Arizona Highways (1961, Freudenthal's recollection) and the Daily Star. Locomotive origin conflicts: Arizona Highways says an H. K. Porter engine ordered from Pittsburgh, celebrated Christmas Day 1879; the Star says 'from La Junta' (probably the rail terminus it came through).
 
 **Corrections:**
 
@@ -60,7 +62,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - Chase Creek Street: Town of Clifton, "1913 Chase Street: A Moment in Time" <https://cliftonaz.com/historic-chase-creek>
 - historic buildings: Wikipedia, "List of historic properties in Clifton, Arizona" <https://en.wikipedia.org/wiki/List_of_historic_properties_in_Clifton,_Arizona>
 
-**What I flagged to check:** Settlement date (one source: 1873), what stood along the creek in the 1880s, and the share of Mexican and Mexican American families in this early period (Linda Gordon says Mexicans were a majority in 1904). Check what survives on Chase Creek Street today. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1873 is in cliftonaz.com and the Wikipedia list. The street description is from the Town of Clifton's '1913' page (stores, theaters, restaurants, billiard halls, a dozen saloons), so it describes 1913, later than this era. 'Many families were Mexican' is only partly supported (Wikipedia: 'most of the Catholic families in Clifton were Mexican', 1904): needs a census or primary source. 'Brick and stone buildings' changed to 'some of its historic buildings' and the museum (Town of Clifton page).
+**What I flagged to check:** Settlement date (one source: 1873), what stood along the creek in the 1880s, and the share of Mexican and Mexican American families in this early period (Linda Gordon says Mexicans were a majority in 1904). Check what survives on Chase Creek Street today.
+
+**Pre-check against the cited sources (Claude, not verification):** 1873 is in cliftonaz.com and the Wikipedia list. The street description is from the Town of Clifton's '1913' page (stores, theaters, restaurants, billiard halls, a dozen saloons), so it describes 1913, later than this era. 'Many families were Mexican' is only partly supported (Wikipedia: 'most of the Catholic families in Clifton were Mexican', 1904): needs a census or primary source. 'Brick and stone buildings' changed to 'some of its historic buildings' and the museum (Town of Clifton page).
 
 **Corrections:**
 
@@ -83,7 +87,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - Henry Lesinsky: Tucson Jewish Museum & Holocaust Center, Henry Lesinsky profile <https://www.tjmhc.org/profiles/henry-lesinsky>
 - town history: Town of Clifton, history <https://cliftonaz.com/history>
 
-**What I flagged to check:** Dates: first claims (one source says work had begun by 1872), the sale to Lesinsky and Freudenthal (price given as $10,000 in one source, left out here), and the company's founding (1874; a 1913 directory says about 1877). Check the names and family relationships. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Changed 'around 1870' to 'the early 1870s' (sources give 1871 and 1872); 'sold control' to 'sold a majority interest' (TJMHC: $10,000 for majority interests); 'Lesinsky's family' to Henry and Charles Lesinsky and partners (Daily Star lists Goulding and Abraham too); removed 'the start of the town of Clifton' because the town dates from 1873, before the 1874 smelter. Arizona Highways names the partner as 'S. J. (Sammy) Freudenthal', not Julius: check which.
+**What I flagged to check:** Dates: first claims (one source says work had begun by 1872), the sale to Lesinsky and Freudenthal (price given as $10,000 in one source, left out here), and the company's founding (1874; a 1913 directory says about 1877). Check the names and family relationships.
+
+**Pre-check against the cited sources (Claude, not verification):** Changed 'around 1870' to 'the early 1870s' (sources give 1871 and 1872); 'sold control' to 'sold a majority interest' (TJMHC: $10,000 for majority interests); 'Lesinsky's family' to Henry and Charles Lesinsky and partners (Daily Star lists Goulding and Abraham too); removed 'the start of the town of Clifton' because the town dates from 1873, before the 1874 smelter. Arizona Highways names the partner as 'S. J. (Sammy) Freudenthal', not Julius: check which.
 
 **Corrections:**
 
@@ -110,7 +116,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - mesquite charcoal: Arizona Daily Star, "Mine Tales" on Clifton's early mining <https://tucson.com/news/local/article_835b06a8-7216-59fe-a8cc-6cf0fdd7e0d2.html>
 - burros, mules and wagons: Arizona Highways archive, "Whistling Down the Canyon" <https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1>
 
-**What I flagged to check:** "Changed the land" is a general statement: find a source on how much wood was cut and its effect on the land. "Later, coal and coke came in by rail" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Mesquite charcoal is in the Daily Star. Arizona Highways says burros and mules packed ore (not wood), so 'wood and ore' became 'ore'. Removed 'later, coal and coke came in by rail' because no source given says it. 'Changed the land around the camp' has no source yet: needs one or should be cut.
+**What I flagged to check:** "Changed the land" is a general statement: find a source on how much wood was cut and its effect on the land. "Later, coal and coke came in by rail" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek.
+
+**Pre-check against the cited sources (Claude, not verification):** Mesquite charcoal is in the Daily Star. Arizona Highways says burros and mules packed ore (not wood), so 'wood and ore' became 'ore'. Removed 'later, coal and coke came in by rail' because no source given says it. 'Changed the land around the camp' has no source yet: needs one or should be cut.
 
 **Corrections:**
 
@@ -133,7 +141,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - Mexican workers and the dual wage: Arizona State University Library, "Mining ~ Minería" <https://www.asu.edu/lib/archives/website/mining.htm>
 - Chinese laborers built the line: Arizona Highways archive, "Whistling Down the Canyon" (William R. Ridgway, July 1961) <https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1>
 
-**What I flagged to check:** Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less "from the start" needs a source for this early period (the found sources are about later decades). PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 'From the start they were paid less' had no support (the ASU page names wage discrimination by 1915); changed to 'for decades' and still needs a primary source for the 1880s-1900s. Removed 'hard and dangerous work for the men who drove the animals' (no source). Added Chinese laborers building the line (Arizona Highways 1961, a secondary source; find a primary one). Sensitive: review wording.
+**What I flagged to check:** Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less "from the start" needs a source for this early period (the found sources are about later decades).
+
+**Pre-check against the cited sources (Claude, not verification):** 'From the start they were paid less' had no support (the ASU page names wage discrimination by 1915); changed to 'for decades' and still needs a primary source for the 1880s-1900s. Removed 'hard and dangerous work for the men who drove the animals' (no source). Added Chinese laborers building the line (Arizona Highways 1961, a secondary source; find a primary one). Sensitive: review wording.
 
 **Corrections:**
 
@@ -159,7 +169,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - surrender, exile and release: National Park Service, Fort Bowie National Historic Site, "The Chiricahua Apache" <https://home.nps.gov/fobo/learn/historyculture/the-chiricahua-apache.htm>
 - ancestral ties to this area: Grant County Beat, "Tracing ancestral Apache roots" (by a Bedonkohe Apache descendant) <https://grantcountybeat.com/category-editorials/tracing-ancestral-apache-roots-connection-to-the-gila-river-and-beyond>
 
-**What I flagged to check:** Which Apache groups lived here is contested (see the modern-era card). Check the 1886 surrender (sources give March and September 1886 for different surrenders), the exile route and the 1913 release against the NPS page and scholarly sources. Written from sources by non-Apache authors; needs review by Apache tribal cultural offices before release. No photo on purpose. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): CORRECTION to my earlier claim that the NPS page says 'freed in 1913': it says 'In 1913, approximately 130 were permitted to move onto the Mescalero Reservation in New Mexico.' Text changed to match. 'Prisoners of war' became 'exiled' (the NPS wording); 'wars ended in 1886 when Geronimo and Naiche's band surrendered' became the NPS's final surrender of September 5, 1886 (Naiche is not named there). Removed 'for generations' (no source). Grant County Beat names the Morenci-Clifton area as Mogollon Apache country; that is an opinion essay by a descendant. Legends of America calls Clifton Geronimo's birthplace; do not use (other sources differ). Needs tribal review.
+**What I flagged to check:** Which Apache groups lived here is contested (see the modern-era card). Check the 1886 surrender (sources give March and September 1886 for different surrenders), the exile route and the 1913 release against the NPS page and scholarly sources. Written from sources by non-Apache authors; needs review by Apache tribal cultural offices before release. No photo on purpose.
+
+**Pre-check against the cited sources (Claude, not verification):** CORRECTION to my earlier claim that the NPS page says 'freed in 1913': it says 'In 1913, approximately 130 were permitted to move onto the Mescalero Reservation in New Mexico.' Text changed to match. 'Prisoners of war' became 'exiled' (the NPS wording); 'wars ended in 1886 when Geronimo and Naiche's band surrendered' became the NPS's final surrender of September 5, 1886 (Naiche is not named there). Removed 'for generations' (no source). Grant County Beat names the Morenci-Clifton area as Mogollon Apache country; that is an opinion essay by a descendant. Legends of America calls Clifton Geronimo's birthplace; do not use (other sources differ). Needs tribal review.
 
 **Corrections:**
 
@@ -187,7 +199,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - railroad to Lordsburg: SAH Archipedia, Arizona and New Mexico Railway Passenger Depot <https://sah-archipedia.org/buildings/AZ-01-011-0026-05>
 - takeover: Arizona Daily Star, "Mine Tales" on Clifton's early mining <https://tucson.com/news/local/article_835b06a8-7216-59fe-a8cc-6cf0fdd7e0d2.html>
 
-**What I flagged to check:** Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), "widened and extended the railroads," and the 1921 sale to Phelps Dodge. The office building's date is not checked. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1882, Edinburgh and the 1921 sale to Phelps Dodge are in the University of Arizona finding aid; 1882 also in TJMHC and Wikipedia. Sources differ on the path: the Daily Star says the Lesinskys sold to Frank L. Underwood of Kansas City, who sold to the Scottish company; Arizona Highways says the company took over in 1883. Wording now covers both; pick one. 'Built a line to Lordsburg' was not supported: the finding aid says the company owned the A&NM Railway; Arizona Highways says it widened the Lordsburg line in 1901. New smelter: cliftonaz.com gives 1913. SAH Archipedia page refused to load (403).
+**What I flagged to check:** Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), "widened and extended the railroads," and the 1921 sale to Phelps Dodge. The office building's date is not checked.
+
+**Pre-check against the cited sources (Claude, not verification):** 1882, Edinburgh and the 1921 sale to Phelps Dodge are in the University of Arizona finding aid; 1882 also in TJMHC and Wikipedia. Sources differ on the path: the Daily Star says the Lesinskys sold to Frank L. Underwood of Kansas City, who sold to the Scottish company; Arizona Highways says the company took over in 1883. Wording now covers both; pick one. 'Built a line to Lordsburg' was not supported: the finding aid says the company owned the A&NM Railway; Arizona Highways says it widened the Lordsburg line in 1901. New smelter: cliftonaz.com gives 1913. SAH Archipedia page refused to load (403).
 
 **Corrections:**
 
@@ -209,7 +223,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - history of floods at Clifton; 1903 tailings dam failure; summer flash floods: H. W. Hjalmarson, "Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona," U.S. Geological Survey Water-Resources Investigations Report 85-4225-B (1990) <https://pubs.usgs.gov/publication/wri854225B>
 - 1905 flood washed out the railroad between Clifton and Metcalf and damaged the smelter: Eureka Reporter (Utah), December 8, 1905, page 7, "Arizona Floods" (wire report from El Paso) <https://newspapers.lib.utah.edu/details?id=3044500>
 
-**What I flagged to check:** Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. "More than once" needs at least two dated events. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Read both sources. USGS report (Hjalmarson, 1990): summer thunderstorms cause flash floods; 1891 flood twisted the railroad's rails; June 9, 1903 tailings dam broke, at least 13 dead; 1906 dam broke again, at least 18 dead (the report gives both December 3 and December 4, 1906). Eureka Reporter, Dec 8, 1905: flood down Chase Creek washed out the railroad 'between there and Metcalf' and the smelter was also damaged (OCR reads 'colorado railroad', probably 'Coronado'). Removed 'usually a trickle' (no source). The 1905 report is a newspaper wire story: confirm in an Arizona paper.
+**What I flagged to check:** Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. "More than once" needs at least two dated events.
+
+**Pre-check against the cited sources (Claude, not verification):** Read both sources. USGS report (Hjalmarson, 1990): summer thunderstorms cause flash floods; 1891 flood twisted the railroad's rails; June 9, 1903 tailings dam broke, at least 13 dead; 1906 dam broke again, at least 18 dead (the report gives both December 3 and December 4, 1906). Eureka Reporter, Dec 8, 1905: flood down Chase Creek washed out the railroad 'between there and Metcalf' and the smelter was also damaged (OCR reads 'colorado railroad', probably 'Coronado'). Removed 'usually a trickle' (no source). The 1905 report is a newspaper wire story: confirm in an Arizona paper.
 
 **Corrections:**
 

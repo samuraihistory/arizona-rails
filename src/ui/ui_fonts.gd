@@ -29,3 +29,7 @@ static func px(size: int) -> int:
 
 static func hud_bold() -> Font:
 	return _font("res://assets/fonts/BarlowCondensed-SemiBold.ttf")
+
+
+static func hud() -> Font:
+	return _font("res://assets/fonts/BarlowCondensed-Medium.ttf")

@@ -30,7 +30,7 @@ func _ready() -> void:
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 48)
+		margin.add_theme_constant_override("margin_" + side, 40)
 	add_child(margin)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 18)
@@ -47,10 +47,16 @@ func _ready() -> void:
 	sub.add_theme_font_size_override("font_size", UiFonts.px(20))
 	sub.add_theme_color_override("font_color", PAPER)
 	col.add_child(sub)
+	# Cards scroll if they don't fit (large text sizes, more eras).
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	col.add_child(scroll)
 	var cards := VBoxContainer.new()
-	cards.add_theme_constant_override("separation", 14)
-	cards.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(cards)
+	cards.add_theme_constant_override("separation", 12)
+	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(cards)
 	var first: Button = null
 	for era in Game.list_eras():
 		var b := _card(era)
@@ -71,6 +77,16 @@ func _ready() -> void:
 		first.call_deferred("grab_focus")
 
 
+func _text(t: String, font: Font, size: int, color: Color) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_override("font", font)
+	l.add_theme_font_size_override("font_size", UiFonts.px(size))
+	l.add_theme_color_override("font_color", color)
+	return l
+
+
 func _card(era: Dictionary) -> Button:
 	var route = Game.load_json("res://data/routes/%s.json" % era["route"])
 	var t: Dictionary = era["train"]
@@ -86,23 +102,71 @@ func _card(era: Dictionary) -> Button:
 		if Game.is_discovered(id):
 			found += 1
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(0, 150)
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.text = "%s\n%s\n%s\n%s\nField journal: %d of %d found" % [lines[0], lines[1], lines[2], lines[3], found, era["history"].size()]
-	b.add_theme_font_size_override("font_size", UiFonts.px(19))
-	b.add_theme_color_override("font_color", PAPER)
-	b.add_theme_color_override("font_focus_color", Color.WHITE)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.custom_minimum_size = Vector2(0, 140 * Game.settings.ui_scale)
 	for state in ["normal", "hover", "focus", "pressed"]:
 		var s := StyleBoxFlat.new()
 		s.bg_color = CARD if state == "normal" else CARD.lightened(0.08)
 		s.border_color = COPPER if state in ["focus", "hover"] else CARD.lightened(0.2)
 		s.set_border_width_all(3 if state in ["focus", "hover"] else 1)
 		s.set_corner_radius_all(4)
-		s.content_margin_left = 22
-		s.content_margin_top = 12
-		s.content_margin_bottom = 12
 		b.add_theme_stylebox_override(state, s)
+	# Card content: serif title with a date badge, details, and a journal progress bar.
+	var m := MarginContainer.new()
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["left", "right"]:
+		m.add_theme_constant_override("margin_" + side, 22)
+	for side in ["top", "bottom"]:
+		m.add_theme_constant_override("margin_" + side, 12)
+	b.add_child(m)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 4)
+	m.add_child(v)
+	var head := HBoxContainer.new()
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.add_theme_constant_override("separation", 14)
+	v.add_child(head)
+	var title := _text(era["name"], UiFonts.title(), 30, COPPER)
+	head.add_child(title)
+	var badge := PanelContainer.new()
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var bs := StyleBoxFlat.new()
+	bs.bg_color = Color("3a2b20")
+	bs.set_corner_radius_all(10)
+	bs.content_margin_left = 10
+	bs.content_margin_right = 10
+	bs.content_margin_top = 1
+	bs.content_margin_bottom = 2
+	badge.add_theme_stylebox_override("panel", bs)
+	badge.add_child(_text(era.get("years", ""), UiFonts.hud(), 15, Color("b9a991")))
+	head.add_child(badge)
+	v.add_child(_text("%s  ·  %s" % [lines[1], lines[2]], UiFonts.hud(), 18, PAPER.darkened(0.1)))
+	var desc := _text(lines[3], UiFonts.body(), 18, PAPER)
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(desc)
+	var prog := HBoxContainer.new()
+	prog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prog.add_theme_constant_override("separation", 12)
+	v.add_child(prog)
+	var bar := ProgressBar.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.show_percentage = false
+	bar.max_value = maxi(era["history"].size(), 1)
+	bar.value = found
+	bar.custom_minimum_size = Vector2(220, 6)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var track_s := StyleBoxFlat.new()
+	track_s.bg_color = Color("3a2b20")
+	track_s.set_corner_radius_all(3)
+	var fill_s := StyleBoxFlat.new()
+	fill_s.bg_color = VERDIGRIS
+	fill_s.set_corner_radius_all(3)
+	bar.add_theme_stylebox_override("background", track_s)
+	bar.add_theme_stylebox_override("fill", fill_s)
+	prog.add_child(bar)
+	prog.add_child(_text("Field journal  %d of %d" % [found, era["history"].size()], UiFonts.hud(), 15, Color("b9a991")))
+	b.tooltip_text = "\n".join(lines)
 	b.pressed.connect(func(): chosen.emit(era["id"]))
 	return b

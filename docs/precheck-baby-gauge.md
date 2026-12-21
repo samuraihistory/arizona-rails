@@ -1,6 +1,6 @@
 # Baby Gauge pre-check (December 2026)
 
-Claude read every source cited by the eight Baby Gauge entries and compared each claim with what the source actually says. **This is not verification.** Nothing is marked verified; that is still Steven's call. Where a source contradicted the text or nothing supported it, the text was changed or the claim was removed. Each entry's `needs_check` note now ends with a PRE-CHECK paragraph giving the details.
+Claude read every source cited by the eight Baby Gauge entries and compared each claim with what the source actually says. **This is not verification.** Nothing is marked verified; that is still Steven's call. Where a source contradicted the text or nothing supported it, the text was changed or the claim was removed. Each entry's details are in its `precheck` field (shown on the fact-check sheet, not in the game).
 
 Two sources that wouldn't load earlier were read directly:
 - the USGS flood report: H. W. Hjalmarson, WRI 85-4225-B, 1990

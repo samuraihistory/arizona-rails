@@ -35,6 +35,7 @@
   }
  ],
  "verified": false,
- "needs_check": "Year built (1879; one source says 1880), \"first narrow gauge in Arizona,\" the gravity-and-mules account, and when the first locomotive came (1879 or 1880; one source says it came from La Junta). Which way the track ran along the creek is not checked. The photo shows the line in 1903, after it may have been widened. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1879, 20-inch gauge and 'first narrow gauge in Arizona' are in Wikipedia; gravity-and-mules is in Arizona Highways (1961, Freudenthal's recollection) and the Daily Star. Locomotive origin conflicts: Arizona Highways says an H. K. Porter engine ordered from Pittsburgh, celebrated Christmas Day 1879; the Star says 'from La Junta' (probably the rail terminus it came through).",
- "review_flag": false
+ "needs_check": "Year built (1879; one source says 1880), \"first narrow gauge in Arizona,\" the gravity-and-mules account, and when the first locomotive came (1879 or 1880; one source says it came from La Junta). Which way the track ran along the creek is not checked. The photo shows the line in 1903, after it may have been widened.",
+ "review_flag": false,
+ "precheck": "1879, 20-inch gauge and 'first narrow gauge in Arizona' are in Wikipedia; gravity-and-mules is in Arizona Highways (1961, Freudenthal's recollection) and the Daily Star. Locomotive origin conflicts: Arizona Highways says an H. K. Porter engine ordered from Pittsburgh, celebrated Christmas Day 1879; the Star says 'from La Junta' (probably the rail terminus it came through)."
 }

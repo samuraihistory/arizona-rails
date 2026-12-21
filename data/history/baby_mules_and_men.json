@@ -29,6 +29,7 @@
   }
  ],
  "verified": false,
- "needs_check": "Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less \"from the start\" needs a source for this early period (the found sources are about later decades). PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 'From the start they were paid less' had no support (the ASU page names wage discrimination by 1915); changed to 'for decades' and still needs a primary source for the 1880s-1900s. Removed 'hard and dangerous work for the men who drove the animals' (no source). Added Chinese laborers building the line (Arizona Highways 1961, a secondary source; find a primary one). Sensitive: review wording.",
- "review_flag": true
+ "needs_check": "Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less \"from the start\" needs a source for this early period (the found sources are about later decades).",
+ "review_flag": true,
+ "precheck": "'From the start they were paid less' had no support (the ASU page names wage discrimination by 1915); changed to 'for decades' and still needs a primary source for the 1880s-1900s. Removed 'hard and dangerous work for the men who drove the animals' (no source). Added Chinese laborers building the line (Arizona Highways 1961, a secondary source; find a primary one). Sensitive: review wording."
 }

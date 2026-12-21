@@ -17,6 +17,11 @@ func _ready() -> void:
 	_return_focus = get_viewport().gui_get_focus_owner()
 	layer = 40
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Heavy scrim so the screen behind doesn't compete with the controls.
+	var scrim := ColorRect.new()
+	scrim.color = Color(0.04, 0.025, 0.02, 0.86)
+	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(scrim)
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -55,6 +60,17 @@ func _ready() -> void:
 	col.add_child(note)
 	var done := Button.new()
 	done.text = "Done"
+	done.custom_minimum_size = Vector2(0, 44)
+	done.add_theme_font_size_override("font_size", UiFonts.px(20))
+	for state in ["normal", "hover", "focus", "pressed"]:
+		var bs := StyleBoxFlat.new()
+		bs.bg_color = Color("c86428") if state == "normal" else Color("e07a3a")
+		bs.border_color = PAPER
+		bs.set_border_width_all(2 if state == "focus" else 0)
+		bs.set_corner_radius_all(4)
+		done.add_theme_stylebox_override(state, bs)
+	for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+		done.add_theme_color_override(c, Color("1a120d"))
 	done.pressed.connect(close)
 	col.add_child(done)
 	_first.call_deferred("grab_focus")

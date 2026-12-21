@@ -23,8 +23,10 @@
   "baby_floods"
  ],
  "palette": {
-  "sky_top": "#5f8cc4",
-  "fog": "#cfc3ab"
+  "sky_top": "#98b0c0",
+  "fog": "#ddb58e",
+  "sky_horizon": "#f1d7b7",
+  "sky_mid": "#dcbd90"
  },
  "scenery_set": "",
  "ui_skin": "default",
