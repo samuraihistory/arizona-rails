@@ -1,0 +1,42 @@
+{
+ "id": "placeholder_porter_0_4_0t",
+ "name": "20-inch gauge 0-4-0 tank engine (placeholder)",
+ "kind": "steam",
+ "model": "steam_tank_0_4_0",
+ "placeholder": true,
+ "verified": false,
+ "note": "Round numbers for a very small tank engine. Sources say Porter tank locomotives (0-4-0 and 0-4-4T) worked the 20-inch Coronado system; these figures are not any particular engine's.",
+ "needs_check": "Research the first Coronado locomotive (one source: bought from La Junta in 1879) and the Porter engines (a Porter 0-4-4T, Coronado Railroad No. 8, is displayed in Clifton; another Coronado engine is at the Arizona Railway Museum). Replace these values.",
+ "sources": [
+  {
+   "what": "Porter tank engines on the 20-inch system",
+   "source": "Wikipedia, \"Coronado Railroad\"",
+   "url": "https://en.wikipedia.org/wiki/Coronado_Railroad"
+  },
+  {
+   "what": "engine on display in Clifton",
+   "source": "Waymarking, \"Coronado Railroad No. 8 - Clifton, AZ\"",
+   "url": "https://www.waymarking.com/waymarks/WM16AK6_Coronado_Railroad_No_8_Clifton_AZ"
+  }
+ ],
+ "mass_t": 7,
+ "max_tractive_effort_kn": 9,
+ "power_kw": 45,
+ "max_speed_mph": 12,
+ "power_notches": 5,
+ "brake_notches": 6,
+ "max_service_brake_mps2": 0.5,
+ "emergency_brake_mps2": 0.8,
+ "rolling_resistance": 0.003,
+ "aero_drag_n_per_mps2": 1.5,
+ "length_m": 5.0,
+ "steam": {
+  "boiler_pressure_kpa": 900,
+  "steam_rate_kg_s": 0.25,
+  "boiler_capacity_kg_per_kpa": 0.1,
+  "boiler_water_kg": 60,
+  "tender_water_kg": 1500,
+  "fuel_kg": 400,
+  "steam_per_fuel": 5.0
+ }
+}

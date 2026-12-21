@@ -1,0 +1,27 @@
+{
+ "id": "coronado_baby_gauge",
+ "route": "coronado_lower",
+ "placeholder": true,
+ "needs_check": "Gameplay timetable, not a historical one. Stop names are placeholders. 10 mph limit is a gameplay value.",
+ "start_clock": "06:59:00",
+ "default_limit_mph": 10,
+ "stops": [
+  {
+   "name": "Clifton smelter (placeholder)",
+   "s": 80,
+   "depart": "07:00:00"
+  },
+  {
+   "name": "Chase Creek siding (placeholder)",
+   "s": 1700,
+   "arrive": "07:08:00",
+   "depart": "07:09:00"
+  },
+  {
+   "name": "End of the line (placeholder)",
+   "s": 3200,
+   "arrive": "07:16:25"
+  }
+ ],
+ "speed_limits": []
+}

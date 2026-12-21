@@ -15,7 +15,8 @@ var autopilot: AutoDriver   ## set while the demo driver is on (P)
 ## Engineer's seat (right side) per locomotive model, in train coordinates (front at z = 0).
 const CAB_EYES := {
 	"hood_unit": Vector3(0.65, 3.55, 3.9),      # behind the short hood
-	"steam_2_8_0": Vector3(0.65, 2.95, 8.7),   # looking along the boiler
+	"steam_2_8_0": Vector3(0.65, 2.95, 8.7),
+	"steam_tank_0_4_0": Vector3(0.32, 1.95, 3.7),   # looking along the boiler
 }
 const TRUCK_FROM_END := 2.8
 
@@ -40,6 +41,9 @@ func setup(p_track: Track, spec: LocoSpec, p_timetable: Timetable = null, start_
 	audio.sim = sim
 	add_child(audio)
 	cab_camera.position = CAB_EYES.get(spec.loco_model, CAB_EYES["hood_unit"])
+	# Chase camera distance scales with the locomotive (tiny baby-gauge engines up to big diesels).
+	var k := clampf(spec.unit_length_m / 18.0, 0.35, 1.0)
+	chase_camera.position = Vector3(6.0, 14.0, 45.0) * k
 	cab_camera.rotation = Vector3(deg_to_rad(-4.0), 0, 0)
 	if timetable:
 		monitor = RunMonitor.new(timetable)
@@ -107,7 +111,10 @@ func _build_consist(spec: LocoSpec) -> void:
 	var gauge := track.gauge
 	var lead_mesh: Mesh
 	var loco_mesh: Mesh
-	if spec.loco_model == "steam_2_8_0":
+	if spec.loco_model == "steam_tank_0_4_0":
+		lead_mesh = VehicleMeshes.steam_tank_0_4_0(spec.unit_length_m, gauge, true)
+		loco_mesh = VehicleMeshes.steam_tank_0_4_0(spec.unit_length_m, gauge)
+	elif spec.loco_model == "steam_2_8_0":
 		lead_mesh = VehicleMeshes.steam_2_8_0(spec.unit_length_m, gauge, true)
 		loco_mesh = VehicleMeshes.steam_2_8_0(spec.unit_length_m, gauge)
 	else:
@@ -115,7 +122,10 @@ func _build_consist(spec: LocoSpec) -> void:
 		loco_mesh = VehicleMeshes.hood_unit(spec.unit_length_m)
 	var car_mesh: Mesh = null
 	if spec.cars > 0:
-		car_mesh = VehicleMeshes.ore_car(spec.car_length_m, gauge) if spec.car_model == "ore_car" else VehicleMeshes.tank_car(spec.car_length_m)
+		match spec.car_model:
+			"ore_car": car_mesh = VehicleMeshes.ore_car(spec.car_length_m, gauge)
+			"ore_car_empty": car_mesh = VehicleMeshes.ore_car_empty(spec.car_length_m, gauge)
+			_: car_mesh = VehicleMeshes.tank_car(spec.car_length_m)
 	var offset := 0.0
 	for i in spec.units + spec.cars:
 		var is_loco := i < spec.units

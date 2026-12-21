@@ -1,0 +1,40 @@
+{
+ "id": "baby_gauge",
+ "name": "Baby Gauge",
+ "years": "about 1880-1900 (unverified)",
+ "order": 1,
+ "description": "Take a tiny tank engine and a string of empty ore cars up Chase Creek on 20-inch track, back to the mines.",
+ "route": "coronado_lower",
+ "timetable": "coronado_baby_gauge",
+ "train": {
+  "locomotive": "placeholder_porter_0_4_0t",
+  "units": 1,
+  "car": "baby_gauge_ore_car_empty",
+  "cars": 8
+ },
+ "history": [
+  "baby_coronado_railroad",
+  "baby_chase_creek_town",
+  "baby_longfellow",
+  "baby_mesquite",
+  "baby_mules_and_men",
+  "baby_apache_war",
+  "baby_arizona_copper",
+  "baby_floods"
+ ],
+ "palette": {
+  "sky_top": "#5f8cc4",
+  "fog": "#cfc3ab"
+ },
+ "scenery_set": "",
+ "ui_skin": "default",
+ "music": {
+  "path": "res://assets/music/desert_loop.ogg",
+  "title": "Desert Loop",
+  "author": "iamoneabe",
+  "license": "CC0",
+  "url": "https://opengameart.org/content/desert-loop"
+ },
+ "ground": "period",
+ "needs_check": "Locomotive and cars are placeholders. The run goes uphill with empty cars, the way empties went back to the mines; loaded cars came down. Route follows today's Chase Creek (see the route's needs_check). No period buildings yet."
+}

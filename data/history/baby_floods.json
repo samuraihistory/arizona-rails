@@ -1,0 +1,29 @@
+{
+ "id": "baby_floods",
+ "title": "When the Creek Rises",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "community",
+ "trigger": {
+  "from_s": 3150,
+  "to_s": 3200
+ },
+ "text": "Chase Creek is usually a trickle, but summer storms can turn it into a torrent in minutes. Floods washed out the railroad between Clifton and Metcalf and damaged the smelter, more than once. The U.S. Geological Survey has studied the long history of floods where Chase Creek meets the San Francisco River at Clifton.",
+ "image": null,
+ "sources": [
+  {
+   "what": "history of floods at Clifton",
+   "source": "U.S. Geological Survey, Water-Resources Investigations Report 85-4225-B",
+   "url": "https://pubs.usgs.gov/publication/wri854225B"
+  },
+  {
+   "what": "flood washing out the railroad",
+   "source": "Utah Digital Newspapers item (undated)",
+   "url": "https://newspapers.lib.utah.edu/details?id=3044500"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. \"More than once\" needs at least two dated events.",
+ "review_flag": false
+}

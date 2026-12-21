@@ -235,3 +235,53 @@ static func _cylinder_y(st: SurfaceTool, base: Vector3, r: float, h: float, col:
 			st.set_normal(Vector3.UP)
 			st.add_vertex(v)
 
+
+## Tiny 0-4-0 tank engine for 20-inch "baby gauge": boiler, saddle tank, open cab.
+static func steam_tank_0_4_0(length := 5.0, gauge := 0.508, open_cab := false) -> ArrayMesh:
+	var st := _begin()
+	var black := Color("1d1d1c")
+	var wx := gauge / 2.0 + 0.05
+	var front := -length / 2.0
+	_box(st, Vector3(0, 0.55, 0), Vector3(1.05, 0.22, length - 0.2), FRAME)
+	_box(st, Vector3(0, 0.5, front + 0.15), Vector3(1.15, 0.3, 0.25), ACCENT.darkened(0.4))
+	for side in [-1.0, 1.0]:
+		for z in [front + 1.4, front + 2.6]:
+			_cylinder_x(st, Vector3(side * wx, 0.3, z), 0.3, 0.08, Color("3a2a22"), 14)
+		_box(st, Vector3(side * 0.55, 0.62, front + 0.75), Vector3(0.22, 0.3, 0.55), Color("2b2b2a"))
+	_cylinder_z(st, Vector3(0, 1.05, front + 1.75), 0.36, 2.6, black, 14)
+	_cylinder_z(st, Vector3(0, 1.05, front + 0.4), 0.38, 0.4, Color("2b2b2a"), 14)
+	_box(st, Vector3(0, 1.3, front + 1.9), Vector3(0.95, 0.45, 1.9), Color("2a2f2a"))   # saddle tank
+	_cylinder_y(st, Vector3(0, 1.4, front + 0.45), 0.12, 0.75, Color("2b2b2a"), 10)       # stack
+	_cylinder_y(st, Vector3(0, 1.55, front + 2.3), 0.15, 0.2, black, 10)                  # dome
+	var cab_front := front + 3.15
+	var cab_len := length - 3.35
+	if open_cab:
+		_box(st, Vector3(0, 0.95, cab_front + 0.03), Vector3(1.2, 0.6, 0.06), black)
+		for side in [-1.0, 1.0]:
+			_box(st, Vector3(side * 0.58, 0.95, cab_front + cab_len / 2.0), Vector3(0.05, 0.6, cab_len), black)
+			for z in [cab_front + 0.04, cab_front + cab_len - 0.04]:
+				_box(st, Vector3(side * 0.57, 1.8, z), Vector3(0.07, 1.1, 0.07), FRAME)
+		_box(st, Vector3(0, 2.38, cab_front + cab_len / 2.0), Vector3(1.35, 0.06, cab_len + 0.2), Color("2a2622"))
+		_box(st, Vector3(0, 1.0, cab_front + 0.2), Vector3(0.6, 0.5, 0.3), Color("3b3632"))
+	else:
+		_box(st, Vector3(0, 1.5, cab_front + cab_len / 2.0), Vector3(1.2, 1.7, cab_len), black)
+		_box(st, Vector3(0, 2.38, cab_front + cab_len / 2.0), Vector3(1.35, 0.06, cab_len + 0.2), Color("2a2622"))
+	_box(st, Vector3(0, 0.75, 0), Vector3(1.07, 0.05, length - 0.4), ACCENT.darkened(0.45))
+	return st.commit()
+
+
+## Small empty ore car for the baby gauge.
+static func ore_car_empty(length := 3.5, gauge := 0.508) -> ArrayMesh:
+	var st := _begin()
+	var wood := Color("5a4632")
+	var wx := gauge / 2.0 + 0.04
+	_box(st, Vector3(0, 0.45, 0), Vector3(0.9, 0.12, length - 0.2), FRAME)
+	_box(st, Vector3(0, 0.55, 0), Vector3(1.1, 0.06, length - 0.3), wood)
+	for side in [-1.0, 1.0]:
+		_box(st, Vector3(side * 0.53, 0.8, 0), Vector3(0.05, 0.5, length - 0.3), wood)
+	for e in [-1.0, 1.0]:
+		_box(st, Vector3(0, 0.8, e * (length / 2.0 - 0.17)), Vector3(1.1, 0.5, 0.05), wood)
+	for z in [-length / 2 + 0.6, length / 2 - 0.6]:
+		for side in [-1.0, 1.0]:
+			_cylinder_x(st, Vector3(side * wx, 0.2, z), 0.2, 0.07, Color("333130"), 10)
+	return st.commit()

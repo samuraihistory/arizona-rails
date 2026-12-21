@@ -10,6 +10,10 @@ func test_auto_driver_gets_the_steam_preview_over_the_loops():
 	_keeps_timetable("loops")
 
 
+func test_auto_driver_runs_the_baby_gauge():
+	_keeps_timetable("baby_gauge")
+
+
 func _keeps_timetable(era_id: String) -> void:
 	var era := Game.load_era(era_id)
 	var tt := Game.load_timetable(era.timetable)

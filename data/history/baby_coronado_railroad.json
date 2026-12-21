@@ -1,0 +1,40 @@
+{
+ "id": "baby_coronado_railroad",
+ "title": "Arizona's First Little Railroad",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "company",
+ "trigger": {
+  "from_s": 150,
+  "to_s": 480
+ },
+ "text": "In 1879 Henry Lesinsky's company laid a railroad along Chase Creek to carry ore from the mines down to the smelter at Clifton. Its rails were only 20 inches apart. It is often called the first narrow-gauge railroad in Arizona. At first, loaded cars rolled downhill on their own and mules pulled the empty cars back up; then a small steam engine took over.",
+ "image": {
+  "path": "res://assets/history/loc_2017652838_chase_creek_1903.jpg",
+  "caption": "\"Looking up Chase Creek between Clifton and Metcalf, Arizona,\" 1903 (one half of a stereograph). The track on the left bank is the later, widened line",
+  "credit": "American Stereoscopic Company; copyright 1903 by R. Y. Young. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/2017652838/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "railroad",
+   "source": "Wikipedia, \"Coronado Railroad\"",
+   "url": "https://en.wikipedia.org/wiki/Coronado_Railroad"
+  },
+  {
+   "what": "gravity and mules, first locomotive",
+   "source": "Arizona Highways archive, \"Whistling Down the Canyon\"",
+   "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1"
+  },
+  {
+   "what": "first steam railroad in the territory",
+   "source": "Arizona Daily Star, Mine Tales",
+   "url": "https://tucson.com/news/local/article_835b06a8-7216-59fe-a8cc-6cf0fdd7e0d2.html"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Year built (1879; one source says 1880), \"first narrow gauge in Arizona,\" the gravity-and-mules account, and when the first locomotive came (1879 or 1880; one source says it came from La Junta). Which way the track ran along the creek is not checked. The photo shows the line in 1903, after it may have been widened.",
+ "review_flag": false
+}

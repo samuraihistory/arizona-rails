@@ -1,0 +1,34 @@
+{
+ "id": "baby_apache_war",
+ "title": "A Homeland at War",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "indigenous",
+ "trigger": {
+  "from_s": 2450,
+  "to_s": 2780
+ },
+ "text": "When prospectors came up Chase Creek, this was Apache country. Apache bands had lived, hunted and gathered here for generations, and they resisted the miners, settlers and soldiers moving in. For years the region saw raids and army campaigns. The wars ended in 1886, when Geronimo and Naiche's band surrendered. The U.S. government then sent the Chiricahua Apache, including army scouts who had served it, as prisoners of war to Florida, then Alabama and Oklahoma. They were not freed until 1913.",
+ "image": null,
+ "sources": [
+  {
+   "what": "Apache raids and settlement",
+   "source": "Legends of America, \"Clifton, Arizona\"",
+   "url": "https://www.legendsofamerica.com/az-clifton/"
+  },
+  {
+   "what": "surrender, exile and release",
+   "source": "National Park Service, Fort Bowie National Historic Site, \"The Chiricahua Apache\"",
+   "url": "https://home.nps.gov/fobo/learn/historyculture/the-chiricahua-apache.htm"
+  },
+  {
+   "what": "ancestral ties to this area",
+   "source": "Grant County Beat, \"Tracing ancestral Apache roots\" (by a Bedonkohe Apache descendant)",
+   "url": "https://grantcountybeat.com/category-editorials/tracing-ancestral-apache-roots-connection-to-the-gila-river-and-beyond"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Which Apache groups lived here is contested (see the modern-era card). Check the 1886 surrender (sources give March and September 1886 for different surrenders), the exile route and the 1913 release against the NPS page and scholarly sources. Written from sources by non-Apache authors; needs review by Apache tribal cultural offices before release. No photo on purpose.",
+ "review_flag": true
+}

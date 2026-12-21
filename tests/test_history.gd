@@ -32,17 +32,22 @@ func test_rules_catch_missing_sources_and_review_flag():
 	assert_true(errors.size() >= 3)
 
 
-func test_modern_era_covers_several_perspectives():
-	var era := Game.load_era("modern")
-	var seen := {}
-	for id in era.history:
-		seen[Game.load_json("res://data/history/%s.json" % id)["perspective"]] = true
-	for p in ["company", "workers", "community", "environment", "indigenous"]:
-		assert_true(seen.has(p), "modern era has a %s entry" % p)
+func test_every_era_covers_several_perspectives():
+	for e in Game.list_eras():
+		var seen := {}
+		for id in e["history"]:
+			seen[Game.load_json("res://data/history/%s.json" % id)["perspective"]] = true
+		for p in ["company", "workers", "community", "environment", "indigenous"]:
+			assert_true(seen.has(p), "%s has a %s entry" % [e["id"], p])
 
 
-func test_modern_triggers_lie_on_the_route_and_do_not_overlap():
-	var era := Game.load_era("modern")
+func test_triggers_lie_on_the_route_and_do_not_overlap():
+	for e in Game.list_eras():
+		_triggers_ok(e["id"])
+
+
+func _triggers_ok(era_id: String) -> void:
+	var era := Game.load_era(era_id)
 	var route := Game.load_route(era.route)
 	var length := TrackProfile.from_curve(RouteBuilder.build_curve(route["points"])).length
 	var spans := []

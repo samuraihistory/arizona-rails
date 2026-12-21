@@ -1,0 +1,40 @@
+{
+ "id": "baby_chase_creek_town",
+ "title": "Life along Chase Creek",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "community",
+ "trigger": {
+  "from_s": 500,
+  "to_s": 830
+ },
+ "text": "Clifton grew up where Chase Creek meets the San Francisco River, starting in the 1870s. Houses, stores and saloons crowded the narrow canyon floor along the creek, beside the railroad. Many families in town were Mexican and Mexican American. Today Chase Creek Street keeps many of its old brick and stone buildings.",
+ "image": {
+  "path": "res://assets/history/loc_habs_az0313_clifton_townsite.jpg",
+  "caption": "Clifton townsite at the confluence of Chase Creek and the San Francisco River (date of photograph not checked)",
+  "credit": "Historic American Buildings Survey, HABS AZ-165. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/az0313/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory). U.S. Government work (HABS)."
+ },
+ "sources": [
+  {
+   "what": "town history",
+   "source": "Town of Clifton, history",
+   "url": "https://cliftonaz.com/history"
+  },
+  {
+   "what": "Chase Creek Street",
+   "source": "Town of Clifton, \"1913 Chase Street: A Moment in Time\"",
+   "url": "https://cliftonaz.com/historic-chase-creek"
+  },
+  {
+   "what": "historic buildings",
+   "source": "Wikipedia, \"List of historic properties in Clifton, Arizona\"",
+   "url": "https://en.wikipedia.org/wiki/List_of_historic_properties_in_Clifton,_Arizona"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Settlement date (one source: 1873), what stood along the creek in the 1880s, and the share of Mexican and Mexican American families in this early period (Linda Gordon says Mexicans were a majority in 1904). Check what survives on Chase Creek Street today.",
+ "review_flag": false
+}

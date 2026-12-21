@@ -30,6 +30,9 @@ All from the Library of Congress; resized, cropped and converted to grayscale fo
 | Panorama of Clifton | `assets/history/loc_2007661452_clifton_panorama_1909.jpg` | West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs, https://www.loc.gov/item/2007661452/ | No known restrictions on publication (Library of Congress rights advisory). |
 | Panorama of South Clifton | `assets/history/loc_2007661401_south_clifton_panorama_1909.jpg` | West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs, https://www.loc.gov/item/2007661401/ | No known restrictions on publication (Library of Congress rights advisory). |
 
+| Looking up Chase Creek between Clifton and Metcalf (1903) | `assets/history/loc_2017652838_chase_creek_1903.jpg` | American Stereoscopic Company; copyright 1903 by R. Y. Young. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017652838/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Arizona Copper Company office, Clifton | `assets/history/loc_habs_az0326_arizona_copper_office.jpg` | Historic American Buildings Survey. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/az0326/ | No known restrictions on publication (Library of Congress rights advisory). U.S. Government work (HABS). |
+
 ## Audio
 
 | Item | File | Source | License |
@@ -40,6 +43,7 @@ All from the Library of Congress; resized, cropped and converted to grayscale fo
 | Steam chuff, whistle, blower hiss | `assets/audio/steam_*.ogg` | Synthesized for this project (no recording used) | Project's own |
 | "Sunset Plains" by Yoiyami (music, modern era) | `assets/music/sunset_plains.ogg` | OpenGameArt, https://opengameart.org/content/sunset-plains | CC0 |
 | "Un désert" by Komiku (music, The Loops era) | `assets/music/un_desert.ogg` | OpenGameArt, https://opengameart.org/node/82247 | CC0 |
+| "Desert Loop" by iamoneabe (music, Baby Gauge era) | `assets/music/desert_loop.ogg` | OpenGameArt, https://opengameart.org/content/desert-loop | CC0 |
 
 ## Fonts
 

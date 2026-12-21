@@ -1,0 +1,12 @@
+{
+ "id": "baby_gauge_ore_car_empty",
+ "name": "20-inch gauge ore car (empty, placeholder)",
+ "model": "ore_car_empty",
+ "placeholder": true,
+ "verified": false,
+ "needs_check": "Size and weight are placeholders.",
+ "sources": [],
+ "gross_t": 1.0,
+ "length_m": 3.5,
+ "rolling_resistance": 0.003
+}

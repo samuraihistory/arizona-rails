@@ -1,0 +1,29 @@
+{
+ "id": "baby_mules_and_men",
+ "title": "Mules, Burros and the Men Who Drove Them",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "workers",
+ "trigger": {
+  "from_s": 1950,
+  "to_s": 2280
+ },
+ "text": "Before the engine came, ore moved on the backs of burros and mules, then in wagons pulled by teams, and empty ore cars were hauled back up this creek by mules. The work was hard and dangerous for the men who drove the animals and loaded the ore. Many of the camp's workers were Mexican and Mexican American, and from the start they were often paid less than Anglo workers.",
+ "image": null,
+ "sources": [
+  {
+   "what": "burros, mules and wagons",
+   "source": "Arizona Highways archive, \"Whistling Down the Canyon\"",
+   "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1"
+  },
+  {
+   "what": "Mexican workers and the dual wage",
+   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\"",
+   "url": "https://www.asu.edu/lib/archives/website/mining.htm"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less \"from the start\" needs a source for this early period (the found sources are about later decades).",
+ "review_flag": true
+}

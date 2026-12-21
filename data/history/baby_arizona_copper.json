@@ -1,0 +1,40 @@
+{
+ "id": "baby_arizona_copper",
+ "title": "Scottish Money",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "company",
+ "trigger": {
+  "from_s": 2850,
+  "to_s": 3130
+ },
+ "text": "In 1882 the Lesinskys sold their mines to the Arizona Copper Company, a company owned by investors in Edinburgh, Scotland. With that money it widened and extended the railroads, built a line to the main railroad at Lordsburg, New Mexico, and built new smelters. It ran mines here until Phelps Dodge bought it in 1921.",
+ "image": {
+  "path": "res://assets/history/loc_habs_az0326_arizona_copper_office.jpg",
+  "caption": "Arizona Copper Company office, Coronado Boulevard, Clifton (photographed for the Historic American Buildings Survey; date not checked)",
+  "credit": "Historic American Buildings Survey. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/az0326/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory). U.S. Government work (HABS)."
+ },
+ "sources": [
+  {
+   "what": "company",
+   "source": "University of Arizona Libraries, Arizona Copper Company records",
+   "url": "https://lib.arizona.edu/node/2383"
+  },
+  {
+   "what": "railroad to Lordsburg",
+   "source": "SAH Archipedia, Arizona and New Mexico Railway Passenger Depot",
+   "url": "https://sah-archipedia.org/buildings/AZ-01-011-0026-05"
+  },
+  {
+   "what": "takeover",
+   "source": "Arizona Daily Star, \"Mine Tales\" on Clifton's early mining",
+   "url": "https://tucson.com/news/local/article_835b06a8-7216-59fe-a8cc-6cf0fdd7e0d2.html"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), \"widened and extended the railroads,\" and the 1921 sale to Phelps Dodge. The office building's date is not checked.",
+ "review_flag": false
+}

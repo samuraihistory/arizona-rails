@@ -89,6 +89,46 @@ def load_osm_ways(cfg):
     return nodes, ways, way_tags
 
 
+def trace_from_map(cfg):
+    """Line traced on a georeferenced USGS historical topographic map.
+
+    cfg["trace"]: {"map": GeoTIFF path or URL, "points_px": [[col, row], ...],
+    "snap_px": n}. Each point is snapped to the nearest dark map ink (railroad
+    symbols are black) within snap_px, then converted to lon/lat. NAD27 sheets
+    are shifted to WGS84 with the CONUS mean shift (good to about 5-10 m)."""
+    import pyproj
+    t = cfg["trace"]
+    src = t["map"]
+    path = src
+    if src.startswith("http"):
+        path = os.path.join(CACHE, "topo", os.path.basename(src))
+        if not os.path.exists(path):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            urllib.request.urlretrieve(src, path)
+    page = tifffile.TiffFile(path).pages[0]
+    img = page.asarray().astype(np.int32)
+    sx, sy, _ = page.tags["ModelPixelScaleTag"].value
+    tie = page.tags["ModelTiepointTag"].value
+    dp = page.tags["GeoDoubleParamsTag"].value
+    nad27 = "NAD27" in page.tags["GeoAsciiParamsTag"].value
+    tm = f"+proj=tmerc +lat_0={dp[0]} +lon_0={dp[1]} +k={dp[2]} +x_0=0 +y_0=0 " + \
+         ("+ellps=clrk66 +towgs84=-8,160,176,0,0,0,0" if nad27 else "+ellps=GRS80") + " +units=m +no_defs"
+    inv = pyproj.Transformer.from_crs(tm, "EPSG:4326", always_xy=True)
+    r = int(t.get("snap_px", 6))
+    out = []
+    for c, row in t["points_px"]:
+        win = img[row - r:row + r + 1, c - r:c + r + 1, :3]
+        lum = win.mean(axis=2)
+        sat = win.max(axis=2) - win.min(axis=2)
+        dark = (lum < 95) & (sat < 45)
+        if dark.any():
+            ys, xs = np.nonzero(dark)
+            k = int(np.argmin((ys - r) ** 2 + (xs - r) ** 2))
+            c, row = c - r + int(xs[k]), row - r + int(ys[k])
+        out.append(inv.transform(tie[3] + c * sx, tie[4] - row * sy))
+    return out
+
+
 def chain_ways(nodes, ways, start_lonlat, way_tags=None):
     """Join ways end to end into the longest path, starting near start_lonlat.
     Returns (lon/lat points, tags of the way each point-to-point step came from)."""
@@ -138,7 +178,8 @@ def osm_structures(xz, step_tags):
 def resample(xz, spacing):
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(xz, axis=0).T))]
     t = np.arange(0, d[-1], spacing)
-    t = np.r_[t, d[-1]]
+    if d[-1] - t[-1] > 0.5:          # no zero-length last step
+        t = np.r_[t, d[-1]]
     return np.c_[np.interp(t, d, xz[:, 0]), np.interp(t, d, xz[:, 1])], t
 
 
@@ -224,6 +265,10 @@ def export_image(url, bbox, size, fmt, cache_name, extra=None):
     unless adjustAspectRatio=false; at this latitude that made the terrain 19%
     too tall north-south. The returned extent is checked before use."""
     w, s, e, n = bbox
+    import hashlib
+    cache_name = "%s_%s%s" % (os.path.splitext(cache_name)[0],
+                              hashlib.sha1(("%.6f,%.6f,%.6f,%.6f" % bbox).encode()).hexdigest()[:8],
+                              os.path.splitext(cache_name)[1])   # area in the name: no stale reuse
     params = {"bbox": f"{w},{s},{e},{n}", "bboxSR": 4326, "imageSR": 4326,
               "size": f"{size},{size}", "format": fmt, "adjustAspectRatio": "false"}
     params.update(extra or {})
@@ -266,11 +311,17 @@ def load_fine_dem(route_id, bbox, tiles, tile_px):
 
 def main(route_id):
     cfg = json.load(open(os.path.join(ROOT, "tools", "route_sources", route_id + ".json")))
-    print("OSM ways ...")
-    nodes, ways, way_tags = load_osm_ways(cfg)
-    ll, step_tags = chain_ways(nodes, ways, cfg["start_near_lonlat"], way_tags)
+    print("Track line ...")
+    if cfg.get("trace"):
+        ll = trace_from_map(cfg)
+        step_tags = [{}] * (len(ll) - 1)
+        print(f"  traced {len(ll)} points from {os.path.basename(cfg['trace']['map'])}")
+    else:
+        nodes, ways, way_tags = load_osm_ways(cfg)
+        ll, step_tags = chain_ways(nodes, ways, cfg["start_near_lonlat"], way_tags)
     lonlat = np.array(ll)
-    print(f"  {len(ways)} ways, chained {len(lonlat)} nodes")
+    if not cfg.get("trace"):
+        print(f"  {len(ways)} ways, chained {len(lonlat)} nodes")
 
     # Terrain extent: track bounds plus margin, square, centered.
     lon0, lat0 = lonlat[:, 0].mean(), lonlat[:, 1].mean()
@@ -308,6 +359,16 @@ def main(route_id):
     xz, _ = resample(np.c_[x, z], 5.0)
     xz = np.c_[smooth(xz[:, 0], 5), smooth(xz[:, 1], 5)]
     xz, dist = resample(xz, 5.0)
+    if cfg.get("lateral_offset_m"):
+        # Shift the line sideways, + to the left of the direction of travel
+        # (used to put track on one bank of a mapped creek).
+        t = np.gradient(xz, axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        left = np.c_[t[:, 1], -t[:, 0]]
+        k = max(1, int(60 / 5))
+        left = np.c_[smooth(left[:, 0], k), smooth(left[:, 1], k)]
+        left /= np.linalg.norm(left, axis=1, keepdims=True)
+        xz, dist = resample(xz + cfg["lateral_offset_m"] * left, 5.0)
     if cfg.get("skip_start_m"):
         k = int(np.searchsorted(dist, cfg["skip_start_m"]))
         xz, dist = xz[k:], dist[k:] - dist[k]

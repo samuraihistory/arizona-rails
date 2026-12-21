@@ -1,0 +1,35 @@
+{
+ "id": "baby_mesquite",
+ "title": "Fuel for the Furnaces",
+ "era": [
+  "baby_gauge"
+ ],
+ "perspective": "environment",
+ "trigger": {
+  "from_s": 1250,
+  "to_s": 1580
+ },
+ "text": "Smelting copper takes great heat. Clifton's first adobe smelter burned charcoal made from the mesquite trees nearby, and burros and mules packed wood and ore along trails like this one. Feeding furnaces from the local trees changed the land around the camp. Later, coal and coke came in by rail from far away.",
+ "image": {
+  "path": "res://assets/history/loc_2017652845_morenci_street_1903.jpg",
+  "caption": "\"A Street in the Mining Camp of Morenci, Arizona,\" 1903. A burro carries firewood",
+  "credit": "Stereograph, Underwood & Underwood. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/2017652845/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "mesquite charcoal",
+   "source": "Arizona Daily Star, \"Mine Tales\" on Clifton's early mining",
+   "url": "https://tucson.com/news/local/article_835b06a8-7216-59fe-a8cc-6cf0fdd7e0d2.html"
+  },
+  {
+   "what": "burros, mules and wagons",
+   "source": "Arizona Highways archive, \"Whistling Down the Canyon\"",
+   "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1"
+  }
+ ],
+ "verified": false,
+ "needs_check": "\"Changed the land\" is a general statement: find a source on how much wood was cut and its effect on the land. \"Later, coal and coke came in by rail\" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek.",
+ "review_flag": false
+}

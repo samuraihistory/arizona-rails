@@ -1,0 +1,37 @@
+{
+  "id": "coronado_lower",
+  "name": "Coronado Railroad (Clifton up Chase Creek)",
+  "terrain_margin_m": 1500,
+  "heightmap_size": 1024,
+  "imagery_size": 1024,
+  "smooth_window_m": 150,
+  "grade_segment_m": 150,
+  "grade_change_weight": 0.5,
+  "max_grade": 0.07,
+  "gauge_m": 0.508,
+  "profile_dem": {
+    "tiles": 2,
+    "tile_px": 2048,
+    "robust_iters": 12,
+    "structure_threshold_m": 6,
+    "structure_min_len_m": 20
+  },
+  "locomotive": "placeholder_diesel",
+  "note": "The USGS 1902 Clifton quadrangle (surveyed 1900-1901) shows the railroad beside Chase Creek from the Clifton smelter upstream, but that map's positions are about 100-200 m off compared with modern maps (a first trace from it ran up the hillsides). So the line follows Chase Creek as mapped in OpenStreetMap (ODbL), shifted 12 m onto the left (southwest) bank looking upstream, where a 1903 stereograph (Library of Congress 2017652838) shows the track on a low bench. Ends where the mapped creek ends, near today's mine waste (option 2 in docs/milestone-6-plan.md). Gauge given as the original 20-inch baby gauge.",
+  "needs_check": "Exact alignment unknown: this follows the creek, not a survey of the railroad. Which bank it used along the whole creek, where it crossed, and how far it went are not checked. By 1902 the line may already have been widened to 3 ft; which gauge the era shows needs sources. Today's Chase Creek Street and buildings in Clifton sit on parts of the old route.",
+  "osm_bbox": [
+    -109.34,
+    33.05,
+    -109.29,
+    33.075
+  ],
+  "osm_way_filter": {
+    "name": "Chase Creek",
+    "waterway": "stream"
+  },
+  "start_near_lonlat": [
+    -109.2996,
+    33.0573
+  ],
+  "lateral_offset_m": 12
+}
