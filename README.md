@@ -22,6 +22,8 @@ To rebuild the route and terrain from source data: `pip install -r tools/require
 
 To try the web build locally, serve `build/web/` with any static server (e.g. `python3 -m http.server`). For testing, `index.html?era=modern&start_s=3700` skips the menu and starts the train 3,700 m along the line (desktop: `godot --path . -- --era=modern --start_s=3700`). Add `&debug=1` to show the frame rate and draw calls.
 
+History fact-check: `docs/fact-check-sheet.md` lists every claim with its sources (regenerate with `python3 tools/fact_check_sheet.py`); `python3 tools/mark_verified.py <entry_id>` marks a checked entry and removes its DRAFT label.
+
 Timetables: `tools/curve_speed_limits.py <route>` suggests curve speed limits; `godot --headless --path . -s tools/time_run.gd -- <era>` drives an era's timetable on autopilot and prints arrival times.
 
 Track alignment © OpenStreetMap contributors (ODbL). Elevation and imagery: USGS / USDA, public domain. See `assets/ATTRIBUTION.md`.
