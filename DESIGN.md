@@ -1,4 +1,4 @@
-# Arizona Rails: Copper Country — Design Document (v0.2)
+# Arizona Rails: Copper Country — Design Document (v0.3)
 
 ## 1. Concept
 Drive trains across Arizona through different eras of its history. Driving is the hook; the history is the point. Each era changes the locomotive, the landscape, the people you meet, and the story you learn. The player earns understanding, not just points.
@@ -21,9 +21,13 @@ Milestones 1 and 2 use a placeholder test track and do not depend on the route. 
 The v0.1 draft used the Grand Canyon Railway (Williams to South Rim) as the slice, with eras 1901 / 1920s–1960s / 1989–today. None of its dates were verified.
 
 ## 3. Gameplay
-- **Controls:** throttle, brake, whistle, reverser. Keyboard first, simple touch layout later.
-- **Goals per run:** reach stations on time, stop within a marked zone, obey speed limits, manage fuel/water (steam era) or fuel (diesel).
-- **Scoring:** punctuality, smoothness, safety. Kept light; the learning loop matters more.
+**Play style:** in the tradition of Japanese driving sims (cab view, notched controls, precision stops to a timetable). The game takes the genre's mechanics, not any one game's look, UI art, sounds or name.
+
+- **View:** driver's-eye cab view is the main camera, looking out the front window. An outside chase camera is optional.
+- **Cab dashboard:** speed, current notch, speed limit, next stop, distance to the stop mark, clock and timetable time.
+- **Controls:** notched, not sliders. Throttle notches (e.g. P1–P5 for diesel; steam uses notched regulator and cutoff steps), brake notches (e.g. B1–B8) and emergency (EB), plus whistle and reverser. Keyboard first, simple touch layout later. The exact notch counts per locomotive live in `data/locomotives/`.
+- **Goals per run:** reach stations on time to the second, stop on the platform mark, obey speed limits, manage fuel/water (steam era) or fuel (diesel).
+- **Scoring:** each stop is graded by distance from the stop mark (in feet) and seconds off the timetable, plus smoothness (no hard brake jerks) and safety (no overspeed, no EB). Shown on a short stop-result card. Kept light; the learning loop matters more.
 - **History triggers:** zones along the route reveal a card (photo, short text, source). Some are optional "look around" points; some are story beats tied to missions.
 - **Missions:** short goals tied to the era, such as "Deliver supplies to the construction camp" or "Bring the tour group to the El Tovar stop before sunset."
 - **Codex:** a journal of everything discovered, with sources. Doubles as a study tool for class.
@@ -35,7 +39,7 @@ The v0.1 draft used the Grand Canyon Railway (Williams to South Rim) as the slic
 Route stored as control points (x, elevation, z) in `data/routes/`. Built into a spline at load time. The train position is `s` meters along the spline. Grade and curvature derived from the spline.
 
 ### 4.2 Train physics (1D, pure functions)
-State: `s`, `v`, throttle, brake. Forces: tractive effort curve (per locomotive), rolling resistance, grade resistance (mass × g × grade), curve resistance (simple), braking. Integrate at fixed timestep. Per-locomotive data: mass, power or tractive effort curve, max speed, brake strength, consist weight. Needs unit tests (hill climbing, stopping distance, determinism).
+State: `s`, `v`, throttle notch, brake notch. Each notch maps to a fraction of tractive effort or brake force, set per locomotive. Forces: tractive effort curve (per locomotive), rolling resistance, grade resistance (mass × g × grade), curve resistance (simple), braking. Integrate at fixed timestep. Per-locomotive data: mass, power or tractive effort curve, max speed, brake strength, consist weight. Needs unit tests (hill climbing, stopping distance, determinism).
 
 ### 4.3 Steam vs diesel
 Same sim, different locomotive definitions. Steam adds simple boiler pressure, water, and coal. Diesel is simpler. Keep the steam model approachable, not a full simulation.
@@ -47,13 +51,13 @@ Same sim, different locomotive definitions. Steam adds simple boiler pressure, w
 `data/history/<id>.json` entries: id, title, text, era(s), trigger (`s` range or station), image reference, `perspective` (one of `company`, `workers`, `community`, `environment`, `indigenous`, `traveler`), `sources[]` (at least one), `verified` (default `false`), `needs_check`. Field names are snake_case.
 
 ### 4.6 Rendering
-Godot 4 (Forward+ / Compatibility renderer for web). Track as `Path3D` / `Curve3D`. Terrain from USGS 3DEP heightmaps, decimated. Low-poly props placed from data. Fixed palette per era. Sky/lighting changes with time of day. LOD and instancing for scenery.
+Godot 4. Web export uses the Compatibility renderer (WebGL 2), which limits lighting effects, so the realistic look leans on good textures, baked or simple lighting, fog and sky rather than heavy post-processing. Track as `Path3D` / `Curve3D`. Terrain from USGS 3DEP heightmaps with realistic textures (CC0 PBR sets such as ambientCG or Poly Haven, or public-domain aerial imagery such as USDA NAIP). Realistic, not low-poly, scenery and props placed from data. Per-era palette and lighting. Two quality presets (Chromebook and desktop). Sky/lighting changes with time of day. LOD and instancing for scenery.
 
 ### 4.7 Audio
 Looped engine/rail sounds modulated by speed and throttle, whistle, bell, station ambience. CC0 or licensed only.
 
 ### 4.8 UI
-Minimal cab HUD (speed, throttle, brake, next stop, limit), history card overlay, codex screen, era-select menu.
+Cab dashboard (speed, notch, limit, next stop, distance to stop mark, clock), stop-result card, history card overlay, codex screen, era-select menu.
 
 ## 5. Tech stack
 Godot 4.x, GDScript only, GUT for tests. Web export (single-threaded) first, desktop later. Data in JSON with a validation script (`tools/validate_data.gd`). Details in `CLAUDE.md`.
@@ -71,10 +75,10 @@ project.godot  export_presets.cfg  DESIGN.md  CLAUDE.md  README.md
 ```
 
 ## 7. Milestones
-1. **Moving train:** a box on a `Path3D` with a camera, running in the browser (web export).
-2. **Driving:** throttle, brake, grade, speed HUD, with unit-tested physics.
+1. **Moving train:** a box on a `Path3D` with a driver's-eye camera, running in the browser (web export).
+2. **Driving:** notched throttle and brake, grade, cab dashboard, with unit-tested physics.
 3. **Real terrain:** USGS-based heightmap along the chosen copper line's corridor, simple track mesh.
-4. **Stations and goals:** stopping zones, scoring, speed limits.
+4. **Stations and goals:** stop marks, timetable, stop-result scoring (feet off the mark, seconds off time), speed limits.
 5. **One era complete:** locomotive model, scenery, music, history triggers, codex.
 6. **Second and third eras** added purely through data plus new assets.
 7. **Polish and classroom pass:** playtest with students, performance on Chromebooks, accessibility (colorblind-safe HUD, captions, keyboard-only).
@@ -88,7 +92,8 @@ project.godot  export_presets.cfg  DESIGN.md  CLAUDE.md  README.md
 - Flag labor conflict, deportation and Indigenous entries for Steven's review.
 
 ## 9. Risks
-- **3D art is the bottleneck.** Mitigation: stylized low-poly, CC0 packs, Blender scripts for simple locomotives.
+- **3D art is the bottleneck, more so with a realistic look.** Mitigation: CC0 PBR textures and models, real elevation and aerial imagery, cab view (the player mostly sees track, terrain and the cab interior), Blender scripts for locomotives.
+- **Realistic look vs. school hardware.** Mitigation: Compatibility renderer, quality presets, texture and draw-call budgets measured from Milestone 3 on.
 - **Scope creep.** Mitigation: vertical slice first, era-as-data.
 - **Preachy history.** Mitigation: short cards, discovery-driven, missions that make the history matter to the player.
 - **Performance on school hardware.** Mitigation: budget early, test on a real Chromebook.

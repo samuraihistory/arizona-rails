@@ -7,7 +7,7 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 * Godot 4.x (latest stable), GDScript only. No C#.
 * Tests: GUT (Godot Unit Test) for the pure simulation code.
 * Export targets: Web (HTML5, single-threaded export so it runs on itch.io and school Chromebooks) first; desktop later.
-* Performance target: 60 fps on integrated graphics. Low-poly, flat-shaded look. Keep draw calls and texture sizes small.
+* Performance target: 60 fps on integrated graphics (Chromebook quality preset). Realistic look within that budget. Keep draw calls and texture sizes in check.
 
 ## Commands (adjust once the project exists)
 
@@ -38,8 +38,9 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 
 ## Art and assets
 
-* Stylized low-poly, flat-shaded. Palette: dark umber ground, copper accent `#e08a4a`, verdigris `#4fa391`, parchment `#efe3cc`.
-* Models as glTF/GLB, each under ~1 MB where possible. CC0 packs preferred (Kenney, Quaternius). Log every third-party asset in `assets/ATTRIBUTION.md`.
+* Plays in the style of Japanese driving sims (driver's-eye cab view, notched controls, precision stops to a timetable). Take the genre's mechanics only: never copy a specific game's UI art, sounds, music, models or name.
+* Realistic-looking scenery, not low-poly. UI palette: dark umber, copper accent `#e08a4a`, verdigris `#4fa391`, parchment `#efe3cc`.
+* Models as glTF/GLB, kept small (budget per model set in Milestone 3). CC0 sources preferred (Poly Haven, ambientCG; Kenney/Quaternius for placeholders). Log every third-party asset in `assets/ATTRIBUTION.md`.
 * Terrain from USGS 3DEP elevation data, processed by scripts in `tools/`. Do not hand-sculpt terrain.
 * Fonts: Alegreya SC / Alegreya / Barlow Condensed (OFL), matching the mockup.
 
