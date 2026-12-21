@@ -12,7 +12,11 @@ var timetable: Timetable
 var monitor: RunMonitor
 var autopilot: AutoDriver   ## set while the demo driver is on (P)
 
-const CAB_EYE := Vector3(0.65, 3.55, 3.9)     ## engineer's seat (right side), behind the short hood
+## Engineer's seat (right side) per locomotive model, in train coordinates (front at z = 0).
+const CAB_EYES := {
+	"hood_unit": Vector3(0.65, 3.55, 3.9),      # behind the short hood
+	"steam_2_8_0": Vector3(0.65, 2.95, 8.7),   # looking along the boiler
+}
 const TRUCK_FROM_END := 2.8
 
 var _vehicles: Array = []   ## [{node, offset (m from train front to vehicle front), length}]
@@ -35,7 +39,7 @@ func setup(p_track: Track, spec: LocoSpec, p_timetable: Timetable = null, start_
 	var audio := TrainAudio.new()
 	audio.sim = sim
 	add_child(audio)
-	cab_camera.position = CAB_EYE
+	cab_camera.position = CAB_EYES.get(spec.loco_model, CAB_EYES["hood_unit"])
 	cab_camera.rotation = Vector3(deg_to_rad(-4.0), 0, 0)
 	if timetable:
 		monitor = RunMonitor.new(timetable)
@@ -71,6 +75,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		sim.set_reverser(sim.reverser + 1)
 	elif event.is_action_pressed("reverser_back"):
 		sim.set_reverser(sim.reverser - 1)
+	elif sim.steam and event.is_action_pressed("cutoff_longer"):
+		sim.steam.set_cutoff_index(sim.steam.cutoff_index - 1)
+	elif sim.steam and event.is_action_pressed("cutoff_shorter"):
+		sim.steam.set_cutoff_index(sim.steam.cutoff_index + 1)
+	elif sim.steam and event.is_action_pressed("fireman_toggle"):
+		sim.steam.auto_fireman = not sim.steam.auto_fireman
+	elif sim.steam and not sim.steam.auto_fireman and event.is_action_pressed("fire_more"):
+		sim.steam.firing = minf(1.0, snappedf(sim.steam.firing + 0.25, 0.25))
+	elif sim.steam and not sim.steam.auto_fireman and event.is_action_pressed("fire_less"):
+		sim.steam.firing = maxf(0.0, snappedf(sim.steam.firing - 0.25, 0.25))
+	elif sim.steam and not sim.steam.auto_fireman and event.is_action_pressed("injector"):
+		sim.steam.injector_on = not sim.steam.injector_on
 	elif event.is_action_pressed("toggle_camera"):
 		toggle_camera()
 	elif event.is_action_pressed("autopilot") and monitor:
@@ -85,9 +101,18 @@ func _build_consist(spec: LocoSpec) -> void:
 		v["node"].queue_free()
 	_vehicles.clear()
 	var mat := VehicleMeshes.material()
-	var lead_mesh := VehicleMeshes.hood_unit(spec.unit_length_m, true)
-	var loco_mesh := VehicleMeshes.hood_unit(spec.unit_length_m)
-	var car_mesh := VehicleMeshes.tank_car(spec.car_length_m) if spec.cars > 0 else null
+	var gauge := track.gauge
+	var lead_mesh: Mesh
+	var loco_mesh: Mesh
+	if spec.loco_model == "steam_2_8_0":
+		lead_mesh = VehicleMeshes.steam_2_8_0(spec.unit_length_m, gauge, true)
+		loco_mesh = VehicleMeshes.steam_2_8_0(spec.unit_length_m, gauge)
+	else:
+		lead_mesh = VehicleMeshes.hood_unit(spec.unit_length_m, true)
+		loco_mesh = VehicleMeshes.hood_unit(spec.unit_length_m)
+	var car_mesh: Mesh = null
+	if spec.cars > 0:
+		car_mesh = VehicleMeshes.ore_car(spec.car_length_m, gauge) if spec.car_model == "ore_car" else VehicleMeshes.tank_car(spec.car_length_m)
 	var offset := 0.0
 	for i in spec.units + spec.cars:
 		var is_loco := i < spec.units
@@ -106,8 +131,9 @@ func _place() -> void:
 	for v in _vehicles:
 		var front: float = sim.s - v["offset"]
 		var len: float = v["length"]
-		var pf := track.frame_at(front - TRUCK_FROM_END)
-		var pr := track.frame_at(front - len + TRUCK_FROM_END)
+		var truck := minf(TRUCK_FROM_END, len * 0.18)
+		var pf := track.frame_at(front - truck)
+		var pr := track.frame_at(front - len + truck)
 		var mid := track.frame_at(front - len / 2.0)
 		var dir := pf.origin - pr.origin
 		var t := mid

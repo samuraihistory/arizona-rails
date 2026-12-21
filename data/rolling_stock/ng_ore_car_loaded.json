@@ -1,0 +1,12 @@
+{
+ "id": "ng_ore_car_loaded",
+ "name": "3-ft gauge ore car (loaded, placeholder)",
+ "placeholder": true,
+ "verified": false,
+ "needs_check": "Weight and length are placeholders; research Morenci Southern rolling stock.",
+ "sources": [],
+ "gross_t": 16.0,
+ "length_m": 8.0,
+ "rolling_resistance": 0.0025,
+ "model": "ore_car"
+}

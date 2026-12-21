@@ -1,0 +1,31 @@
+{
+ "id": "placeholder_ng_2_8_0",
+ "name": "3-ft gauge 2-8-0 steam locomotive (placeholder)",
+ "kind": "steam",
+ "placeholder": true,
+ "verified": false,
+ "note": "Round numbers in the range of small 3-ft gauge 2-8-0 freight engines of about 1900. Not any specific Morenci Southern engine.",
+ "needs_check": "Research the Morenci Southern's actual locomotives (builder, wheel arrangement, weight, cylinders, boiler pressure, fuel: coal, wood or oil) and replace these values. Steam figures are tuned for gameplay.",
+ "sources": [],
+ "mass_t": 55,
+ "max_tractive_effort_kn": 75,
+ "power_kw": 370,
+ "max_speed_mph": 30,
+ "power_notches": 5,
+ "brake_notches": 6,
+ "max_service_brake_mps2": 0.6,
+ "emergency_brake_mps2": 0.9,
+ "rolling_resistance": 0.0025,
+ "aero_drag_n_per_mps2": 5.0,
+ "length_m": 17.0,
+ "steam": {
+  "boiler_pressure_kpa": 1100,
+  "steam_rate_kg_s": 1.6,
+  "boiler_capacity_kg_per_kpa": 0.6,
+  "boiler_water_kg": 300,
+  "tender_water_kg": 11000,
+  "fuel_kg": 6000,
+  "steam_per_fuel": 6.0
+ },
+ "model": "steam_2_8_0"
+}

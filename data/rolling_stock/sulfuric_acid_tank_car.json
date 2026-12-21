@@ -13,5 +13,6 @@
  ],
  "gross_t": 119.3,
  "length_m": 15.0,
- "rolling_resistance": 0.0018
+ "rolling_resistance": 0.0018,
+ "model": "tank_car"
 }

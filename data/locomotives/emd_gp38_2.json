@@ -33,5 +33,6 @@
  "emergency_brake_mps2": 1.0,
  "rolling_resistance": 0.0018,
  "aero_drag_n_per_mps2": 9.0,
- "length_m": 18.0
+ "length_m": 18.0,
+ "model": "hood_unit"
 }

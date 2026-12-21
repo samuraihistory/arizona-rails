@@ -17,6 +17,8 @@ var _notch_labels: Dictionary = {}   # handle int -> Label
 var _readouts: Dictionary = {}       # key -> Label
 var datum_m := 0.0                   # added to track heights to give real elevation
 var timetable: Timetable
+var _steam_line: Label
+var _help: Label
 var monitor: RunMonitor
 var _built_for := ""
 var _shown_handle := 999
@@ -58,7 +60,12 @@ func _ready() -> void:
 	strip.name = "NotchStrip"
 	strip.add_theme_constant_override("separation", 4)
 	mid.add_child(strip)
-	mid.add_child(_caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   H horn   C camera   P autopilot   J journal   M music   Esc menu", 13))
+	_steam_line = _caption("", 16)
+	_steam_line.add_theme_color_override("font_color", PARCHMENT)
+	_steam_line.visible = false
+	mid.add_child(_steam_line)
+	_help = _caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   H horn   C camera   P autopilot   J journal   M music   Esc menu", 13)
+	mid.add_child(_help)
 
 	var grid := GridContainer.new()
 	grid.columns = 4
@@ -120,6 +127,11 @@ func show_state(sim: TrainSim) -> void:
 	if _built_for != sim.spec.id:
 		_build_strip(sim)
 	_speedo.mph = absf(sim.v) * MPS_TO_MPH
+	if sim.steam:
+		if not _steam_line.visible:
+			_steam_line.visible = true
+			_help.text = "Up/W regulator   Down/S brake   Space EB   [ ] cutoff   F fireman auto/manual (T/G fire, I injector)   H whistle   C camera   J journal   Esc menu"
+		_steam_line.text = steam_text(sim.steam)
 	if sim.handle != _shown_handle:
 		_style_strip(sim)
 	_readouts["REVERSER"].text = ["R", "N", "F"][sim.reverser + 1]
@@ -168,3 +180,16 @@ func _style_strip(sim: TrainSim) -> void:
 		box.set_corner_radius_all(3)
 		l.add_theme_stylebox_override("normal", box)
 		l.add_theme_color_override("font_color", UMBER if on else col.darkened(0.15))
+
+
+static func steam_text(m: SteamModel) -> String:
+	var t := "Boiler %d psi · Glass %d%% · Cutoff %d%% · " % [
+		roundi(m.pressure * 0.145038), roundi(m.water * 100.0), roundi(m.cutoff() * 100.0)]
+	if m.auto_fireman:
+		t += "Fireman auto"
+	else:
+		t += "Fire %d%% · Injector %s" % [roundi(m.firing * 100.0), "on" if m.injector_on else "off"]
+	t += " · Coal %d%% · Water %d%%" % [roundi(100.0 * m.fuel_kg / m.fuel_max), roundi(100.0 * m.tender_water_kg / m.tender_water_max)]
+	if m.water < 0.2:
+		t += " · LOW WATER"
+	return t

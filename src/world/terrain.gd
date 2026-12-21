@@ -13,7 +13,7 @@ var info: Dictionary = {}
 var ground: HeightField          ## CPU heights, for placing scenery
 
 
-func build(p_info: Dictionary) -> void:
+func build(p_info: Dictionary, use_aerial := true) -> void:
 	info = p_info
 	for c in get_children():
 		c.queue_free()
@@ -30,6 +30,7 @@ func build(p_info: Dictionary) -> void:
 	mat.set_shader_parameter("heightmap", ImageTexture.create_from_image(himg))
 	mat.set_shader_parameter("aerial", load(info["aerial"]))
 	mat.set_shader_parameter("detail", _detail_texture())
+	mat.set_shader_parameter("use_aerial", use_aerial)
 	mat.set_shader_parameter("size_m", size_m)
 	mat.set_shader_parameter("samples", float(samples))
 	mat.set_shader_parameter("h_min", float(info["height_min_m"]))

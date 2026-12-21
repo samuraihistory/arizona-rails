@@ -57,7 +57,7 @@ func _load_era(era_id: String, start_s: float) -> void:
 		var info := Game.load_terrain(route["terrain"])
 		if info.is_empty():
 			return
-		terrain.build(info)
+		terrain.build(info, era.ground != "period")
 		cab.datum_m = float(info["datum_m"])
 		if era.scenery_set != "":
 			var sc := Game.load_scenery(era.scenery_set)

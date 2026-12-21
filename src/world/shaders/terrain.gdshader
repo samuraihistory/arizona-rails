@@ -14,8 +14,13 @@ uniform float h_max = 1.0;
 uniform float detail_scale = 0.06;
 uniform float detail_strength = 0.35;
 uniform float photo_light = 0.55;   // how much the photo's own shading replaces scene lighting
+uniform bool use_aerial = true;     // false: period ground colors (historic eras; today's photo shows the modern mine)
+uniform vec3 soil = vec3(0.30, 0.22, 0.15);   // linear color values
+uniform vec3 rock = vec3(0.25, 0.20, 0.17);
+uniform vec3 scrub = vec3(0.14, 0.16, 0.09);
 
 varying vec2 world_xz;
+varying float up;
 
 float texel_h(ivec2 p) {
 	int last = int(samples) - 1;
@@ -45,14 +50,24 @@ void vertex() {
 	float hx = height_at(world.xz + vec2(e, 0.0)) - height_at(world.xz - vec2(e, 0.0));
 	float hz = height_at(world.xz + vec2(0.0, e)) - height_at(world.xz - vec2(0.0, e));
 	NORMAL = normalize(vec3(-hx, 2.0 * e, -hz));
+	up = NORMAL.y;
 }
 
 void fragment() {
 	vec2 uv = (world_xz + size_m * 0.5) / size_m;
-	vec3 col = texture(aerial, uv).rgb;
 	float n = texture(detail, world_xz * detail_scale).r;
+	vec3 col;
+	if (use_aerial) {
+		col = texture(aerial, uv).rgb;
+	} else {
+		float steep = smoothstep(0.93, 0.75, up);
+		float n2 = texture(detail, world_xz * detail_scale * 0.13).r;
+		col = mix(soil, rock, steep);
+		col = mix(col, scrub, smoothstep(0.55, 0.75, n2) * (1.0 - steep) * 0.8);
+	}
 	col *= mix(1.0, 0.7 + 0.6 * n, detail_strength);
-	ALBEDO = col * (1.0 - photo_light);
-	EMISSION = col * photo_light * 0.55;
+	float baked = use_aerial ? photo_light : 0.0;
+	ALBEDO = col * (1.0 - baked);
+	EMISSION = col * baked * 0.55;
 	ROUGHNESS = 1.0;
 }

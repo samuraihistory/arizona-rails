@@ -19,6 +19,12 @@ const KEYS := {
 	"horn": [KEY_H],
 	"music": [KEY_M],
 	"menu": [KEY_ESCAPE],
+	"cutoff_longer": [KEY_BRACKETLEFT],
+	"cutoff_shorter": [KEY_BRACKETRIGHT],
+	"fireman_toggle": [KEY_F],
+	"fire_more": [KEY_T],
+	"fire_less": [KEY_G],
+	"injector": [KEY_I],
 	"journal": [KEY_J],
 }
 
@@ -131,7 +137,7 @@ func list_eras() -> Array:
 	for f in DirAccess.get_files_at("%s/eras" % DATA_DIR):
 		if f.ends_with(".json"):
 			var d = load_json("%s/eras/%s" % [DATA_DIR, f])
-			if typeof(d) == TYPE_DICTIONARY and Era.validate(d).is_empty():
+			if typeof(d) == TYPE_DICTIONARY and Era.validate(d).is_empty() and not d.get("hidden", false):
 				out.append(d)
 	out.sort_custom(func(a, b): return a.get("order", 0) < b.get("order", 0))
 	return out

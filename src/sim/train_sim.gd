@@ -23,6 +23,7 @@ var v := 0.0                ## signed m/s, + toward increasing s
 var handle := 0
 var reverser := 1
 var time := 0.0
+var steam: SteamModel = null    ## set for steam locomotives
 var _accumulator := 0.0
 
 
@@ -30,6 +31,9 @@ func _init(p_spec: LocoSpec, p_profile: TrackProfile, start_s := 0.0) -> void:
 	spec = p_spec
 	profile = p_profile
 	s = clampf(start_s, 0.0, profile.length)
+	if spec.kind == "steam":
+		steam = SteamModel.from_dict(spec.raw)
+		steam.scale(spec.units)
 
 
 func min_handle() -> int:
@@ -59,6 +63,8 @@ func tractive_force() -> float:
 	if v * reverser >= spec.max_speed_mps:
 		return 0.0
 	var f := float(handle) / spec.power_notches
+	if steam:
+		return reverser * steam.tractive_effort(f, absf(v))
 	var speed := maxf(absf(v), 0.5)
 	return reverser * f * minf(spec.max_tractive_n, spec.power_w / speed)
 
@@ -100,7 +106,10 @@ func brake_force() -> float:
 
 
 func step() -> void:
-	var drive := tractive_force() + grade_force()
+	var pull := tractive_force()
+	if steam:
+		steam.step(FIXED_DT, pull * v, maxf(float(handle) / spec.power_notches, 0.0))
+	var drive := pull + grade_force()
 	var hold := resistance() + brake_force()
 	if absf(v) < STOP_EPS:
 		if absf(drive) <= hold:
@@ -144,4 +153,4 @@ func label_for(n: int) -> String:
 		return "B%d" % -n
 	if n == 0:
 		return "N"
-	return "P%d" % n
+	return ("R%d" if steam else "P%d") % n

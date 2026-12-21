@@ -6,7 +6,10 @@ Decided (Steven): **terrain option 2, shorter routes first** (stop each historic
 Working defaults until Steven says otherwise: automatic fireman with an optional manage-the-fire mode; inclines as history cards only.
 Still open: confirm eras/years/names, the 1917 deportations, preferred labor-history sources, the mockup.
 
-Done: step 1 (route select screen); step 2 for the Morenci Southern (route and terrain built, see below).
+Done: step 1 (route select screen); step 2 for the Morenci Southern (route and terrain built, see below); step 3 (steam).
+
+### Step 3 result: steam
+`SteamModel` (pure, tested): regulator on the power notches (R1-R5), cutoff in six steps ([ and ]), boiler pressure, water glass, tender water and fuel. Automatic fireman by default; F switches to manual (T/G firing, I injector). Long cutoff pulls harder and uses more steam; pressure falls on a hard climb without firing; no water, no pulling. Procedural 2-8-0 with tender, narrow-gauge ore cars, open-cab view along the boiler. Synthesized exhaust chuffs (four per driver turn), whistle and blower hiss. Historic eras can turn off the aerial photo (`"ground": "period"`). A hidden preview era (`?era=loops_preview`) runs the placeholder 2-8-0 with four ore cars on the lower Morenci Southern; with eight cars it stalls on the 4.2% grade in the loops, a real tonnage limit worth a history card.
 
 ### Step 2 result: lower Morenci Southern
 `data/routes/morenci_southern_lower.json`, 9.6 miles of 3-ft gauge, from the junction with today's Arizona Eastern line to just below the tailings. OpenStreetMap maps it as abandoned with tunnels and bridges tagged; the 1997 USGS map shows it as an abandoned line with "Tunnel(s)" at the loops. Profile from lidar along the old grade (83% within 2 m): about 3,430 ft at the junction, a summit near 3,705 ft at 9.3 km, down to a river bridge near 3,460 ft at 12.4 km, then up through the loops and a tunnel to about 3,740 ft where the mapped line ends. Not yet playable: it needs the steam locomotive (step 3) and an era (step 4).

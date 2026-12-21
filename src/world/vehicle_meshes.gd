@@ -141,3 +141,97 @@ static func _cylinder_x(st: SurfaceTool, center: Vector3, r: float, width: float
 				st.set_color(col)
 				st.set_normal(Vector3(side, 0, 0))
 				st.add_vertex(v)
+
+## Small narrow-gauge 2-8-0 with its tender, as one vehicle. Front toward -Z.
+## open_cab builds the cab as a frame for the cab camera.
+static func steam_2_8_0(length := 17.0, gauge := 0.914, open_cab := false) -> ArrayMesh:
+	var st := _begin()
+	var black := Color("1d1d1c")
+	var smoke := Color("2b2b2a")
+	var half := length / 2.0
+	var wx := gauge / 2.0 + 0.06
+	var front := -half
+	# engine frame, pilot and cylinders
+	_box(st, Vector3(0, 0.95, front + 5.0), Vector3(1.7, 0.3, 9.6), FRAME)
+	_box(st, Vector3(0, 0.75, front + 0.25), Vector3(1.9, 0.5, 0.5), ACCENT.darkened(0.4))
+	for side in [-1.0, 1.0]:
+		_box(st, Vector3(side * 0.95, 1.0, front + 1.9), Vector3(0.45, 0.55, 0.95), smoke)
+	# pilot wheels and four pairs of drivers
+	for side in [-1.0, 1.0]:
+		_cylinder_x(st, Vector3(side * wx, 0.32, front + 1.6), 0.32, 0.12, Color("333130"), 12)
+		for z in [front + 3.4, front + 4.6, front + 5.8, front + 7.0]:
+			_cylinder_x(st, Vector3(side * wx, 0.47, z), 0.47, 0.12, Color("3a2a22"), 16)
+		_box(st, Vector3(side * (wx + 0.1), 0.5, front + 5.2), Vector3(0.05, 0.08, 3.8), Color("6a6560"))   # side rods
+	# boiler, smokebox, stack, domes
+	_cylinder_z(st, Vector3(0, 1.85, front + 5.0), 0.62, 6.4, black, 18)
+	_cylinder_z(st, Vector3(0, 1.85, front + 1.35), 0.66, 0.9, smoke, 18)
+	_cylinder_y(st, Vector3(0, 2.4, front + 1.4), 0.2, 0.95, smoke, 12)
+	_cylinder_y(st, Vector3(0, 2.4, front + 1.4), 0.3, 0.2, smoke, 12)          # stack lip at the top
+	_cylinder_y(st, Vector3(0, 2.4, front + 4.2), 0.3, 0.4, black, 12)          # steam dome
+	_cylinder_y(st, Vector3(0, 2.4, front + 5.6), 0.27, 0.3, black, 12)         # sand dome
+	_box(st, Vector3(0, 2.62, front + 1.05), Vector3(0.28, 0.24, 0.2), Color("d8c9a0"))   # headlight
+	# cab
+	var cab_front := front + 8.2
+	var cab_len := 2.3
+	if open_cab:
+		_box(st, Vector3(0, 1.75, cab_front + 0.05), Vector3(2.3, 1.3, 0.1), black)          # front wall, low
+		for side in [-1.0, 1.0]:
+			_box(st, Vector3(side * 1.12, 1.75, cab_front + cab_len / 2.0), Vector3(0.08, 1.3, cab_len), black)
+			_box(st, Vector3(side * 1.1, 2.85, cab_front + 0.06), Vector3(0.12, 0.95, 0.12), FRAME)
+			_box(st, Vector3(side * 1.1, 2.85, cab_front + cab_len - 0.06), Vector3(0.12, 0.95, 0.12), FRAME)
+		_box(st, Vector3(0, 3.38, cab_front + cab_len / 2.0), Vector3(2.5, 0.1, cab_len + 0.3), Color("2a2622"))
+		_box(st, Vector3(0, 2.0, cab_front + 0.35), Vector3(1.3, 0.9, 0.5), Color("3b3632"))     # backhead
+		_box(st, Vector3(0.45, 2.55, cab_front + 0.2), Vector3(0.22, 0.22, 0.08), Color("c8b27a"))  # gauge
+	else:
+		_box(st, Vector3(0, 2.25, cab_front + cab_len / 2.0), Vector3(2.3, 2.3, cab_len), black)
+		_box(st, Vector3(0, 3.42, cab_front + cab_len / 2.0), Vector3(2.5, 0.1, cab_len + 0.3), Color("2a2622"))
+		for side in [-1.0, 1.0]:
+			_box(st, Vector3(side * 1.16, 2.75, cab_front + cab_len / 2.0), Vector3(0.03, 0.6, 0.9), WINDOW)
+	# tender
+	var tz := cab_front + cab_len + 0.6
+	var tlen := (front + length - 0.2) - tz
+	_box(st, Vector3(0, 0.95, tz + tlen / 2.0), Vector3(1.9, 0.3, tlen), FRAME)
+	_box(st, Vector3(0, 1.8, tz + tlen / 2.0), Vector3(2.1, 1.4, tlen), black)
+	_box(st, Vector3(0, 2.6, tz + 1.0), Vector3(1.8, 0.35, 1.6), Color("101010"))   # coal
+	for z in [tz + 1.0, tz + tlen - 1.0]:
+		_box(st, Vector3(0, 0.55, z), Vector3(1.6, 0.4, 1.6), TRUCK)
+		for dz in [-0.5, 0.5]:
+			for side in [-1.0, 1.0]:
+				_cylinder_x(st, Vector3(side * wx, 0.3, z + dz), 0.3, 0.1, Color("333130"), 10)
+	_box(st, Vector3(0, 1.3, tz + tlen / 2.0), Vector3(2.12, 0.08, tlen), ACCENT.darkened(0.45))
+	return st.commit()
+
+
+## Narrow-gauge ore car (gondola) with a heaped load.
+static func ore_car(length := 8.0, gauge := 0.914) -> ArrayMesh:
+	var st := _begin()
+	var wood := Color("5a4632")
+	var wx := gauge / 2.0 + 0.05
+	_box(st, Vector3(0, 0.85, 0), Vector3(1.9, 0.25, length - 0.3), FRAME)
+	_box(st, Vector3(0, 1.0, 0), Vector3(2.1, 0.1, length - 0.4), wood)
+	for side in [-1.0, 1.0]:
+		_box(st, Vector3(side * 1.03, 1.45, 0), Vector3(0.08, 0.9, length - 0.4), wood)
+	for e in [-1.0, 1.0]:
+		_box(st, Vector3(0, 1.45, e * (length / 2.0 - 0.24)), Vector3(2.1, 0.9, 0.08), wood)
+	_box(st, Vector3(0, 1.75, 0), Vector3(1.9, 0.4, length - 0.8), Color("6e5a48"))     # ore
+	for z in [-length / 2 + 1.3, length / 2 - 1.3]:
+		_box(st, Vector3(0, 0.5, z), Vector3(1.4, 0.35, 1.4), TRUCK)
+		for dz in [-0.45, 0.45]:
+			for side in [-1.0, 1.0]:
+				_cylinder_x(st, Vector3(side * wx, 0.28, z + dz), 0.28, 0.1, Color("333130"), 10)
+	return st.commit()
+
+
+static func _cylinder_y(st: SurfaceTool, base: Vector3, r: float, h: float, col: Color, seg: int) -> void:
+	for i in seg:
+		var a0 := TAU * i / seg
+		var a1 := TAU * (i + 1) / seg
+		var d0 := Vector3(cos(a0), 0, sin(a0)) * r
+		var d1 := Vector3(cos(a1), 0, sin(a1)) * r
+		var up := Vector3(0, h, 0)
+		_quad(st, base + d0, base + d1, base + d1 + up, base + d0 + up, (d0 + d1).normalized(), col)
+		for v in [base + up, base + d1 + up, base + d0 + up]:
+			st.set_color(col)
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v)
+

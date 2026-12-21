@@ -3,7 +3,15 @@ extends GutTest
 
 
 func test_auto_driver_keeps_the_morenci_timetable():
-	var era := Game.load_era("modern")
+	_keeps_timetable("modern")
+
+
+func test_auto_driver_gets_the_steam_preview_over_the_loops():
+	_keeps_timetable("loops_preview")
+
+
+func _keeps_timetable(era_id: String) -> void:
+	var era := Game.load_era(era_id)
 	var tt := Game.load_timetable(era.timetable)
 	var route := Game.load_route(tt.route)
 	var spec := Game.load_train(era)
@@ -12,7 +20,7 @@ func test_auto_driver_keeps_the_morenci_timetable():
 	var mon := RunMonitor.new(tt)
 	var drv := AutoDriver.new(sim, tt, mon)
 	var over := 0.0
-	for i in 60 * 60 * 60:
+	for i in 60 * 60 * 75:
 		drv.drive()
 		sim.step()
 		mon.observe(sim)

@@ -33,6 +33,7 @@ All from the Library of Congress; resized, cropped and converted to grayscale fo
 | Diesel locomotive idle (loop cut from "Diesel locomotive stopped", #0369) | `assets/audio/diesel_idle_loop.ogg` | BigSoundBank, https://bigsoundbank.com/diesel-locomotive-stopped-s0369.html | CC0 |
 | Wheel and rail noise (loop cut from "Freight train crossing", #3341) | `assets/audio/rolling_loop.ogg` | BigSoundBank, https://bigsoundbank.com/freight-train-crossing-s3341.html | CC0 |
 | Horn chord | `assets/audio/horn_chord.ogg` | Synthesized for this project (no recording used) | Project's own |
+| Steam chuff, whistle, blower hiss | `assets/audio/steam_*.ogg` | Synthesized for this project (no recording used) | Project's own |
 | "Sunset Plains" by Yoiyami (music, modern era) | `assets/music/sunset_plains.ogg` | OpenGameArt, https://opengameart.org/content/sunset-plains | CC0 |
 
 ## Fonts

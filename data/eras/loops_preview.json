@@ -1,0 +1,26 @@
+{
+ "id": "loops_preview",
+ "name": "The Loops (preview)",
+ "years": "about 1901-1920s (unverified)",
+ "order": 2,
+ "hidden": true,
+ "description": "Steam test on the lower Morenci Southern. Not finished: no history, buildings or real timetable yet.",
+ "route": "morenci_southern_lower",
+ "timetable": "morenci_southern_preview",
+ "train": {
+  "locomotive": "placeholder_ng_2_8_0",
+  "units": 1,
+  "car": "ng_ore_car_loaded",
+  "cars": 4
+ },
+ "history": [],
+ "palette": {
+  "sky_top": "#5a88c4",
+  "fog": "#cbbfa8"
+ },
+ "scenery_set": "",
+ "ui_skin": "default",
+ "music": null,
+ "ground": "period",
+ "needs_check": "Preview only (hidden from the route select screen; open with ?era=loops_preview). Locomotive and cars are placeholders. Four loaded ore cars: with eight, the placeholder 2-8-0 stalls on the 4.2% grade in the loops (a tonnage limit)."
+}
