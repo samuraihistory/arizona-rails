@@ -9,7 +9,7 @@
   "from_s": 2300,
   "to_s": 2800
  },
- "text": "Long before the mines, this river country was part of the homelands of Apache peoples. Sources and Apache descendants describe the ties of different Apache groups to this area in different ways. Clifton is often called the birthplace of Geronimo, though he named his birthplace as No-doyohn Canyon. Settlers and prospectors moved in during the 1860s and 1870s, during years of war between the U.S. Army and Apache bands.",
+ "text": "Long before the mines, this river country was part of the homelands of Apache peoples. Sources and Apache descendants describe the ties of different Apache groups to this area in different ways. Some sources call Clifton the birthplace of Geronimo, but Geronimo said he was born in No-doyohn Canyon. Prospectors and ranchers came in the late 1860s and 1870s, during years of war between the U.S. Army and Apache bands that lasted until 1886.",
  "image": null,
  "sources": [
   {
@@ -18,12 +18,23 @@
    "url": "https://grantcountybeat.com/category-editorials/tracing-ancestral-apache-roots-connection-to-the-gila-river-and-beyond"
   },
   {
-   "what": "county history",
-   "source": "Greenlee County, points of interest",
-   "url": "https://greenlee.az.gov/points-of-interest/"
+   "what": "Clifton called Geronimo's birthplace",
+   "source": "Legends of America, \"Clifton, Arizona\"",
+   "url": "https://www.legendsofamerica.com/az-clifton/"
+  },
+  {
+   "what": "first prospectors, late 1860s and 1870s",
+   "source": "Mining History Association, \"Morenci\"",
+   "url": "https://www.mininghistoryassociation.org/Morenci.htm"
+  },
+  {
+   "what": "Apache raids until 1886",
+   "source": "Arizona Daily Star, Mine Tales, \"Gold, copper were a find at Clifton-Morenci\" (William Ascarza, 2014)",
+   "url": "https://tucson.com/news/local/minetales/article_5232bd37-89b2-545a-896b-e4405c5e929f.html"
   }
  ],
  "verified": false,
  "needs_check": "Which Apache groups are tied to this place is contested (Western Apache, Chiricahua, Bedonkohe, Mogollon Apache appear in different sources, including Indian Claims Commission decisions). Geronimo's birthplace claim needs a primary source. Dates of settlement are approximate. Seek review by Apache tribal cultural offices before release. No photo on purpose: images of Apache people or places should be chosen with Apache community review.",
- "review_flag": true
+ "review_flag": true,
+ "precheck": "Grant County Beat (opinion column by a Bedonkohe Apache descendant, 2024): 'Geronimo said he was born in No-doyohn Canyon'; it describes conflicting Indian Claims Commission findings (Western Apache vs Mogollon Apache territory), which supports 'sources describe ties differently'. Legends of America calls Clifton 'the birthplace of noted Apache leader Geronimo' (one source; 'often called' became 'some sources call'). Mining History Association: discoveries 'in the late 1860s and early 1870s by area ranchers chasing Indian raiders and prospecting'. Arizona Daily Star (2014): 'Apache raids hindered development in the region until 1886'. The Greenlee County page did not load (bot check) and was removed as a source. Needs tribal review."
 }

@@ -488,9 +488,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] On October 1, 1983, the San Francisco River rose higher at Clifton than in any flood the town had recorded.
-- [ ] Rain from the remains of Tropical Storm Octave fell across southeastern Arizona.
-- [ ] Much of Clifton was flooded and many families lost their homes.
+- [ ] On October 1, 1983, Clifton had the largest flood in its long history of floods, and the next day the San Francisco River rose even higher, over the floodwalls.
+- [ ] Moisture from Tropical Storm Octave had brought days of heavy rain across southeastern Arizona.
+- [ ] The flood destroyed 90 homes and 41 businesses in Clifton, but no one was killed.
 - [ ] The U.S. Geological Survey studied the flood and the long history of floods along this river.
 
 **Photo:**
@@ -501,10 +501,12 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Sources given:**
 
-- flood size and history: U.S. Geological Survey, Water-Resources Investigations Report 85-4225-B, "Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona" <https://pubs.usgs.gov/publication/wri854225B>
+- flood size and history: H. W. Hjalmarson, "Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona," U.S. Geological Survey Water-Resources Investigations Report 85-4225-B (1990) <https://pubs.usgs.gov/publication/wri854225B>
 - storm: National Weather Service Tucson, flood history <https://www.weather.gov/twc/hydro_floodhistory>
 
 **What I flagged to check:** Date (October 1, 1983) and "largest flood in the town's history" are from the USGS report summary; confirm in the report. Numbers of homes lost differ between sources, so none are given here. The HABS photo's date is not checked; it may be from before or after the flood.
+
+**Pre-check against the cited sources (Claude, not verification):** USGS report (read in full): 'On October 1, 1983, Clifton, Arizona, had the largest flood in its history of destructive floods ... The next day, an even larger flood peak overtopped the banks'; 'the flood destroyed 90 homes and 41 businesses, no loss of life or serious injury occurred'; Octave 'moved across Arizona ... with large quantities of moisture', rain September 28 to October 3. NWS Tucson: 'a surge of moisture from Tropical Storm Octave', peak 90,900 cfs at Clifton on 10/02/83 (another line on the page says 125,000 cfs: the table and USGS agree on 90,900). Changed 'remains of' to moisture from Octave, and 'many families lost their homes' to the USGS numbers.
 
 **Corrections:**
 
@@ -516,9 +518,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] From the interchange at Clifton, this industrial line climbs toward the Morenci mine.
-- [ ] Railroad writers describe its grade as more than 5 percent, calling it the steepest operating freight railroad in the nation.
-- [ ] That is why trains here run with several locomotives working together.
+- [ ] From the interchange at Clifton, this industrial line climbs more than 1,200 feet in about six miles toward the Morenci mine.
+- [ ] Railfan & Railroad magazine describes a grade of more than 5 percent and calls it the steepest operating freight railroad in the nation.
+- [ ] Trains here run with several locomotives working together, such as four GP38s bringing tank cars down to Clifton.
 
 **Photo:**
 
@@ -533,6 +535,8 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **What I flagged to check:** "More than 5 percent" and "steepest operating freight railroad" come from a railfan magazine; check against a railroad or company source. Note: the game's own grade profile, measured from USGS lidar, peaks near 4.9 percent over 250 m sections.
 
+**Pre-check against the cited sources (Claude, not verification):** Railfan & Railroad (2020): 'an over 5 percent grade, the steepest operating freight railroad in the nation and climbing more than 1,200 feet in six miles'. The same article says the 1965 relocation 'with 3 percent grades ... forms the bulk of the current Morenci Industrial Railroad' and 'the 5 percent grade up Shannon Hill remained', so 5% is the steepest part, not the whole line. RailPictures.Net (2020): 'A quartet of Freeport McMoRan EMD GP38/38-2 locomotives slowly bring nine tankcars downgrade between Morenci and Clifton.' Removed 'That is why' (the reason for several locomotives is not stated in a source). 'Railroad writers' is now the one magazine that says it.
+
 **Corrections:**
 
 &nbsp;
@@ -546,15 +550,19 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 - [ ] Long before the mines, this river country was part of the homelands of Apache peoples.
 - [ ] Sources and Apache descendants describe the ties of different Apache groups to this area in different ways.
-- [ ] Clifton is often called the birthplace of Geronimo, though he named his birthplace as No-doyohn Canyon.
-- [ ] Settlers and prospectors moved in during the 1860s and 1870s, during years of war between the U.S. Army and Apache bands.
+- [ ] Some sources call Clifton the birthplace of Geronimo, but Geronimo said he was born in No-doyohn Canyon.
+- [ ] Prospectors and ranchers came in the late 1860s and 1870s, during years of war between the U.S. Army and Apache bands that lasted until 1886.
 
 **Sources given:**
 
 - homeland claims and Geronimo: Grant County Beat, "Tracing ancestral Apache roots" (by a Bedonkohe Apache descendant) <https://grantcountybeat.com/category-editorials/tracing-ancestral-apache-roots-connection-to-the-gila-river-and-beyond>
-- county history: Greenlee County, points of interest <https://greenlee.az.gov/points-of-interest/>
+- Clifton called Geronimo's birthplace: Legends of America, "Clifton, Arizona" <https://www.legendsofamerica.com/az-clifton/>
+- first prospectors, late 1860s and 1870s: Mining History Association, "Morenci" <https://www.mininghistoryassociation.org/Morenci.htm>
+- Apache raids until 1886: Arizona Daily Star, Mine Tales, "Gold, copper were a find at Clifton-Morenci" (William Ascarza, 2014) <https://tucson.com/news/local/minetales/article_5232bd37-89b2-545a-896b-e4405c5e929f.html>
 
 **What I flagged to check:** Which Apache groups are tied to this place is contested (Western Apache, Chiricahua, Bedonkohe, Mogollon Apache appear in different sources, including Indian Claims Commission decisions). Geronimo's birthplace claim needs a primary source. Dates of settlement are approximate. Seek review by Apache tribal cultural offices before release. No photo on purpose: images of Apache people or places should be chosen with Apache community review.
+
+**Pre-check against the cited sources (Claude, not verification):** Grant County Beat (opinion column by a Bedonkohe Apache descendant, 2024): 'Geronimo said he was born in No-doyohn Canyon'; it describes conflicting Indian Claims Commission findings (Western Apache vs Mogollon Apache territory), which supports 'sources describe ties differently'. Legends of America calls Clifton 'the birthplace of noted Apache leader Geronimo' (one source; 'often called' became 'some sources call'). Mining History Association: discoveries 'in the late 1860s and early 1870s by area ranchers chasing Indian raiders and prospecting'. Arizona Daily Star (2014): 'Apache raids hindered development in the region until 1886'. The Greenlee County page did not load (bot check) and was removed as a source. Needs tribal review.
 
 **Corrections:**
 
@@ -566,11 +574,11 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] Much of Morenci's copper is not smelted.
-- [ ] Crushed ore is piled up and soaked with sulfuric acid, which dissolves the copper.
-- [ ] Plants then pull the copper out of the solution and plate it onto sheets by electricity ("solvent extraction and electrowinning").
-- [ ] The acid tank cars behind you are part of that process.
-- [ ] Leach piles, tailings and mine water can harm streams, soil and wildlife: in 2012 the mine's owner settled federal and state claims for such damage.
+- [ ] Morenci's last smelter closed in 1984.
+- [ ] Today much of its copper is made without smelting: crushed ore is stacked on leach pads and soaked with sulfuric acid, which dissolves the copper.
+- [ ] Plants then pull the copper out of the solution and plate it out by electricity as copper cathode ("solvent extraction and electrowinning").
+- [ ] The acid tank cars behind you bring that acid to the mine.
+- [ ] In 2012 the mine's owner agreed to pay $6.8 million to settle federal and state claims that releases of acid and metals had harmed water, soil, wildlife habitat and migratory birds.
 
 **Photo:**
 
@@ -580,11 +588,14 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Sources given:**
 
-- leaching at Morenci: Copper Development Association, "Phelps Dodge Morenci Has Converted All Copper Production to Mine-for-Leach" (2001) <https://www.copper.org/publications/newsletters/innovations/2001/08/phelpsdodge.php>
 - 2012 settlement: U.S. Department of the Interior, Morenci Mine consent decree (2012) <https://www.doi.gov/restoration/news/Morenci-Mine-CD-entered-06-29-2012>
 - acid tank cars on this line: RailPictures.Net photo caption by Mike Danneman <https://www.railpictures.net/photo/772390>
+- leach pads, SX/EW, last smelter 1984: Freeport-McMoRan, North America operations (Morenci) <https://www.fcx.com/operations/north-america>
+- railroad brings sulfuric acid: Wikipedia, "Morenci mine" <https://en.wikipedia.org/wiki/Morenci_mine>
 
 **What I flagged to check:** Check how much of Morenci's current production is leach vs. concentrator (the 2001 article predates later expansions, including a concentrator). Check the settlement's terms and year in the consent decree itself.
+
+**Pre-check against the cited sources (Claude, not verification):** Freeport-McMoRan: 'a 72,500 mtd, crushed-ore leach pad and stacking system; a low-grade run-of-mine (ROM) leaching system', 'four SX plants; and three EW tank houses that produce copper cathode', 'the last smelter ceased operation in 1984', first SX/EW plant 1987; it also runs 'two concentrators' that produce concentrate, so not all copper is leached. Wikipedia: 'The railroad is used to bring chemicals (primarily sulfuric acid) to the mine'. Interior Department: June 29, 2012 consent decree; releases including 'sulfuric acid and dissolved metals such as arsenic ... copper ... zinc' injured 'surface water, sediments, soils, terrestrial habitats, terrestrial receptors and migratory birds'; payments total $6.8 million (Wikipedia gives $6.8 million too). The Copper Development Association article is gone (404) and was removed. No source read says in so many words that the acid is sprayed on Morenci's leach pads: confirm.
 
 **Corrections:**
 
@@ -597,10 +608,8 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] For decades, mining companies in Clifton and Morenci paid Mexican and Mexican American workers less than Anglo workers doing the same jobs.
-- [ ] Historians call this a "dual wage" system.
-- [ ] Workers struck against it again and again, including in 1903, 1915 and 1946.
-- [ ] Their fight for equal pay is part of the story of every family that worked these mines.
+- [ ] For decades, Mexican and Mexican American workers in Clifton and Morenci were paid less than Anglo workers.
+- [ ] They struck against this wage discrimination again and again: in 1903; in 1915, when about five thousand miners walked out; and in 1946, when Mexican American veterans in Morenci struck against Phelps Dodge, demanding equality with other workers.
 
 **Photo:**
 
@@ -615,6 +624,8 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **What I flagged to check:** Strike years (1903, 1915, 1946) and the dual-wage description come from secondary sources; check against primary sources or scholarship (e.g. Christine Marin; Thomas Sheridan, Arizona: A History). Accounts of the 1903 strike's outcome conflict.
 
+**Pre-check against the cited sources (Claude, not verification):** ASU Library: 'wage discrimination'; 1903 'Mexican and Mexican American miners staged one of the earliest copper strikes'; 1915 'Five thousand miners, 70% Chicanos'; 1946 'Mexican American veterans in Morenci staged the 1946 strike against the Phelps Dodge Corporation', 'demanding equality with other workers'. Encyclopedia.com (1915): wages rose 'to a level equal to that of the Americans'. University of Arizona Press (2018): 1903 strike 'over wage discrepancy'. REMOVED 'Historians call this a dual wage system' (no page read uses the term: add a scholarly source if you keep it) and 'for the same jobs' and 'part of the story of every family' (no source). Sensitive: review wording.
+
 **Corrections:**
 
 &nbsp;
@@ -627,18 +638,19 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 **Text, one claim per line:**
 
 - [ ] On June 30, 1983, copper workers at Morenci, Ajo, Clifton and Douglas went on strike against Phelps Dodge.
-- [ ] The company kept the mines running with replacement workers.
-- [ ] That August, Arizona's governor sent state police and National Guard troops to Clifton and Morenci.
-- [ ] The unions were later decertified, and the long strike ended in defeat for the strikers.
-- [ ] It divided families and neighbors here for years.
+- [ ] The company kept the mines running with supervisors and workers who crossed the picket line, and then hired permanent replacements.
+- [ ] That August, Governor Bruce Babbitt sent hundreds of state police and National Guard troops to Clifton and Morenci.
+- [ ] The new workforce voted the unions out, and the strike ended in defeat in 1986.
+- [ ] It split families apart, sometimes with one brother on strike and another working.
 
 **Sources given:**
 
 - overview: University of Arizona Press, "On the Great Arizona Copper Strike, 1983-1986" <https://uapress.arizona.edu/2018/08/on-the-great-arizona-copper-strike-1983-1986>
 - overview: Wikipedia, "1983 Arizona copper mine strike" <https://en.wikipedia.org/wiki/1983_Arizona_copper_mine_strike>
-- lasting effects: Courthouse News, "In remote Arizona town, scars of crushed labor strike still linger" <https://www.courthousenews.com/in-remote-arizona-town-scars-of-crushed-labor-strike-still-linger/>
 
 **What I flagged to check:** Check the start date, the August 1983 deployment, and the date of decertification (sources give 1984 or 1985) and of the strike's formal end (1986). Troop and police numbers differ by source, so none are given. Consider Barbara Kingsolver's Holding the Line and Jonathan Rosenblum's Copper Crucible as fuller sources. Sensitive local topic. No photo yet: no public-domain photo of the strike found in the Library of Congress.
+
+**Pre-check against the cited sources (Claude, not verification):** Wikipedia: infobox 'June 30, 1983 – February 19, 1986' (its body says 'midnight of July 30': check the start date); 'including workers from Morenci, Ajo, Clifton, and Douglas'; plants 'kept running by plant supervisors and by office personnel' and about 700 union workers who ignored the strike; 'On August 5, Phelps Dodge announced it they would begin hiring permanent replacement workers'; August 17, Babbitt 'sent 325 National Guard soldiers to Morenci' and raised state police to 425; decertification votes from September 1984; ended February 19, 1986. University of Arizona Press (O'Leary, 2018): convoy reached 'Clifton and Morenci' August 19 with '350 National Guard troops and 425 ... DPS troopers'; 'The strike virtually ripped families apart, mine included, having one brother on strike and another a strikebreaker.' Courthouse News refused to load (403) and was removed. Changed 'replacement workers' (they came later) and 'divided families and neighbors for years' (sources speak of families). Sensitive: review wording.
 
 **Corrections:**
 
@@ -650,10 +662,10 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] The houses beside the track are the newer town of Morenci.
-- [ ] The old town, founded in the 1880s, stood farther up the mountain, on top of copper ore.
-- [ ] As the open pit grew, the company took the old town down, starting in the 1960s, and built this new town a few miles to the south.
-- [ ] Families who grew up in old Morenci cannot go back: their streets are now part of the pit.
+- [ ] Today's Morenci is not the original town.
+- [ ] Old Morenci, which began in the 1870s as a mining camp called Joy's Camp, was built against the steep sides of the mountain above the copper ore.
+- [ ] As the open pit grew, the old town was abandoned and taken down, and a new Morenci was built about two miles away.
+- [ ] Families who grew up in old Morenci cannot go back: the pit swallowed the town.
 
 **Photo:**
 
@@ -663,11 +675,13 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Sources given:**
 
-- old and new Morenci: Greenlee County, points of interest <https://greenlee.az.gov/points-of-interest/>
 - old town and the pit: Arizona Highways archive, "The Morenci Open Pit Mine" <https://www.arizonahighways.com/archive/issues/chapter/Doc.188.Chapter.2>
 - town history: Western Mining History, Morenci <https://westernmininghistory.com/towns/arizona/morenci>
+- new town two miles away: Mining History Association, "Morenci" <https://www.mininghistoryassociation.org/Morenci.htm>
 
 **What I flagged to check:** Founding date (given as 1884 in one source), the start of demolition (1965 per Greenlee County) and the distance to the new town ("about three miles south") need checking. Check that the houses visible from the line are the new town. Check the photo caption's claim that this panorama shows the part of old Morenci later removed for the pit.
+
+**Pre-check against the cited sources (Claude, not verification):** Western Mining History: 'originally settled in the early 1870s under the name "Joy Camp"', 'Built against the sides of Longfellow Hill', 'by 1937 development of an open-pit mine began. The pit would consume the entire town'. Mining History Association: the pit 'eventually necessitating the abandonment of the old Morenci town site. The result was the new, modern town of Morenci located two miles away.' Changed 'founded in the 1880s' (sources say the 1870s) and removed 'starting in the 1960s' (search results say dismantling began in 1965 and the new town was built in the mid-1960s, but I did not read a source that says so: confirm, then the date can go back). Removed 'The houses beside the track are the newer town' (not checked against the map). The Greenlee County page did not load and was removed.
 
 **Corrections:**
 
@@ -679,10 +693,11 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] Ahead is the Morenci mine, described by its owner and by Arizona's geological survey as the largest copper mining operation in North America.
+- [ ] Ahead is the Morenci mine.
+- [ ] Railroad writers call it the largest copper mine in North America, and the Arizona Geological Survey calls it one of the world's largest open-pit mines.
 - [ ] Open-pit mining began here in 1937.
-- [ ] Phelps Dodge ran the mine for most of the 20th century; Freeport-McMoRan took over Phelps Dodge in 2007.
-- [ ] The mine is the main employer in Greenlee County.
+- [ ] Phelps Dodge ran the mine from the 1920s until Freeport-McMoRan took over Phelps Dodge in 2007.
+- [ ] The mine's owner is the biggest employer in Morenci and Clifton.
 
 **Photo:**
 
@@ -695,8 +710,12 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - operations: Freeport-McMoRan, North America operations <https://www.fcx.com/operations/north-america>
 - geology and pit: Arizona Geological Survey, "Morenci open-pit copper mine, eastern Arizona" <https://azgs.arizona.edu/morenci-open-pit-copper-mine-eastern-arizona-0>
 - history: Wikipedia, "Morenci mine" <https://en.wikipedia.org/wiki/Morenci_mine>
+- largest copper mine in North America: Railfan & Railroad, "Arizona Eastern Railway" (2020) <https://railfan.com/arizona-eastern-railway/>
+- biggest employer: Wikipedia, "Morenci, Arizona" <https://en.wikipedia.org/wiki/Morenci,_Arizona>
 
 **What I flagged to check:** "Largest copper mining operation in North America": check current wording on the sources. Open-pit start (1937) and the 2007 acquisition need confirming. "Main employer" is from county economic profiles; check.
+
+**Pre-check against the cited sources (Claude, not verification):** Changed 'described by its owner and by Arizona's geological survey as the largest copper mining operation in North America': Freeport's page does not say it, and AZGS says 'one of the world's largest open pit mines'; only Railfan & Railroad says 'the largest copper mine in North America'. 1937: Freeport ('transitioned to open-pit mining beginning in 1937'), Railfan, Wikipedia. Phelps Dodge 'consolidated all mining operations in the district by 1921' (Freeport); takeover 2007 (Freeport, Railfan). 'Main employer in Greenlee County' became Wikipedia's 'The biggest employer in Morenci (and in nearby Clifton) ... is Freeport-McMoRan'. Freeport says the complex has been 'in continuous operation since 1939' (not in the text). Ownership today: Freeport 72%, Sumitomo companies 28%.
 
 **Corrections:**
 

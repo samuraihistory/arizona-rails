@@ -9,7 +9,7 @@
   "from_s": 4600,
   "to_s": 5000
  },
- "text": "For decades, mining companies in Clifton and Morenci paid Mexican and Mexican American workers less than Anglo workers doing the same jobs. Historians call this a \"dual wage\" system. Workers struck against it again and again, including in 1903, 1915 and 1946. Their fight for equal pay is part of the story of every family that worked these mines.",
+ "text": "For decades, Mexican and Mexican American workers in Clifton and Morenci were paid less than Anglo workers. They struck against this wage discrimination again and again: in 1903; in 1915, when about five thousand miners walked out; and in 1946, when Mexican American veterans in Morenci struck against Phelps Dodge, demanding equality with other workers.",
  "image": {
   "path": "res://assets/history/loc_2017652845_morenci_street_1903.jpg",
   "caption": "\"A Street in the Mining Camp of Morenci, Arizona,\" 1903 (one half of a stereograph)",
@@ -20,7 +20,7 @@
  "sources": [
   {
    "what": "dual wage and strikes",
-   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\" exhibit",
+   "source": "Arizona State University Library, \"Mining ~ Minería\" exhibit",
    "url": "https://www.asu.edu/lib/archives/website/mining.htm"
   },
   {
@@ -31,5 +31,6 @@
  ],
  "verified": false,
  "needs_check": "Strike years (1903, 1915, 1946) and the dual-wage description come from secondary sources; check against primary sources or scholarship (e.g. Christine Marin; Thomas Sheridan, Arizona: A History). Accounts of the 1903 strike's outcome conflict.",
- "review_flag": true
+ "review_flag": true,
+ "precheck": "ASU Library: 'wage discrimination'; 1903 'Mexican and Mexican American miners staged one of the earliest copper strikes'; 1915 'Five thousand miners, 70% Chicanos'; 1946 'Mexican American veterans in Morenci staged the 1946 strike against the Phelps Dodge Corporation', 'demanding equality with other workers'. Encyclopedia.com (1915): wages rose 'to a level equal to that of the Americans'. University of Arizona Press (2018): 1903 strike 'over wage discrepancy'. REMOVED 'Historians call this a dual wage system' (no page read uses the term: add a scholarly source if you keep it) and 'for the same jobs' and 'part of the story of every family' (no source). Sensitive: review wording."
 }

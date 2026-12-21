@@ -9,7 +9,7 @@
   "from_s": 200,
   "to_s": 700
  },
- "text": "On October 1, 1983, the San Francisco River rose higher at Clifton than in any flood the town had recorded. Rain from the remains of Tropical Storm Octave fell across southeastern Arizona. Much of Clifton was flooded and many families lost their homes. The U.S. Geological Survey studied the flood and the long history of floods along this river.",
+ "text": "On October 1, 1983, Clifton had the largest flood in its long history of floods, and the next day the San Francisco River rose even higher, over the floodwalls. Moisture from Tropical Storm Octave had brought days of heavy rain across southeastern Arizona. The flood destroyed 90 homes and 41 businesses in Clifton, but no one was killed. The U.S. Geological Survey studied the flood and the long history of floods along this river.",
  "image": {
   "path": "res://assets/history/loc_habs_az0313_clifton_townsite.jpg",
   "caption": "Clifton townsite at the confluence of Chase Creek and the San Francisco River (date of photograph not checked)",
@@ -20,7 +20,7 @@
  "sources": [
   {
    "what": "flood size and history",
-   "source": "U.S. Geological Survey, Water-Resources Investigations Report 85-4225-B, \"Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona\"",
+   "source": "H. W. Hjalmarson, \"Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona,\" U.S. Geological Survey Water-Resources Investigations Report 85-4225-B (1990)",
    "url": "https://pubs.usgs.gov/publication/wri854225B"
   },
   {
@@ -31,5 +31,6 @@
  ],
  "verified": false,
  "needs_check": "Date (October 1, 1983) and \"largest flood in the town's history\" are from the USGS report summary; confirm in the report. Numbers of homes lost differ between sources, so none are given here. The HABS photo's date is not checked; it may be from before or after the flood.",
- "review_flag": false
+ "review_flag": false,
+ "precheck": "USGS report (read in full): 'On October 1, 1983, Clifton, Arizona, had the largest flood in its history of destructive floods ... The next day, an even larger flood peak overtopped the banks'; 'the flood destroyed 90 homes and 41 businesses, no loss of life or serious injury occurred'; Octave 'moved across Arizona ... with large quantities of moisture', rain September 28 to October 3. NWS Tucson: 'a surge of moisture from Tropical Storm Octave', peak 90,900 cfs at Clifton on 10/02/83 (another line on the page says 125,000 cfs: the table and USGS agree on 90,900). Changed 'remains of' to moisture from Octave, and 'many families lost their homes' to the USGS numbers."
 }

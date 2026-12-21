@@ -9,7 +9,7 @@
   "from_s": 9400,
   "to_s": 9900
  },
- "text": "Ahead is the Morenci mine, described by its owner and by Arizona's geological survey as the largest copper mining operation in North America. Open-pit mining began here in 1937. Phelps Dodge ran the mine for most of the 20th century; Freeport-McMoRan took over Phelps Dodge in 2007. The mine is the main employer in Greenlee County.",
+ "text": "Ahead is the Morenci mine. Railroad writers call it the largest copper mine in North America, and the Arizona Geological Survey calls it one of the world's largest open-pit mines. Open-pit mining began here in 1937. Phelps Dodge ran the mine from the 1920s until Freeport-McMoRan took over Phelps Dodge in 2007. The mine's owner is the biggest employer in Morenci and Clifton.",
  "image": {
   "path": "res://assets/history/loc_2017786628_open_pit_1940.jpg",
   "caption": "\"Open pit copper mine at Morenci, Arizona,\" 1940. The pit is far larger today",
@@ -32,9 +32,20 @@
    "what": "history",
    "source": "Wikipedia, \"Morenci mine\"",
    "url": "https://en.wikipedia.org/wiki/Morenci_mine"
+  },
+  {
+   "what": "largest copper mine in North America",
+   "source": "Railfan & Railroad, \"Arizona Eastern Railway\" (2020)",
+   "url": "https://railfan.com/arizona-eastern-railway/"
+  },
+  {
+   "what": "biggest employer",
+   "source": "Wikipedia, \"Morenci, Arizona\"",
+   "url": "https://en.wikipedia.org/wiki/Morenci,_Arizona"
   }
  ],
  "verified": false,
  "needs_check": "\"Largest copper mining operation in North America\": check current wording on the sources. Open-pit start (1937) and the 2007 acquisition need confirming. \"Main employer\" is from county economic profiles; check.",
- "review_flag": false
+ "review_flag": false,
+ "precheck": "Changed 'described by its owner and by Arizona's geological survey as the largest copper mining operation in North America': Freeport's page does not say it, and AZGS says 'one of the world's largest open pit mines'; only Railfan & Railroad says 'the largest copper mine in North America'. 1937: Freeport ('transitioned to open-pit mining beginning in 1937'), Railfan, Wikipedia. Phelps Dodge 'consolidated all mining operations in the district by 1921' (Freeport); takeover 2007 (Freeport, Railfan). 'Main employer in Greenlee County' became Wikipedia's 'The biggest employer in Morenci (and in nearby Clifton) ... is Freeport-McMoRan'. Freeport says the complex has been 'in continuous operation since 1939' (not in the text). Ownership today: Freeport 72%, Sumitomo companies 28%."
 }

@@ -9,7 +9,7 @@
   "from_s": 900,
   "to_s": 1300
  },
- "text": "From the interchange at Clifton, this industrial line climbs toward the Morenci mine. Railroad writers describe its grade as more than 5 percent, calling it the steepest operating freight railroad in the nation. That is why trains here run with several locomotives working together.",
+ "text": "From the interchange at Clifton, this industrial line climbs more than 1,200 feet in about six miles toward the Morenci mine. Railfan & Railroad magazine describes a grade of more than 5 percent and calls it the steepest operating freight railroad in the nation. Trains here run with several locomotives working together, such as four GP38s bringing tank cars down to Clifton.",
  "image": {
   "path": "res://assets/history/loc_2014649287_last_loop.jpg",
   "caption": "\"Climbing the last loop, on the Mountain Railway to Morenci Copper Mines, Arizona,\" 1903. This shows the earlier Morenci Southern line and its loops, not today's track",
@@ -31,5 +31,6 @@
  ],
  "verified": false,
  "needs_check": "\"More than 5 percent\" and \"steepest operating freight railroad\" come from a railfan magazine; check against a railroad or company source. Note: the game's own grade profile, measured from USGS lidar, peaks near 4.9 percent over 250 m sections.",
- "review_flag": false
+ "review_flag": false,
+ "precheck": "Railfan & Railroad (2020): 'an over 5 percent grade, the steepest operating freight railroad in the nation and climbing more than 1,200 feet in six miles'. The same article says the 1965 relocation 'with 3 percent grades ... forms the bulk of the current Morenci Industrial Railroad' and 'the 5 percent grade up Shannon Hill remained', so 5% is the steepest part, not the whole line. RailPictures.Net (2020): 'A quartet of Freeport McMoRan EMD GP38/38-2 locomotives slowly bring nine tankcars downgrade between Morenci and Clifton.' Removed 'That is why' (the reason for several locomotives is not stated in a source). 'Railroad writers' is now the one magazine that says it."
 }

@@ -9,7 +9,7 @@
   "from_s": 8200,
   "to_s": 8600
  },
- "text": "The houses beside the track are the newer town of Morenci. The old town, founded in the 1880s, stood farther up the mountain, on top of copper ore. As the open pit grew, the company took the old town down, starting in the 1960s, and built this new town a few miles to the south. Families who grew up in old Morenci cannot go back: their streets are now part of the pit.",
+ "text": "Today's Morenci is not the original town. Old Morenci, which began in the 1870s as a mining camp called Joy's Camp, was built against the steep sides of the mountain above the copper ore. As the open pit grew, the old town was abandoned and taken down, and a new Morenci was built about two miles away. Families who grew up in old Morenci cannot go back: the pit swallowed the town.",
  "image": {
   "path": "res://assets/history/loc_2007661447_morenci_panorama_1909.jpg",
   "caption": "\"Panorama of Morenci, Arizona,\" 1909: the old town that was later removed for the pit",
@@ -19,11 +19,6 @@
  },
  "sources": [
   {
-   "what": "old and new Morenci",
-   "source": "Greenlee County, points of interest",
-   "url": "https://greenlee.az.gov/points-of-interest/"
-  },
-  {
    "what": "old town and the pit",
    "source": "Arizona Highways archive, \"The Morenci Open Pit Mine\"",
    "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.188.Chapter.2"
@@ -32,9 +27,15 @@
    "what": "town history",
    "source": "Western Mining History, Morenci",
    "url": "https://westernmininghistory.com/towns/arizona/morenci"
+  },
+  {
+   "what": "new town two miles away",
+   "source": "Mining History Association, \"Morenci\"",
+   "url": "https://www.mininghistoryassociation.org/Morenci.htm"
   }
  ],
  "verified": false,
  "needs_check": "Founding date (given as 1884 in one source), the start of demolition (1965 per Greenlee County) and the distance to the new town (\"about three miles south\") need checking. Check that the houses visible from the line are the new town. Check the photo caption's claim that this panorama shows the part of old Morenci later removed for the pit.",
- "review_flag": false
+ "review_flag": false,
+ "precheck": "Western Mining History: 'originally settled in the early 1870s under the name \"Joy Camp\"', 'Built against the sides of Longfellow Hill', 'by 1937 development of an open-pit mine began. The pit would consume the entire town'. Mining History Association: the pit 'eventually necessitating the abandonment of the old Morenci town site. The result was the new, modern town of Morenci located two miles away.' Changed 'founded in the 1880s' (sources say the 1870s) and removed 'starting in the 1960s' (search results say dismantling began in 1965 and the new town was built in the mid-1960s, but I did not read a source that says so: confirm, then the date can go back). Removed 'The houses beside the track are the newer town' (not checked against the map). The Greenlee County page did not load and was removed."
 }

@@ -9,7 +9,7 @@
   "from_s": 3500,
   "to_s": 3900
  },
- "text": "Much of Morenci's copper is not smelted. Crushed ore is piled up and soaked with sulfuric acid, which dissolves the copper. Plants then pull the copper out of the solution and plate it onto sheets by electricity (\"solvent extraction and electrowinning\"). The acid tank cars behind you are part of that process. Leach piles, tailings and mine water can harm streams, soil and wildlife: in 2012 the mine's owner settled federal and state claims for such damage.",
+ "text": "Morenci's last smelter closed in 1984. Today much of its copper is made without smelting: crushed ore is stacked on leach pads and soaked with sulfuric acid, which dissolves the copper. Plants then pull the copper out of the solution and plate it out by electricity as copper cathode (\"solvent extraction and electrowinning\"). The acid tank cars behind you bring that acid to the mine. In 2012 the mine's owner agreed to pay $6.8 million to settle federal and state claims that releases of acid and metals had harmed water, soil, wildlife habitat and migratory birds.",
  "image": {
   "path": "res://assets/history/loc_2017786572_tailings_1940.jpg",
   "caption": "\"Tailings of copper near Morenci in Greenlee County, Arizona,\" 1940",
@@ -19,11 +19,6 @@
  },
  "sources": [
   {
-   "what": "leaching at Morenci",
-   "source": "Copper Development Association, \"Phelps Dodge Morenci Has Converted All Copper Production to Mine-for-Leach\" (2001)",
-   "url": "https://www.copper.org/publications/newsletters/innovations/2001/08/phelpsdodge.php"
-  },
-  {
    "what": "2012 settlement",
    "source": "U.S. Department of the Interior, Morenci Mine consent decree (2012)",
    "url": "https://www.doi.gov/restoration/news/Morenci-Mine-CD-entered-06-29-2012"
@@ -32,9 +27,20 @@
    "what": "acid tank cars on this line",
    "source": "RailPictures.Net photo caption by Mike Danneman",
    "url": "https://www.railpictures.net/photo/772390"
+  },
+  {
+   "what": "leach pads, SX/EW, last smelter 1984",
+   "source": "Freeport-McMoRan, North America operations (Morenci)",
+   "url": "https://www.fcx.com/operations/north-america"
+  },
+  {
+   "what": "railroad brings sulfuric acid",
+   "source": "Wikipedia, \"Morenci mine\"",
+   "url": "https://en.wikipedia.org/wiki/Morenci_mine"
   }
  ],
  "verified": false,
  "needs_check": "Check how much of Morenci's current production is leach vs. concentrator (the 2001 article predates later expansions, including a concentrator). Check the settlement's terms and year in the consent decree itself.",
- "review_flag": false
+ "review_flag": false,
+ "precheck": "Freeport-McMoRan: 'a 72,500 mtd, crushed-ore leach pad and stacking system; a low-grade run-of-mine (ROM) leaching system', 'four SX plants; and three EW tank houses that produce copper cathode', 'the last smelter ceased operation in 1984', first SX/EW plant 1987; it also runs 'two concentrators' that produce concentrate, so not all copper is leached. Wikipedia: 'The railroad is used to bring chemicals (primarily sulfuric acid) to the mine'. Interior Department: June 29, 2012 consent decree; releases including 'sulfuric acid and dissolved metals such as arsenic ... copper ... zinc' injured 'surface water, sediments, soils, terrestrial habitats, terrestrial receptors and migratory birds'; payments total $6.8 million (Wikipedia gives $6.8 million too). The Copper Development Association article is gone (404) and was removed. No source read says in so many words that the acid is sprayed on Morenci's leach pads: confirm."
 }

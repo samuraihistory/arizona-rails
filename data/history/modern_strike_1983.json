@@ -9,7 +9,7 @@
   "from_s": 6000,
   "to_s": 6400
  },
- "text": "On June 30, 1983, copper workers at Morenci, Ajo, Clifton and Douglas went on strike against Phelps Dodge. The company kept the mines running with replacement workers. That August, Arizona's governor sent state police and National Guard troops to Clifton and Morenci. The unions were later decertified, and the long strike ended in defeat for the strikers. It divided families and neighbors here for years.",
+ "text": "On June 30, 1983, copper workers at Morenci, Ajo, Clifton and Douglas went on strike against Phelps Dodge. The company kept the mines running with supervisors and workers who crossed the picket line, and then hired permanent replacements. That August, Governor Bruce Babbitt sent hundreds of state police and National Guard troops to Clifton and Morenci. The new workforce voted the unions out, and the strike ended in defeat in 1986. It split families apart, sometimes with one brother on strike and another working.",
  "image": null,
  "sources": [
   {
@@ -21,14 +21,10 @@
    "what": "overview",
    "source": "Wikipedia, \"1983 Arizona copper mine strike\"",
    "url": "https://en.wikipedia.org/wiki/1983_Arizona_copper_mine_strike"
-  },
-  {
-   "what": "lasting effects",
-   "source": "Courthouse News, \"In remote Arizona town, scars of crushed labor strike still linger\"",
-   "url": "https://www.courthousenews.com/in-remote-arizona-town-scars-of-crushed-labor-strike-still-linger/"
   }
  ],
  "verified": false,
  "needs_check": "Check the start date, the August 1983 deployment, and the date of decertification (sources give 1984 or 1985) and of the strike's formal end (1986). Troop and police numbers differ by source, so none are given. Consider Barbara Kingsolver's Holding the Line and Jonathan Rosenblum's Copper Crucible as fuller sources. Sensitive local topic. No photo yet: no public-domain photo of the strike found in the Library of Congress.",
- "review_flag": true
+ "review_flag": true,
+ "precheck": "Wikipedia: infobox 'June 30, 1983 – February 19, 1986' (its body says 'midnight of July 30': check the start date); 'including workers from Morenci, Ajo, Clifton, and Douglas'; plants 'kept running by plant supervisors and by office personnel' and about 700 union workers who ignored the strike; 'On August 5, Phelps Dodge announced it they would begin hiring permanent replacement workers'; August 17, Babbitt 'sent 325 National Guard soldiers to Morenci' and raised state police to 425; decertification votes from September 1984; ended February 19, 1986. University of Arizona Press (O'Leary, 2018): convoy reached 'Clifton and Morenci' August 19 with '350 National Guard troops and 425 ... DPS troopers'; 'The strike virtually ripped families apart, mine included, having one brother on strike and another a strikebreaker.' Courthouse News refused to load (403) and was removed. Changed 'replacement workers' (they came later) and 'divided families and neighbors for years' (sources speak of families). Sensitive: review wording."
 }
