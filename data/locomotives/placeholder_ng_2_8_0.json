@@ -4,9 +4,15 @@
  "kind": "steam",
  "placeholder": true,
  "verified": false,
- "note": "Round numbers in the range of small 3-ft gauge 2-8-0 freight engines of about 1900. Not any specific Morenci Southern engine.",
+ "note": "Round numbers in the range of small 3-ft gauge 2-8-0 freight engines of about 1900. The 2-8-0 type follows a record of second-hand 2-8-0s sold to the Morenci Southern; the figures are not those engines'.",
  "needs_check": "Research the Morenci Southern's actual locomotives (builder, wheel arrangement, weight, cylinders, boiler pressure, fuel: coal, wood or oil) and replace these values. Steam figures are tuned for gameplay.",
- "sources": [],
+ "sources": [
+  {
+   "what": "wheel arrangement",
+   "source": "Rio Grande Southern locomotive timeline: three 2-8-0s sold about 1900 to the Morenci Southern / Detroit Copper Mining Co.",
+   "url": "https://rgsrr.com/rgs/loco_tline.html"
+  }
+ ],
  "mass_t": 55,
  "max_tractive_effort_kn": 75,
  "power_kw": 370,

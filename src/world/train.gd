@@ -44,6 +44,9 @@ func setup(p_track: Track, spec: LocoSpec, p_timetable: Timetable = null, start_
 	if timetable:
 		monitor = RunMonitor.new(timetable)
 		monitor.skip_behind(start_s)
+		monitor.stop_scored.connect(func(r):
+			if sim.steam and not r["missed"] and timetable.stops[r["index"]].get("water", false):
+				sim.steam.refill_tender())
 		sim.stepped.connect(monitor.observe)
 	_place()
 

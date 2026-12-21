@@ -1,0 +1,39 @@
+{
+ "id": "loops_deportations_1917",
+ "title": "1917: Deportations at Jerome and Bisbee",
+ "era": [
+  "loops"
+ ],
+ "perspective": "workers",
+ "trigger": {
+  "from_s": 11000,
+  "to_s": 11400
+ },
+ "text": "In 1917, copper strikes spread across Arizona, including Clifton and Morenci. Elsewhere, companies and armed posses answered with force. At Jerome and then at Bisbee in July 1917, strikers and their supporters were rounded up; at Bisbee about 1,200 men were loaded into cattle cars and left in the New Mexico desert. Many were Mexican and European immigrants. No one was ever convicted. These deportations did not happen in Clifton-Morenci, but they shaped every copper town in the state.",
+ "image": null,
+ "sources": [
+  {
+   "what": "Bisbee deportation",
+   "source": "Wikipedia, \"Bisbee Deportation\"",
+   "url": "https://en.wikipedia.org/wiki/Bisbee_Deportation"
+  },
+  {
+   "what": "strikes across Arizona, 1917",
+   "source": "Samuel Gompers Papers (University of Maryland), Bisbee",
+   "url": "https://gompers.umd.edu/Bisbee.htm"
+  },
+  {
+   "what": "who the strikers were",
+   "source": "JSTOR Daily, \"The Bisbee Deportations\"",
+   "url": "https://daily.jstor.org/the-bisbee-deportations"
+  },
+  {
+   "what": "archives",
+   "source": "University of Arizona Libraries, Bisbee Deportation collections",
+   "url": "https://lib.arizona.edu/node/1283"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check the dates (Jerome about July 10, Bisbee July 12, 1917), the number deported (sources give 1,186 to about 1,300), the strike at Clifton-Morenci in 1917 and how it ended, and the claim that no one was convicted. Regional context card, kept at Steven's request. Sensitive: review wording.",
+ "review_flag": true
+}

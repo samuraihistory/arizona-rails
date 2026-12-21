@@ -26,6 +26,10 @@ All from the Library of Congress; resized, cropped and converted to grayscale fo
 | Panorama of Morenci | `assets/history/loc_2007661447_morenci_panorama_1909.jpg` | West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs, https://www.loc.gov/item/2007661447/ | No known restrictions on publication (Library of Congress rights advisory). |
 | Open pit copper mine at Morenci | `assets/history/loc_2017786628_open_pit_1940.jpg` | Photograph by Russell Lee, U.S. Farm Security Administration. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017786628/ | No known restrictions on publication (Library of Congress rights advisory). |
 
+| The Detroit Copper Company's Concentrator in the Copper Hills | `assets/history/loc_2017652846_concentrator_1903.jpg` | Stereograph, Underwood & Underwood (publisher not checked). Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017652846/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Panorama of Clifton | `assets/history/loc_2007661452_clifton_panorama_1909.jpg` | West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs, https://www.loc.gov/item/2007661452/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Panorama of South Clifton | `assets/history/loc_2007661401_south_clifton_panorama_1909.jpg` | West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs, https://www.loc.gov/item/2007661401/ | No known restrictions on publication (Library of Congress rights advisory). |
+
 ## Audio
 
 | Item | File | Source | License |
@@ -35,6 +39,7 @@ All from the Library of Congress; resized, cropped and converted to grayscale fo
 | Horn chord | `assets/audio/horn_chord.ogg` | Synthesized for this project (no recording used) | Project's own |
 | Steam chuff, whistle, blower hiss | `assets/audio/steam_*.ogg` | Synthesized for this project (no recording used) | Project's own |
 | "Sunset Plains" by Yoiyami (music, modern era) | `assets/music/sunset_plains.ogg` | OpenGameArt, https://opengameart.org/content/sunset-plains | CC0 |
+| "Un désert" by Komiku (music, The Loops era) | `assets/music/un_desert.ogg` | OpenGameArt, https://opengameart.org/node/82247 | CC0 |
 
 ## Fonts
 

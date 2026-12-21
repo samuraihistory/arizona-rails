@@ -16,6 +16,7 @@ extends Node3D
 @onready var stop_card: StopCard = $StopCard
 @onready var history_card: HistoryCard = $HistoryCard
 @onready var journal: Journal = $Journal
+@onready var approach: ApproachPanel = $ApproachPanel
 
 
 func _ready() -> void:
@@ -71,6 +72,7 @@ func _load_era(era_id: String, start_s: float) -> void:
 	lineside.build(track, timetable)
 	cab.timetable = timetable
 	cab.monitor = train.monitor
+	train.state_changed.connect(func(s): approach.update(s, timetable, train.monitor))
 	train.monitor.stop_scored.connect(stop_card.show_stop)
 	train.monitor.run_finished.connect(stop_card.show_summary)
 	var entries := Game.load_history(era.history)

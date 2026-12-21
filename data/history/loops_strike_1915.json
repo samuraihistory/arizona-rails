@@ -1,0 +1,34 @@
+{
+ "id": "loops_strike_1915",
+ "title": "The Great Strike of 1915",
+ "era": [
+  "loops"
+ ],
+ "perspective": "workers",
+ "trigger": {
+  "from_s": 9200,
+  "to_s": 9600
+ },
+ "text": "On September 1, 1915, about five thousand miners and smelter workers in Clifton, Morenci and Metcalf walked out, most of them Mexican and Mexican American, against unequal pay. The mines and smelters stood idle for four months. This time Governor George W. P. Hunt refused to send troops to break the strike. It ended in January 1916 with higher wages, though not every demand was won.",
+ "image": null,
+ "sources": [
+  {
+   "what": "strike",
+   "source": "Encyclopedia.com, \"Clifton-Morenci-Metcalf Strike\"",
+   "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/clifton-morenci-metcalf-strike"
+  },
+  {
+   "what": "book",
+   "source": "James R. Kluger, The Clifton-Morenci Strike: Labor Difficulty in Arizona, 1915-1916 (University of Arizona Press)",
+   "url": "https://uapress.arizona.edu/book/the-clifton-morenci-strike"
+  },
+  {
+   "what": "Mexican workers",
+   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\"",
+   "url": "https://www.asu.edu/lib/archives/website/mining.htm"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check the start date, the number of strikers (about 5,000) and the share who were Mexican or Mexican American, the role of the Western Federation of Miners, Governor Hunt's actions, and the settlement terms (January 1916). Kluger's book is the main scholarly source. No public-domain photo found yet.",
+ "review_flag": true
+}

@@ -2,11 +2,9 @@
 
 A Godot 4 game about driving trains on Arizona's copper-mining railroads through different eras, and learning the history along the way. Made for classroom and public play in a browser.
 
-**Status:** Milestone 5 (first era, "Today") playable, with gaps listed below. Drive a modern train (five GP38-2-type diesels, ten loaded sulfuric acid tank cars) up the Morenci Mine Railroad from Clifton to the Morenci plant over real USGS terrain, to a timetable, with stop scoring. Eight history stops along the line (company, workers, community, environment, Indigenous perspectives) are collected in a field journal with their sources. **All history text is an unverified draft** and shows a DRAFT label in the game until checked.
+**Status:** Two eras playable from the route select screen. **Today**: the Morenci Mine Railroad with five diesels and acid tank cars. **The Loops** (about 1901–1922): a narrow-gauge 2-8-0 steam engine and ore cars on the lower Morenci Southern, with a water stop. Each run has a timetable with scored stops, an approach gauge for stopping on the mark, and eight history stops per era collected in a field journal. **All history text is an unverified draft** and shows a DRAFT label in the game until checked. Milestone 6 progress and the third era: `docs/milestone-6-plan.md`.
 
-Library of Congress photos on six history cards, CC0 engine/rail sounds, an original horn, CC0 music and the OFL fonts are in (see `assets/ATTRIBUTION.md`). Buildings come from OpenStreetMap footprints (`tools/build_scenery.py`), with heights estimated from footprint size. The game opens on a route select screen (Esc returns to it).
-
-**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera, P autopilot (any handle key takes back control), H horn, X close history card, J field journal, M music on/off.
+**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera, P autopilot (any handle key takes back control), H horn or whistle, X close history card, J field journal, M music on/off. Steam: [ and ] cutoff, F fireman auto/manual, T/G firing and I injector when manual.
 
 ## Run
 

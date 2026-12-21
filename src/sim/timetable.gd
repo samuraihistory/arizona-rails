@@ -87,6 +87,7 @@ static func from_dict(d: Dictionary) -> Timetable:
 			"s": float(st["s"]),
 			"arrive": parse_time(str(st["arrive"])) if st.has("arrive") else -1,
 			"depart": parse_time(str(st["depart"])) if st.has("depart") else -1,
+			"water": bool(st.get("water", false)),
 		})
 	for l in d["speed_limits"]:
 		t.limits.append({"from_s": float(l["from_s"]), "to_s": float(l["to_s"]), "mps": float(l["mph"]) * MPH_TO_MPS})

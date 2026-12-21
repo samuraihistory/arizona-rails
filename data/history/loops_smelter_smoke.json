@@ -1,0 +1,40 @@
+{
+ "id": "loops_smelter_smoke",
+ "title": "Smoke over Clifton",
+ "era": [
+  "loops"
+ ],
+ "perspective": "environment",
+ "trigger": {
+  "from_s": 5600,
+  "to_s": 6000
+ },
+ "text": "Copper ore was smelted right in Clifton. Sulfur smoke from the smelter rose over the narrow canyon town. The company dug a tunnel through the mountain above town to carry the smoke away, and residents said the smoke rising from the peak made it look like a volcano. A century later, Arizona's environmental agency still lists metals from the old smelter's smoke as a cleanup concern in Clifton.",
+ "image": {
+  "path": "res://assets/history/loc_2007661401_south_clifton_panorama_1909.jpg",
+  "caption": "\"Panorama of South Clifton, Arizona,\" 1909. Smoke rises on the right",
+  "credit": "West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs",
+  "source_url": "https://www.loc.gov/item/2007661401/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "smoke tunnel",
+   "source": "Arizona Daily Star, Mine Tales column",
+   "url": "https://tucson.com/news/local/minetales/article_5232bd37-89b2-545a-896b-e4405c5e929f.html"
+  },
+  {
+   "what": "cleanup today",
+   "source": "Arizona Department of Environmental Quality, Arizona Copper Company site (Voluntary Remediation Program)",
+   "url": "https://azdeq.gov/node/3545"
+  },
+  {
+   "what": "company",
+   "source": "University of Arizona Libraries, Arizona Copper Company records",
+   "url": "https://lib.arizona.edu/node/2383"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check which company ran which smelter and when (the Arizona Copper Company smelter in Clifton; sources mention another smelter south of town from 1902). Check the smoke tunnel story and that the cited Mine Tales column is the right one. Check that the smoke in the 1909 panorama is smelter smoke. No health figures given on purpose.",
+ "review_flag": false
+}

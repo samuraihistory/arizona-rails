@@ -1,0 +1,35 @@
+{
+ "id": "loops_orphans_1904",
+ "title": "The Orphan Train of 1904",
+ "era": [
+  "loops"
+ ],
+ "perspective": "community",
+ "trigger": {
+  "from_s": 3800,
+  "to_s": 4200
+ },
+ "text": "In October 1904, Catholic nuns from New York brought about forty Irish orphans by train to Clifton and Morenci to be adopted by Mexican Catholic families in the parish. Anglo residents, angry that white children would be raised by Mexican families, formed a mob, took many of the children by force and gave them to Anglo families. The courts, up to the U.S. Supreme Court, let the Anglo families keep them.",
+ "image": {
+  "path": "res://assets/history/loc_2007661401_south_clifton_panorama_1909.jpg",
+  "caption": "\"Panorama of South Clifton, Arizona,\" 1909",
+  "credit": "West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs",
+  "source_url": "https://www.loc.gov/item/2007661401/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "book",
+   "source": "Linda Gordon, The Great Arizona Orphan Abduction (Harvard University Press, 1999)",
+   "url": "https://history.wisc.edu/publications/the-great-arizona-orphan-abduction/"
+  },
+  {
+   "what": "review",
+   "source": "Times Higher Education, \"When race came before faith\"",
+   "url": "https://www.timeshighereducation.com/books/when-race-came-before-faith/156108.article"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check numbers (about 40 children; how many were taken, how many stayed with Anglo families), the role of the priest and the Foundling Hospital, and the court cases (the Arizona Supreme Court and U.S. Supreme Court rulings). Sensitive topic about race and children: review the wording. Book year given as 1999 here; one review lists 2001 (paperback?). Sources found say about 40 children arrived and that 18 stayed with Anglo families (one went to California).",
+ "review_flag": true
+}

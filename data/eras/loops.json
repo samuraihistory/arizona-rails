@@ -1,0 +1,40 @@
+{
+ "id": "loops",
+ "name": "The Loops",
+ "years": "about 1901-1922 (unverified)",
+ "order": 2,
+ "description": "Take a small 2-8-0 and loaded ore cars up the narrow-gauge Morenci Southern, over the summit and through its loops and tunnels.",
+ "route": "morenci_southern_lower",
+ "timetable": "morenci_southern_loops",
+ "train": {
+  "locomotive": "placeholder_ng_2_8_0",
+  "units": 1,
+  "car": "ng_ore_car_loaded",
+  "cars": 4
+ },
+ "history": [
+  "loops_morenci_southern",
+  "loops_the_loops",
+  "loops_strike_1903",
+  "loops_orphans_1904",
+  "loops_smelter_smoke",
+  "loops_apache_wage_labor",
+  "loops_strike_1915",
+  "loops_deportations_1917"
+ ],
+ "palette": {
+  "sky_top": "#5a88c4",
+  "fog": "#cbbfa8"
+ },
+ "scenery_set": "",
+ "ui_skin": "default",
+ "music": {
+  "path": "res://assets/music/un_desert.ogg",
+  "title": "Un d\u00e9sert",
+  "author": "Komiku",
+  "license": "CC0",
+  "url": "https://opengameart.org/node/82247"
+ },
+ "ground": "period",
+ "needs_check": "Locomotive and cars are placeholders. Four loaded ore cars: with eight, the placeholder 2-8-0 stalls on the 4.2% grade in the loops (a tonnage limit). No period buildings yet: the lower line ran through open country, but stations, water tanks and the junction need research."
+}

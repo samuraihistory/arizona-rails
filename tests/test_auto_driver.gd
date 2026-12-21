@@ -7,7 +7,7 @@ func test_auto_driver_keeps_the_morenci_timetable():
 
 
 func test_auto_driver_gets_the_steam_preview_over_the_loops():
-	_keeps_timetable("loops_preview")
+	_keeps_timetable("loops")
 
 
 func _keeps_timetable(era_id: String) -> void:

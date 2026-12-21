@@ -1,0 +1,40 @@
+{
+ "id": "loops_strike_1903",
+ "title": "The Eight-Hour Strike of 1903",
+ "era": [
+  "loops"
+ ],
+ "perspective": "workers",
+ "trigger": {
+  "from_s": 2000,
+  "to_s": 2400
+ },
+ "text": "In 1903 a new territorial law limited underground work to eight hours a day. When the companies cut pay to match, miners in Clifton, Morenci and Metcalf, most of them Mexican and Mexican American, went on strike in June. The Arizona Rangers and then federal troops were sent in. A flood on Chase Creek struck Clifton during the strike, and the walkout collapsed. Historians see it as one of the first big strikes led by Mexican workers in the Southwest.",
+ "image": {
+  "path": "res://assets/history/loc_2007661452_clifton_panorama_1909.jpg",
+  "caption": "\"Panorama of Clifton, Arizona,\" 1909",
+  "credit": "West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs",
+  "source_url": "https://www.loc.gov/item/2007661452/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "strike and eight-hour law",
+   "source": "Global Nonviolent Action Database (Swarthmore College), \"Mexican smelter workers strike for eight-hour day in Clifton, Arizona, 1903\"",
+   "url": "https://nvdatabase.swarthmore.edu/content/mexican-smelter-workers-strike-eight-hour-day-clifton-arizona-1903"
+  },
+  {
+   "what": "strike and flood",
+   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\"",
+   "url": "https://www.asu.edu/lib/archives/website/mining.htm"
+  },
+  {
+   "what": "scholarship",
+   "source": "Joseph F. Park, \"The 1903 'Mexican Affair' at Clifton,\" Journal of Arizona History (1977)",
+   "url": "https://www.jstor.org/"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check the law's date (effective June 1, 1903), the pay cut, who sent the Rangers (acting governor Stoddard or Governor Brodie; sources differ), the troops, the flood and its date, and what happened to the strike leaders. Consider Park (1977) as a primary scholarly source. The photo is from 1909, not 1903.",
+ "review_flag": true
+}

@@ -4,9 +4,9 @@ Status: in progress.
 
 Decided (Steven): **terrain option 2, shorter routes first** (stop each historic route where the mine has reshaped the ground; tell the rest in history cards).
 Working defaults until Steven says otherwise: automatic fireman with an optional manage-the-fire mode; inclines as history cards only.
-Still open: confirm eras/years/names, the 1917 deportations, preferred labor-history sources, the mockup.
+Confirmed (Steven): the two eras; keep the 1917 deportations (as regional context); no preferred sources yet, so Claude found sources and everything stays unverified. Steven shared a screenshot of a Japanese steam driving game as a reference for how the cab display should work (time left, distance-to-mark gauge, short instruction); built in this project's own style, not that game's look.
 
-Done: step 1 (route select screen); step 2 for the Morenci Southern (route and terrain built, see below); step 3 (steam).
+Done: step 1 (route select screen); step 2 for the Morenci Southern (route and terrain built, see below); step 3 (steam); step 4 (The Loops era).
 
 ### Step 3 result: steam
 `SteamModel` (pure, tested): regulator on the power notches (R1-R5), cutoff in six steps ([ and ]), boiler pressure, water glass, tender water and fuel. Automatic fireman by default; F switches to manual (T/G firing, I injector). Long cutoff pulls harder and uses more steam; pressure falls on a hard climb without firing; no water, no pulling. Procedural 2-8-0 with tender, narrow-gauge ore cars, open-cab view along the boiler. Synthesized exhaust chuffs (four per driver turn), whistle and blower hiss. Historic eras can turn off the aerial photo (`"ground": "period"`). A hidden preview era (`?era=loops_preview`) runs the placeholder 2-8-0 with four ore cars on the lower Morenci Southern; with eight cars it stalls on the 4.2% grade in the loops, a real tonnage limit worth a history card.
@@ -84,3 +84,8 @@ Each step ends running, tested and committed.
 5. How to treat the 1917 deportations (regional context card, or leave out).
 6. Preferred sources for the labor history (for example the scholarship you use in class).
 7. The four-screen mockup, ideally before the route select screen is built.
+
+### Step 4 result: The Loops
+`data/eras/loops.json` (visible on the route select screen): placeholder 2-8-0 with four loaded ore cars on the lower Morenci Southern, period ground, timetable with a water stop that refills the tender, CC0 music ("Un désert" by Komiku). Eight history entries, all `verified: false`: the Morenci Southern and Detroit Copper Company; the loops; the 1903 eight-hour strike (review); the 1904 orphan abduction (review); smelter smoke; Apache lands and wage work (review, tribal review before release); the 1915 strike (review); the 1917 Jerome and Bisbee deportations as regional context (review). Five Library of Congress photos. New approach panel: time left, distance to the mark, a gauge that zooms in for the last 100 ft.
+
+Next: step 5, the Baby Gauge era (Coronado Railroad, lower Chase Creek).

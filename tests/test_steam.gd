@@ -103,3 +103,15 @@ func test_steam_run_is_deterministic():
 		b.advance(1.0 / 30.0)
 	assert_eq(a.s, b.s)
 	assert_eq(a.steam.pressure, b.steam.pressure)
+
+
+func test_water_stop_refills_the_tender():
+	var tt := Game.load_timetable("morenci_southern_loops")
+	var has_water := false
+	for st in tt.stops:
+		has_water = has_water or st["water"]
+	assert_true(has_water, "the Loops timetable has a water stop")
+	var m := SteamModel.from_dict(loco)
+	m.tender_water_kg = 100.0
+	m.refill_tender()
+	assert_eq(m.tender_water_kg, m.tender_water_max)

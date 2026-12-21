@@ -1,0 +1,34 @@
+{
+ "id": "loops_apache_wage_labor",
+ "title": "Apache Lands and Wage Work",
+ "era": [
+  "loops"
+ ],
+ "perspective": "indigenous",
+ "trigger": {
+  "from_s": 7400,
+  "to_s": 7800
+ },
+ "text": "By the time this railroad was built, the U.S. government had confined most Apache people of this region to the San Carlos and White Mountain (Fort Apache) reservations. Federal agents pushed Apache men toward wage work off the reservation. Apache crews built roads and the Roosevelt Dam, and former boarding-school students worked on railroads. One scholar argues that some Apache people avoided off-reservation wage work as a way of resisting pressure to give up their own ways of life.",
+ "image": null,
+ "sources": [
+  {
+   "what": "Apache crews on Roosevelt Dam and roads",
+   "source": "U.S. Bureau of Reclamation, \"Apache workers\" (Arizona centennial history)",
+   "url": "https://usbr.gov/lc/phoenix/AZ100/1900/apache_workers.html"
+  },
+  {
+   "what": "wage labor and reservation policy",
+   "source": "Business History Conference abstract, \"The Political Economy of the White Mountain-San Carlos Indian Reservation in Arizona's Copper Fields\"",
+   "url": "https://thebhc.org/index.php/abstract-viewer/popup/939"
+  },
+  {
+   "what": "agency reports (railroad wages)",
+   "source": "Annual Reports of the Commissioner of Indian Affairs, Arizona agencies (University of Wisconsin digital collection)",
+   "url": "https://search.library.wisc.edu/digital/AS42PESIW7XFCE84/text/AQ7QPVFI4WMLJT82"
+  }
+ ],
+ "verified": false,
+ "needs_check": "No source found that ties Apache workers to the Clifton-Morenci mines or this railroad, so the card speaks of the region; check before saying more. Check the resistance argument (Gordon Krutz; Adams and Krutz 1971) and the summary of reservation policy. Needs review by Apache tribal cultural offices (San Carlos Apache, White Mountain Apache) before release. No photo on purpose.",
+ "review_flag": true
+}

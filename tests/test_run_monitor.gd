@@ -113,3 +113,11 @@ func test_starting_partway_skips_stops_behind():
 	assert_eq(mon.next_stop()["name"], "C")
 	mon.skip_behind(5000.0)
 	assert_eq(mon.next_stop()["name"], "C", "never skips the last stop")
+
+
+func test_approach_gauge_zooms_in_near_the_mark():
+	assert_eq(ApproachPanel.gauge_scale(1500.0), ApproachPanel.SHOW_FT)
+	assert_eq(ApproachPanel.gauge_scale(400.0), 600.0)
+	assert_eq(ApproachPanel.gauge_scale(40.0), 100.0)
+	assert_eq(ApproachPanel.time_text(62.0), "Time left  1:02")
+	assert_eq(ApproachPanel.time_text(-12.2), "Late  +13 s")

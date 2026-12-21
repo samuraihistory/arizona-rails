@@ -1,0 +1,40 @@
+{
+ "id": "loops_the_loops",
+ "title": "The Loops",
+ "era": [
+  "loops"
+ ],
+ "perspective": "traveler",
+ "trigger": {
+  "from_s": 13300,
+  "to_s": 13700
+ },
+ "text": "To climb out of the canyons, the Morenci Southern turned in complete circles, crossing over its own track on bridges and passing through tunnels, so a train gained height while staying in a small space. Sources describe five loops and three tunnels, most of them in the last miles below Morenci. In 1914 several loops were replaced with switchbacks. The loops up near Morenci now lie under mine tailings.",
+ "image": {
+  "path": "res://assets/history/loc_2014649287_last_loop.jpg",
+  "caption": "\"Climbing the last loop, on the Mountain Railway to Morenci Copper Mines, Arizona,\" 1903",
+  "credit": "Stereograph, Underwood & Underwood. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/2014649287/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "loops, tunnels, switchbacks",
+   "source": "Hike Arizona, Morenci Southern Railroad",
+   "url": "https://hikearizona.com/decoder.php?ZTN=1358"
+  },
+  {
+   "what": "line history",
+   "source": "Arizona Backcountry Adventures, Morenci Southern Railroad",
+   "url": "http://www.azbackcountryadventures.com/morenci.htm"
+  },
+  {
+   "what": "abandoned line and tunnels today",
+   "source": "USGS 1:24,000 Clifton, AZ quadrangle, 1997",
+   "url": "https://ngmdb.usgs.gov/topoview/"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Number of loops and tunnels, which loops were where (one source says four were in the first two miles below Morenci), and the 1914 switchback change. Which loop this stretch of track is, and whether the 1903 photo shows it, is not known.",
+ "review_flag": false
+}

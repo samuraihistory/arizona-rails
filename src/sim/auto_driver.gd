@@ -53,13 +53,17 @@ func drive() -> void:
 	if target < 0.3 and absf(sim.v) < 0.3:
 		sim.set_handle(-sim.spec.brake_notches)          # hold at the stop
 	elif err > 0.1:
-		# Firm braking at speed (heavy trains respond slowly); gentle on the final creep to a mark.
-		var gain := 8.0 if sim.v > 3.0 else 3.0
-		sim.set_handle(-clampi(1 + int(err * gain), 1, sim.spec.brake_notches))
+		# Ask for the planned deceleration plus a correction for being over the curve,
+		# and pick the brake notch that gives it on this train.
+		var per_notch := sim.spec.service_brake_mps2 / sim.spec.brake_notches
+		var needed := 0.8 * PLAN_DECEL + err * (2.0 if sim.v > 3.0 else 1.0)
+		sim.set_handle(-clampi(ceili(needed / per_notch), 1, sim.spec.brake_notches))
 	elif err < -1.0:
 		sim.set_handle(sim.spec.power_notches)
 	elif err < -0.3:
 		sim.set_handle(mini(holding_notch() + 1, sim.spec.power_notches))
+	elif target < 1.0:
+		sim.set_handle(0)     # crawling into a stop: drift, let the grade and brakes finish it
 	else:
 		sim.set_handle(holding_notch() if sim.train_grade() > 0.0 else 0)
 

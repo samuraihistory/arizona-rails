@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://src/world/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/world/track.gd" id="2_track"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://src/ui/history_card.gd" id="10_history_card"]
 [ext_resource type="Script" path="res://src/ui/journal.gd" id="11_journal"]
 [ext_resource type="Script" path="res://src/world/scenery.gd" id="12_scenery"]
+[ext_resource type="Script" path="res://src/ui/approach_panel.gd" id="13_approach"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.29, 0.5, 0.78, 1)
@@ -93,3 +94,6 @@ script = ExtResource("10_history_card")
 
 [node name="Journal" type="CanvasLayer" parent="."]
 script = ExtResource("11_journal")
+
+[node name="ApproachPanel" type="CanvasLayer" parent="."]
+script = ExtResource("13_approach")

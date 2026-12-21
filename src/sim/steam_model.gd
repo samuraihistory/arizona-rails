@@ -68,6 +68,11 @@ static func validate(d: Dictionary) -> PackedStringArray:
 	return errors
 
 
+## Taking water at a tank fills the tender.
+func refill_tender() -> void:
+	tender_water_kg = tender_water_max
+
+
 func cutoff() -> float:
 	return CUTOFFS[cutoff_index]
 

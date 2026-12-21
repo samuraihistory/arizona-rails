@@ -1,0 +1,40 @@
+{
+ "id": "loops_morenci_southern",
+ "title": "A Railroad for the Mine",
+ "era": [
+  "loops"
+ ],
+ "perspective": "company",
+ "trigger": {
+  "from_s": 400,
+  "to_s": 800
+ },
+ "text": "This narrow-gauge line, the Morenci Southern, was built for the Detroit Copper Company, a Phelps Dodge affiliate, to carry copper from its mines at Morenci down to a junction with another railroad near Guthrie. Its rails were just three feet apart, so small engines could take the sharp curves of the canyons. It ran for about twenty years and was taken up around 1922.",
+ "image": {
+  "path": "res://assets/history/loc_2017652846_concentrator_1903.jpg",
+  "caption": "\"The Detroit Copper Company's Concentrator in the Copper Hills, Morenci, Arizona,\" 1903 (one half of a stereograph)",
+  "credit": "Stereograph, Underwood & Underwood (publisher not checked). Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/2017652846/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
+ "sources": [
+  {
+   "what": "route and purpose",
+   "source": "Wikipedia, \"Detroit Copper Mining Company of Arizona\"",
+   "url": "https://en.wikipedia.org/wiki/Detroit_Copper_Mining_Company_of_Arizona"
+  },
+  {
+   "what": "company history",
+   "source": "Arizona Daily Star, \"Detroit Copper Co. was first operation in Clifton-Morenci district\"",
+   "url": "https://tucson.com/news/local/article_ac4e666b-0952-53d6-b4bb-b8fb6bad5d0d.html"
+  },
+  {
+   "what": "line, gauge, years",
+   "source": "Hike Arizona, Morenci Southern Railroad",
+   "url": "https://hikearizona.com/decoder.php?ZTN=1358"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Opening year differs by source (1900, 1901; incorporation given as June 6, 1902). End of service given as 1922 in most sources. Length about 18 miles. Check the junction name (Guthrie) and the Phelps Dodge relationship.",
+ "review_flag": false
+}
