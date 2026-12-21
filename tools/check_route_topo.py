@@ -39,13 +39,13 @@ def main(route_id, src, spacing=1000.0):
     page = tifffile.TiffFile(path).pages[0]
     sx, sy, _ = page.tags["ModelPixelScaleTag"].value
     tie = page.tags["ModelTiepointTag"].value
-    dp = page.tags["GeoDoubleParamsTag"].value       # USGS HTMC: [.., central meridian, scale, .., .., 1/f, a]
+    dp = page.tags["GeoDoubleParamsTag"].value       # USGS HTMC: [origin latitude, central meridian, scale, .., .., 1/f, a]
     datum = page.tags["GeoAsciiParamsTag"].value
     # NAD27 to WGS84 by the CONUS mean shift (good to roughly 5-10 m; fine for checking by eye).
     towgs = "+towgs84=-8,160,176,0,0,0,0" if "NAD27" in datum else ""
     ell = "+ellps=clrk66" if "NAD27" in datum else "+ellps=GRS80"
     tm = pyproj.Transformer.from_crs(
-        "EPSG:4326", f"+proj=tmerc +lat_0=0 +lon_0={dp[1]} +k={dp[2]} +x_0=0 +y_0=0 {ell} {towgs} +units=m +no_defs",
+        "EPSG:4326", f"+proj=tmerc +lat_0={dp[0]} +lon_0={dp[1]} +k={dp[2]} +x_0=0 +y_0=0 {ell} {towgs} +units=m +no_defs",
         always_xy=True)
     E, N = tm.transform(lon, lat)
     col, row = (np.array(E) - tie[3]) / sx, (tie[4] - np.array(N)) / sy

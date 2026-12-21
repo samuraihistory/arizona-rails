@@ -1,0 +1,74 @@
+# Milestone 6 plan: second and third eras
+
+Status: proposal for Steven to approve. Nothing here is built yet.
+
+## Proposed eras
+
+| | Era A: "Baby Gauge" | Era B: "The Loops" | Era C: "Today" (done) |
+|---|---|---|---|
+| Years (working) | about 1880–1900 | about 1901–1920s | present |
+| Line | Coronado Railroad: Clifton up Chase Creek toward Metcalf | Morenci Southern: from the Arizona & New Mexico junction (Guthrie) up through the loops to Morenci | Morenci Mine Railroad |
+| Gauge | 20-inch, later 3-ft | 3-ft | standard |
+| Train | small tank locomotive, ore cars | narrow-gauge steam, ore and passenger cars | 5 GP38-2s, acid tanks |
+| Driving feel | short, steep, slow; inclines shown, not driven | long climb, loops, timetable with a passenger stop | heavy train, steep grade |
+
+All dates and details above are unverified; sources disagree (see the Milestone 3 notes). Each needs research before it is written into data.
+
+## What the maps show
+
+The USGS 1902 Clifton quadrangle (1:62,500, surveyed 1900–1901, public domain) shows both lines:
+- Coronado line along Chase Creek to Metcalf, with the Coronado, King and Longfellow inclines labeled.
+- Morenci Southern coming up Morenci Gulch with loops drawn as circles.
+- Spot elevations (benchmarks) along both lines.
+
+OpenStreetMap also has about 9.6 miles of the abandoned Morenci Southern mapped (south of Morenci, toward the junction).
+
+## The big problem: the mine has reshaped the ground
+
+1902 benchmark elevations compared with today's USGS lidar at the same spots
+(positions read from the map by eye, roughly ±100 m, so single values are rough):
+
+| Benchmark (1902 map) | 1902 | Today | Change |
+|---|---|---|---|
+| Chase Creek BM 3702 (lower creek) | 3702 ft | 3712 ft | +10 ft |
+| BM 4315 (lower Morenci Southern) | 4315 ft | 4308 ft | −7 ft |
+| Metcalf BM 4431 | 4431 ft | 4513 ft | +82 ft |
+| Morenci BM 5140 | 5140 ft | 5083 ft | −57 ft |
+| Morenci BM 4838 (old town) | 4838 ft | 5084 ft | +246 ft |
+| Morenci Gulch BM 4540 | 4540 ft | 4886 ft | +346 ft |
+| Chase Creek BM 3988 (Longfellow incline) | 3988 ft | 4536 ft | +548 ft |
+
+Lower Chase Creek and the lower Morenci Southern are close to their old ground. Upper Chase Creek, Morenci Gulch and the old town are buried under waste rock (hundreds of feet in places) or dug away. Today's aerial photos also show the modern pit and dumps.
+
+Options for the historic eras (decision needed):
+1. **Rebuild historic ground near the mine** from the 1902 map's contours (100 ft interval), only inside the disturbed area, blended into lidar outside it. Most faithful; the most work (a contour-tracing tool, then checking).
+2. **Stop the historic routes where the disturbance starts** (lower Chase Creek; Morenci Southern up to about BM 4315) and tell the rest in history cards. Least work; shorter routes.
+3. **Keep today's ground** and let the track ride over or cut through the dumps. Cheapest, but wrong, and misleading for a history game. Not recommended.
+
+Recommendation: option 2 first (playable soon, honest), option 1 later if time allows. In all cases historic eras drop the modern aerial photo for a period ground texture (desert colors by slope), so the pit does not appear in 1900.
+
+## Work, in order
+
+Each step ends running, tested and committed.
+
+1. **Route select screen** (needed with more than one era): era cards, route length, short description, keyboard and touch.
+2. **Historic route tooling**: trace a line from a georeferenced USGS historic map (control points in map pixels, stored in `tools/route_sources/`), profile from map benchmarks plus lidar where undisturbed, overlay check with `tools/check_route_topo.py`. Per-route terrain extents (Metcalf and the junction lie outside today's terrain square). Track gauge from route data.
+3. **Steam** (`DESIGN.md` 4.3): steam handles (regulator and reverser/cutoff notches), simple boiler pressure, water and fuel with an automatic fireman by default; tests for steaming rate, pressure drop on a long climb, running out of water. Procedural steam locomotive and narrow-gauge car meshes. Synthesized chuff tied to wheel speed, synthesized whistle.
+4. **Era B content**: Morenci Southern route, timetable (ore train and a passenger stop), about 8 history entries, Library of Congress photos (the 1903 "last loop" stereograph and others), period buildings from the 1902 map, CC0 music.
+5. **Era A content**: Coronado line, baby-gauge locomotive, about 8 history entries, photos, period buildings.
+
+## History topics to research (all drafts, verified: false)
+
+- Era A: the Lesinsky brothers and the Longfellow mine; the Arizona Copper Company (Scottish-financed); Apache resistance and the U.S. Army in the 1870s–1880s (flag); early smelting, wood cutting and smoke (environment); Chase Creek community; the inclines.
+- Era B: the Detroit Copper Company and Phelps Dodge; the 1903 strike led by Mexican miners, the Arizona Rangers and the flood (flag); the 1915–16 strike (flag); the dual-wage system (flag); passenger travel and town life; smelter smoke and water (environment); Apache communities in this period (flag, community review).
+- "Deportation-era history": the 1917 deportations were at Bisbee and Jerome, not Clifton–Morenci. Decide whether to mention them as regional context, and how. Needs Steven's sources and review.
+
+## Decisions needed from Steven
+
+1. Confirm the two eras, their years and names.
+2. Choose the terrain option (recommended: 2, then maybe 1).
+3. Steam difficulty: automatic fireman by default, with an optional "manage the fire" mode? (recommended)
+4. Inclines: history cards only (recommended), or a short playable incline scene later?
+5. How to treat the 1917 deportations (regional context card, or leave out).
+6. Preferred sources for the labor history (for example the scholarship you use in class).
+7. The four-screen mockup, ideally before the route select screen is built.
