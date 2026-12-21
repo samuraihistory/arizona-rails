@@ -9,21 +9,21 @@
   "from_s": 3150,
   "to_s": 3200
  },
- "text": "Chase Creek is usually a trickle, but summer storms can turn it into a torrent in minutes. Floods washed out the railroad between Clifton and Metcalf and damaged the smelter, more than once. The U.S. Geological Survey has studied the long history of floods where Chase Creek meets the San Francisco River at Clifton.",
+ "text": "Summer thunderstorms can send flash floods down Chase Creek. On June 9, 1903, a mine tailings dam in the Chase Creek basin broke; homes were swept away and at least 13 people died. In December 1905, a newspaper reported that a flood down Chase Creek washed out the railroad between Clifton and Metcalf and damaged the smelter. The U.S. Geological Survey has studied the long history of floods at Clifton.",
  "image": null,
  "sources": [
   {
-   "what": "history of floods at Clifton",
-   "source": "U.S. Geological Survey, Water-Resources Investigations Report 85-4225-B",
+   "what": "history of floods at Clifton; 1903 tailings dam failure; summer flash floods",
+   "source": "H. W. Hjalmarson, \"Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona,\" U.S. Geological Survey Water-Resources Investigations Report 85-4225-B (1990)",
    "url": "https://pubs.usgs.gov/publication/wri854225B"
   },
   {
-   "what": "flood washing out the railroad",
-   "source": "Utah Digital Newspapers item (undated)",
+   "what": "1905 flood washed out the railroad between Clifton and Metcalf and damaged the smelter",
+   "source": "Eureka Reporter (Utah), December 8, 1905, page 7, \"Arizona Floods\" (wire report from El Paso)",
    "url": "https://newspapers.lib.utah.edu/details?id=3044500"
   }
  ],
  "verified": false,
- "needs_check": "Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. \"More than once\" needs at least two dated events.",
+ "needs_check": "Dates of the early floods on Chase Creek (the USGS report lists historic floods; check which ones hit the railroad). The newspaper item is undated. \"More than once\" needs at least two dated events. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Read both sources. USGS report (Hjalmarson, 1990): summer thunderstorms cause flash floods; 1891 flood twisted the railroad's rails; June 9, 1903 tailings dam broke, at least 13 dead; 1906 dam broke again, at least 18 dead (the report gives both December 3 and December 4, 1906). Eureka Reporter, Dec 8, 1905: flood down Chase Creek washed out the railroad 'between there and Metcalf' and the smelter was also damaged (OCR reads 'colorado railroad', probably 'Coronado'). Removed 'usually a trickle' (no source). The 1905 report is a newspaper wire story: confirm in an Arizona paper.",
  "review_flag": false
 }

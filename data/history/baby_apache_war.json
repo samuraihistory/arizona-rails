@@ -9,7 +9,7 @@
   "from_s": 2450,
   "to_s": 2780
  },
- "text": "When prospectors came up Chase Creek, this was Apache country. Apache bands had lived, hunted and gathered here for generations, and they resisted the miners, settlers and soldiers moving in. For years the region saw raids and army campaigns. The wars ended in 1886, when Geronimo and Naiche's band surrendered. The U.S. government then sent the Chiricahua Apache, including army scouts who had served it, as prisoners of war to Florida, then Alabama and Oklahoma. They were not freed until 1913.",
+ "text": "When prospectors came up Chase Creek, this was Apache country. Apache bands had lived, hunted and gathered in these mountains, and they resisted the settlers and soldiers moving in. For years the region saw raids and army campaigns. In September 1886, Geronimo's band made its final surrender. The U.S. government then exiled the Chiricahua Apache, including the scouts who had served its army, to Florida, Alabama and eventually Oklahoma. In 1913, about 130 were finally allowed to move to the Mescalero Reservation in New Mexico.",
  "image": null,
  "sources": [
   {
@@ -29,6 +29,6 @@
   }
  ],
  "verified": false,
- "needs_check": "Which Apache groups lived here is contested (see the modern-era card). Check the 1886 surrender (sources give March and September 1886 for different surrenders), the exile route and the 1913 release against the NPS page and scholarly sources. Written from sources by non-Apache authors; needs review by Apache tribal cultural offices before release. No photo on purpose.",
+ "needs_check": "Which Apache groups lived here is contested (see the modern-era card). Check the 1886 surrender (sources give March and September 1886 for different surrenders), the exile route and the 1913 release against the NPS page and scholarly sources. Written from sources by non-Apache authors; needs review by Apache tribal cultural offices before release. No photo on purpose. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): CORRECTION to my earlier claim that the NPS page says 'freed in 1913': it says 'In 1913, approximately 130 were permitted to move onto the Mescalero Reservation in New Mexico.' Text changed to match. 'Prisoners of war' became 'exiled' (the NPS wording); 'wars ended in 1886 when Geronimo and Naiche's band surrendered' became the NPS's final surrender of September 5, 1886 (Naiche is not named there). Removed 'for generations' (no source). Grant County Beat names the Morenci-Clifton area as Mogollon Apache country; that is an opinion essay by a descendant. Legends of America calls Clifton Geronimo's birthplace; do not use (other sources differ). Needs tribal review.",
  "review_flag": true
 }

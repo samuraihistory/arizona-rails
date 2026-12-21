@@ -9,7 +9,7 @@
   "from_s": 500,
   "to_s": 830
  },
- "text": "Clifton grew up where Chase Creek meets the San Francisco River, starting in the 1870s. Houses, stores and saloons crowded the narrow canyon floor along the creek, beside the railroad. Many families in town were Mexican and Mexican American. Today Chase Creek Street keeps many of its old brick and stone buildings.",
+ "text": "Clifton grew up where Chase Creek meets the San Francisco River, starting in 1873. Stores, restaurants and saloons crowded Chase Creek Street in the narrow canyon. Many families in town were Mexican and Mexican American. Today Chase Creek Street still has some of its historic buildings and the Greenlee County Historical Museum.",
  "image": {
   "path": "res://assets/history/loc_habs_az0313_clifton_townsite.jpg",
   "caption": "Clifton townsite at the confluence of Chase Creek and the San Francisco River (date of photograph not checked)",
@@ -35,6 +35,6 @@
   }
  ],
  "verified": false,
- "needs_check": "Settlement date (one source: 1873), what stood along the creek in the 1880s, and the share of Mexican and Mexican American families in this early period (Linda Gordon says Mexicans were a majority in 1904). Check what survives on Chase Creek Street today.",
+ "needs_check": "Settlement date (one source: 1873), what stood along the creek in the 1880s, and the share of Mexican and Mexican American families in this early period (Linda Gordon says Mexicans were a majority in 1904). Check what survives on Chase Creek Street today. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1873 is in cliftonaz.com and the Wikipedia list. The street description is from the Town of Clifton's '1913' page (stores, theaters, restaurants, billiard halls, a dozen saloons), so it describes 1913, later than this era. 'Many families were Mexican' is only partly supported (Wikipedia: 'most of the Catholic families in Clifton were Mexican', 1904): needs a census or primary source. 'Brick and stone buildings' changed to 'some of its historic buildings' and the museum (Town of Clifton page).",
  "review_flag": false
 }

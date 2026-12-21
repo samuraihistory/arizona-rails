@@ -9,7 +9,7 @@
   "from_s": 900,
   "to_s": 1230
  },
- "text": "Prospectors found copper up Chase Creek around 1870. Brothers Robert and James Metcalf held some of the first claims, then sold control to Henry Lesinsky and Julius Freudenthal. Lesinsky's family formed the Longfellow Copper Company in 1874. Their first adobe furnaces worked poorly, so they built a bigger smelter where Chase Creek meets the San Francisco River, the start of the town of Clifton.",
+ "text": "Prospectors found copper up Chase Creek in the early 1870s. Brothers Robert and James Metcalf held some of the first claims, then sold a majority interest to Henry Lesinsky and Julius Freudenthal. In 1874 Henry and Charles Lesinsky and their partners formed the Longfellow Copper Company. Their first adobe furnaces worked poorly, so they built a bigger smelter where Chase Creek meets the San Francisco River, at the new town of Clifton.",
  "image": null,
  "sources": [
   {
@@ -29,6 +29,6 @@
   }
  ],
  "verified": false,
- "needs_check": "Dates: first claims (one source says work had begun by 1872), the sale to Lesinsky and Freudenthal (price given as $10,000 in one source, left out here), and the company's founding (1874; a 1913 directory says about 1877). Check the names and family relationships.",
+ "needs_check": "Dates: first claims (one source says work had begun by 1872), the sale to Lesinsky and Freudenthal (price given as $10,000 in one source, left out here), and the company's founding (1874; a 1913 directory says about 1877). Check the names and family relationships. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Changed 'around 1870' to 'the early 1870s' (sources give 1871 and 1872); 'sold control' to 'sold a majority interest' (TJMHC: $10,000 for majority interests); 'Lesinsky's family' to Henry and Charles Lesinsky and partners (Daily Star lists Goulding and Abraham too); removed 'the start of the town of Clifton' because the town dates from 1873, before the 1874 smelter. Arizona Highways names the partner as 'S. J. (Sammy) Freudenthal', not Julius: check which.",
  "review_flag": false
 }

@@ -9,7 +9,7 @@
   "from_s": 2850,
   "to_s": 3130
  },
- "text": "In 1882 the Lesinskys sold their mines to the Arizona Copper Company, a company owned by investors in Edinburgh, Scotland. With that money it widened and extended the railroads, built a line to the main railroad at Lordsburg, New Mexico, and built new smelters. It ran mines here until Phelps Dodge bought it in 1921.",
+ "text": "In 1882 the Lesinskys sold their mines, railroad and smelter, which soon belonged to the Arizona Copper Company, owned by investors in Edinburgh, Scotland. The company owned the Arizona and New Mexico Railway to the main line at Lordsburg, New Mexico, widened its narrow railroads, and built new smelters. It ran mines here until Phelps Dodge bought it in 1921.",
  "image": {
   "path": "res://assets/history/loc_habs_az0326_arizona_copper_office.jpg",
   "caption": "Arizona Copper Company office, Coronado Boulevard, Clifton (photographed for the Historic American Buildings Survey; date not checked)",
@@ -35,6 +35,6 @@
   }
  ],
  "verified": false,
- "needs_check": "Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), \"widened and extended the railroads,\" and the 1921 sale to Phelps Dodge. The office building's date is not checked.",
+ "needs_check": "Sale year (1882; another source says the company took over in 1883), the railroad to Lordsburg (1883 or 1884), \"widened and extended the railroads,\" and the 1921 sale to Phelps Dodge. The office building's date is not checked. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 1882, Edinburgh and the 1921 sale to Phelps Dodge are in the University of Arizona finding aid; 1882 also in TJMHC and Wikipedia. Sources differ on the path: the Daily Star says the Lesinskys sold to Frank L. Underwood of Kansas City, who sold to the Scottish company; Arizona Highways says the company took over in 1883. Wording now covers both; pick one. 'Built a line to Lordsburg' was not supported: the finding aid says the company owned the A&NM Railway; Arizona Highways says it widened the Lordsburg line in 1901. New smelter: cliftonaz.com gives 1913. SAH Archipedia page refused to load (403).",
  "review_flag": false
 }

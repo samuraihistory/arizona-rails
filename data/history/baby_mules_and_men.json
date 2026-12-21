@@ -9,7 +9,7 @@
   "from_s": 1950,
   "to_s": 2280
  },
- "text": "Before the engine came, ore moved on the backs of burros and mules, then in wagons pulled by teams, and empty ore cars were hauled back up this creek by mules. The work was hard and dangerous for the men who drove the animals and loaded the ore. Many of the camp's workers were Mexican and Mexican American, and from the start they were often paid less than Anglo workers.",
+ "text": "Before the engine came, ore moved on the backs of burros and mules, then in wagons pulled by teams of horses, and ore cars were hauled back up this creek by mules. Chinese laborers brought from San Francisco helped build the little railroad. Many of the camp's miners were Mexican and Mexican American, and for decades they were often paid less than Anglo workers.",
  "image": null,
  "sources": [
   {
@@ -19,11 +19,16 @@
   },
   {
    "what": "Mexican workers and the dual wage",
-   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\"",
+   "source": "Arizona State University Library, \"Mining ~ Minería\"",
    "url": "https://www.asu.edu/lib/archives/website/mining.htm"
+  },
+  {
+   "what": "Chinese laborers built the line",
+   "source": "Arizona Highways archive, \"Whistling Down the Canyon\" (William R. Ridgway, July 1961)",
+   "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.458.Chapter.1"
   }
  ],
  "verified": false,
- "needs_check": "Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less \"from the start\" needs a source for this early period (the found sources are about later decades).",
+ "needs_check": "Who drove the mule and wagon trains in the 1870s-1880s is not documented in the sources found; the claim about Mexican and Mexican American workers being many of the camp's workers and paid less \"from the start\" needs a source for this early period (the found sources are about later decades). PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): 'From the start they were paid less' had no support (the ASU page names wage discrimination by 1915); changed to 'for decades' and still needs a primary source for the 1880s-1900s. Removed 'hard and dangerous work for the men who drove the animals' (no source). Added Chinese laborers building the line (Arizona Highways 1961, a secondary source; find a primary one). Sensitive: review wording.",
  "review_flag": true
 }

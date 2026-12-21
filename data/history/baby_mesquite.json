@@ -9,7 +9,7 @@
   "from_s": 1250,
   "to_s": 1580
  },
- "text": "Smelting copper takes great heat. Clifton's first adobe smelter burned charcoal made from the mesquite trees nearby, and burros and mules packed wood and ore along trails like this one. Feeding furnaces from the local trees changed the land around the camp. Later, coal and coke came in by rail from far away.",
+ "text": "Smelting copper takes great heat. Clifton's first adobe smelter burned charcoal made from the mesquite trees nearby, and burros and mules packed ore down trails like this one to the furnaces. Feeding furnaces from the local trees changed the land around the camp.",
  "image": {
   "path": "res://assets/history/loc_2017652845_morenci_street_1903.jpg",
   "caption": "\"A Street in the Mining Camp of Morenci, Arizona,\" 1903. A burro carries firewood",
@@ -30,6 +30,6 @@
   }
  ],
  "verified": false,
- "needs_check": "\"Changed the land\" is a general statement: find a source on how much wood was cut and its effect on the land. \"Later, coal and coke came in by rail\" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek.",
+ "needs_check": "\"Changed the land\" is a general statement: find a source on how much wood was cut and its effect on the land. \"Later, coal and coke came in by rail\" needs a source. Check that the burro in the photo carries firewood. The photo is from Morenci, not Chase Creek. PRE-CHECK (Claude, Dec 2026; see docs/precheck-baby-gauge.md): Mesquite charcoal is in the Daily Star. Arizona Highways says burros and mules packed ore (not wood), so 'wood and ore' became 'ore'. Removed 'later, coal and coke came in by rail' because no source given says it. 'Changed the land around the camp' has no source yet: needs one or should be cut.",
  "review_flag": false
 }
