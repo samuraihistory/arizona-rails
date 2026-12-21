@@ -1,0 +1,5 @@
+# Python packages for tools/build_route.py (data pipeline only; the game does not need them)
+numpy
+pillow
+tifffile
+scipy

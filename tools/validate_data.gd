@@ -7,11 +7,15 @@ var _errors := 0
 
 func _init() -> void:
 	var locos := _check_dir("res://data/locomotives", func(d): return LocoSpec.validate(d))
+	var terrains := _check_dir("res://data/terrain", func(d): return TerrainInfo.validate(d))
 	var routes := _check_dir("res://data/routes", func(d): return RouteBuilder.validate(d))
 	for path in routes:
 		var loco: String = routes[path].get("locomotive", "")
 		if loco != "" and not locos.values().any(func(l): return l.get("id") == loco):
 			_fail(path, "locomotive '%s' not found in data/locomotives" % loco)
+		var ter: String = routes[path].get("terrain", "")
+		if ter != "" and not terrains.values().any(func(t): return t.get("id") == ter):
+			_fail(path, "terrain '%s' not found in data/terrain" % ter)
 	print("validate_data: %s" % ("OK" if _errors == 0 else "%d error(s)" % _errors))
 	quit(1 if _errors > 0 else 0)
 

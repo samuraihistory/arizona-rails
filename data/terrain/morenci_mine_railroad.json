@@ -1,0 +1,35 @@
+{
+ "id": "morenci_mine_railroad",
+ "size_m": 10065.6,
+ "samples": 1024,
+ "datum_m": 1000.0,
+ "height_min_m": 7.691,
+ "height_max_m": 785.67,
+ "heightmap": "res://assets/terrain/morenci_mine_railroad_height.bin",
+ "heightmap_format": "uint16 big-endian, row 0 = north edge, scaled between height_min_m and height_max_m; sample i is centered at -size_m/2 + (i + 0.5) * size_m / samples",
+ "aerial": "res://assets/terrain/morenci_mine_railroad_aerial.jpg",
+ "center_lonlat": [
+  -109.318748,
+  33.04637
+ ],
+ "bbox_lonlat": [
+  -109.372684,
+  33.00116,
+  -109.264812,
+  33.091581
+ ],
+ "sources": [
+  {
+   "what": "elevation",
+   "source": "USGS 3D Elevation Program (3DEP)",
+   "license": "public domain",
+   "url": "https://www.usgs.gov/3d-elevation-program"
+  },
+  {
+   "what": "aerial imagery",
+   "source": "USDA NAIP via USGS The National Map",
+   "license": "public domain",
+   "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  }
+ ]
+}

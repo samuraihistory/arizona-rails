@@ -1,0 +1,80 @@
+class_name Terrain
+extends Node3D
+## Real terrain from data/terrain/<id>.json: a USGS heightmap displaced in a
+## shader, draped with aerial imagery. Built from a grid of chunks; each chunk
+## swaps between a detailed and a coarse mesh by distance.
+
+@export var chunks_per_side := 16
+@export var near_subdiv := 63
+@export var far_subdiv := 15
+@export var lod_distance := 1600.0
+
+var info: Dictionary = {}
+
+
+func build(p_info: Dictionary) -> void:
+	info = p_info
+	for c in get_children():
+		c.queue_free()
+	var size_m := float(info["size_m"])
+	var samples := int(info["samples"])
+	var bytes := FileAccess.get_file_as_bytes(info["heightmap"])
+	if bytes.size() != samples * samples * 2:
+		push_error("Heightmap %s has %d bytes, expected %d" % [info["heightmap"], bytes.size(), samples * samples * 2])
+		return
+	var himg := Image.create_from_data(samples, samples, false, Image.FORMAT_RG8, bytes)
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://src/world/shaders/terrain.gdshader")
+	mat.set_shader_parameter("heightmap", ImageTexture.create_from_image(himg))
+	mat.set_shader_parameter("aerial", load(info["aerial"]))
+	mat.set_shader_parameter("detail", _detail_texture())
+	mat.set_shader_parameter("size_m", size_m)
+	mat.set_shader_parameter("samples", float(samples))
+	mat.set_shader_parameter("h_min", float(info["height_min_m"]))
+	mat.set_shader_parameter("h_max", float(info["height_max_m"]))
+
+	var chunk := size_m / chunks_per_side
+	var near := _grid(chunk, near_subdiv)
+	var far := _grid(chunk, far_subdiv)
+	var h0 := float(info["height_min_m"])
+	var h1 := float(info["height_max_m"])
+	var aabb := AABB(Vector3(-chunk / 2, h0 - 1.0, -chunk / 2), Vector3(chunk, h1 - h0 + 2.0, chunk))
+	for j in chunks_per_side:
+		for i in chunks_per_side:
+			var pos := Vector3(-size_m / 2 + (i + 0.5) * chunk, 0, -size_m / 2 + (j + 0.5) * chunk)
+			_add_chunk(near, mat, pos, aabb, 0.0, lod_distance)
+			_add_chunk(far, mat, pos, aabb, lod_distance, 0.0)
+
+
+func _add_chunk(mesh: Mesh, mat: Material, pos: Vector3, aabb: AABB, begin: float, end: float) -> void:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = pos
+	mi.custom_aabb = aabb
+	mi.visibility_range_begin = begin
+	mi.visibility_range_end = end
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+
+
+func _grid(size: float, subdiv: int) -> PlaneMesh:
+	var m := PlaneMesh.new()
+	m.size = Vector2(size, size)
+	m.subdivide_width = subdiv
+	m.subdivide_depth = subdiv
+	return m
+
+
+func _detail_texture() -> NoiseTexture2D:
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	noise.frequency = 0.02
+	noise.fractal_octaves = 4
+	var tex := NoiseTexture2D.new()
+	tex.width = 256
+	tex.height = 256
+	tex.seamless = true
+	tex.generate_mipmaps = true
+	tex.noise = noise
+	return tex

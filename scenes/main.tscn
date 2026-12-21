@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/world/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/world/track.gd" id="2_track"]
 [ext_resource type="Script" path="res://src/world/train.gd" id="3_train"]
 [ext_resource type="Script" path="res://src/ui/cab_hud.gd" id="4_cab"]
 [ext_resource type="Script" path="res://src/world/placeholder_terrain.gd" id="5_terrain"]
+[ext_resource type="Script" path="res://src/world/terrain.gd" id="6_real_terrain"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.29, 0.5, 0.78, 1)
@@ -25,7 +26,7 @@ ambient_light_energy = 0.6
 tonemap_mode = 3
 fog_enabled = true
 fog_light_color = Color(0.78, 0.76, 0.72, 1)
-fog_density = 0.00025
+fog_density = 0.00012
 fog_sky_affect = 0.15
 
 [sub_resource type="BoxMesh" id="body_mesh"]
@@ -50,7 +51,10 @@ light_energy = 1.2
 shadow_enabled = true
 directional_shadow_max_distance = 200.0
 
-[node name="Terrain" type="MeshInstance3D" parent="World"]
+[node name="Terrain" type="Node3D" parent="World"]
+script = ExtResource("6_real_terrain")
+
+[node name="PlaceholderTerrain" type="MeshInstance3D" parent="World"]
 script = ExtResource("5_terrain")
 
 [node name="Track" type="Path3D" parent="World"]
@@ -69,12 +73,12 @@ transform = Transform3D(1, 0, 0, 0, 0.996, 0.087, 0, -0.087, 0.996, -0.6, 3.3, -
 current = true
 fov = 60.0
 near = 0.1
-far = 4000.0
+far = 9000.0
 
 [node name="ChaseCamera" type="Camera3D" parent="World/Train"]
 transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 4, 9, 30)
 fov = 60.0
-far = 4000.0
+far = 9000.0
 
 [node name="HistoryZones" type="Node3D" parent="World"]
 

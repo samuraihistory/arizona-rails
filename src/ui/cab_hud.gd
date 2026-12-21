@@ -15,6 +15,7 @@ const EMERGENCY := Color("c8473a")
 var _speedo: Speedometer
 var _notch_labels: Dictionary = {}   # handle int -> Label
 var _readouts: Dictionary = {}       # key -> Label
+var datum_m := 0.0                   # added to track heights to give real elevation
 var _built_for := ""
 var _shown_handle := 999
 
@@ -62,7 +63,7 @@ func _ready() -> void:
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 2)
 	row.add_child(grid)
-	for key in ["REVERSER", "GRADE", "LIMIT", "DISTANCE", "TIME"]:
+	for key in ["REVERSER", "GRADE", "LIMIT", "ELEVATION", "DISTANCE", "TIME"]:
 		grid.add_child(_caption(key))
 		var value := _value("--")
 		grid.add_child(value)
@@ -124,6 +125,7 @@ func show_state(sim: TrainSim) -> void:
 	var facing := -1.0 if sim.reverser < 0 else 1.0
 	_readouts["GRADE"].text = "%+.1f%%" % (sim.profile.grade(sim.s) * 100.0 * facing)
 	_readouts["LIMIT"].text = "—"
+	_readouts["ELEVATION"].text = "%d ft" % roundi((sim.profile.elevation(sim.s) + datum_m) * 3.28084)
 	_readouts["DISTANCE"].text = "%.2f / %.2f mi" % [sim.s * M_TO_MI, sim.profile.length * M_TO_MI]
 	var t := int(sim.time)
 	_readouts["TIME"].text = "%02d:%02d:%02d" % [t / 3600, (t / 60) % 60, t % 60]

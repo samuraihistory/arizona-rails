@@ -17,6 +17,7 @@ const KEYS := {
 }
 
 var current_route: Dictionary = {}
+var current_terrain: Dictionary = {}
 
 
 func _ready() -> void:
@@ -51,6 +52,18 @@ func load_route(id: String) -> Dictionary:
 	current_route = route
 	route_loaded.emit(route)
 	return route
+
+
+func load_terrain(id: String) -> Dictionary:
+	var d = load_json("%s/terrain/%s.json" % [DATA_DIR, id])
+	if typeof(d) != TYPE_DICTIONARY:
+		return {}
+	var errors := TerrainInfo.validate(d)
+	if not errors.is_empty():
+		push_error("Terrain %s: %s" % [id, ", ".join(errors)])
+		return {}
+	current_terrain = d
+	return d
 
 
 func load_locomotive(id: String) -> LocoSpec:

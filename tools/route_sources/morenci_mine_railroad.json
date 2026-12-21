@@ -1,0 +1,45 @@
+{
+  "id": "morenci_mine_railroad",
+  "name": "Morenci Mine Railroad (Clifton to the mine)",
+  "osm_bbox": [
+    -109.37,
+    33.015,
+    -109.28,
+    33.08
+  ],
+  "osm_way_filter": {
+    "name": "Morenci Mine Railroad",
+    "railway": "rail"
+  },
+  "start_near_lonlat": [
+    -109.296,
+    33.05
+  ],
+  "terrain_margin_m": 2500,
+  "heightmap_size": 1024,
+  "imagery_size": 2048,
+  "smooth_window_m": 250,
+  "locomotive": "placeholder_diesel",
+  "note": "Alignment from OpenStreetMap (ODbL); first 200 m skipped (mapped line runs over high ground there, likely a tunnel or bridge drawn roughly) and cut at 10 km (past that, the chained OSM ways climb onto the pit edge). Elevations from USGS 3DEP. Grades are a least-squares fit of 500 m constant-grade sections to the terrain, capped at an assumed 4% and smoothed toward steady grades. None of this is checked against railroad records.",
+  "max_length_m": 10000,
+  "grade_segment_m": 500,
+  "max_grade": 0.04,
+  "osm_way_exclude": {
+    "service": [
+      "spur",
+      "siding",
+      "yard"
+    ]
+  },
+  "grade_change_weight": 15.0,
+  "skip_start_m": 200,
+  "snap": {
+    "tiles": 2,
+    "tile_px": 2048,
+    "search_m": 30,
+    "slope_weight": 1.0,
+    "offset_weight": 0.05,
+    "iterations": 4,
+    "smooth_m": 60
+  }
+}

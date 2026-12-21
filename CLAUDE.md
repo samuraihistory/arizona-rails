@@ -20,7 +20,7 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 ## Architecture rules
 
 1. All content lives in JSON under `data/`: routes, eras, locomotives, history entries, missions. No history text in scripts or scenes.
-2. Era-as-data. An era is one JSON file referencing a locomotive, consist, scenery set, palette, UI skin, music, and history entry ids. Adding an era must need no engine changes.
+2. Era-as-data. An era is one JSON file referencing a route, a locomotive, consist, scenery set, palette, UI skin, music, and history entry ids. Adding an era must need no engine changes.
 3. Track is a curve. The train has a 1D position `s` (meters along a `Curve3D` / `Path3D`). No free-form 3D physics.
 4. Simulation is pure. `src/sim/` contains plain GDScript classes (`RefCounted`), no Node or scene dependencies, so GUT can test them: tractive effort, grade resistance, braking, stopping distance, determinism at a fixed timestep.
 5. Scene tree (see mockup note): `Main` → `RouteSelect`, `World` (`Track`, `Train`, `Terrain`, `HistoryZones`), `Cab` (CanvasLayer HUD), `HistoryCard`, `Journal`.
