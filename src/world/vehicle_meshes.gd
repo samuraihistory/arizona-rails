@@ -16,6 +16,7 @@ const RAIL_Y := 0.0
 static func material() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
 	m.roughness = 0.75
 	m.metallic = 0.15
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED

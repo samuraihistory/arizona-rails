@@ -10,6 +10,7 @@ extends Node3D
 @export var lod_distance := 1600.0
 
 var info: Dictionary = {}
+var ground: HeightField          ## CPU heights, for placing scenery
 
 
 func build(p_info: Dictionary) -> void:
@@ -18,7 +19,8 @@ func build(p_info: Dictionary) -> void:
 		c.queue_free()
 	var size_m := float(info["size_m"])
 	var samples := int(info["samples"])
-	var bytes := FileAccess.get_file_as_bytes(info["heightmap"])
+	ground = HeightField.from_info(info)
+	var bytes := ground.bytes()
 	if bytes.size() != samples * samples * 2:
 		push_error("Heightmap %s has %d bytes, expected %d" % [info["heightmap"], bytes.size(), samples * samples * 2])
 		return

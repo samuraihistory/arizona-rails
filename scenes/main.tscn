@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/world/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/world/track.gd" id="2_track"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://src/world/history_zones.gd" id="9_history_zones"]
 [ext_resource type="Script" path="res://src/ui/history_card.gd" id="10_history_card"]
 [ext_resource type="Script" path="res://src/ui/journal.gd" id="11_journal"]
+[ext_resource type="Script" path="res://src/world/scenery.gd" id="12_scenery"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.29, 0.5, 0.78, 1)
@@ -71,6 +72,9 @@ far = 9000.0
 transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 6, 14, 45)
 fov = 60.0
 far = 9000.0
+
+[node name="Scenery" type="Node3D" parent="World"]
+script = ExtResource("12_scenery")
 
 [node name="Lineside" type="Node3D" parent="World"]
 script = ExtResource("7_lineside")

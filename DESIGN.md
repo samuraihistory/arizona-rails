@@ -66,6 +66,9 @@ History stops are `s` ranges (`HistoryTriggers`, pure and tested) that fire once
 ### 4.6 Rendering
 Godot 4. Web export uses the Compatibility renderer (WebGL 2), which limits lighting effects, so the realistic look leans on good textures, baked or simple lighting, fog and sky rather than heavy post-processing. Track as `Path3D` / `Curve3D`. Terrain from USGS 3DEP heightmaps (16-bit, displaced in a shader so it loads instantly in the browser, chunked with two distance LODs) with realistic textures (CC0 PBR sets such as ambientCG or Poly Haven, or public-domain aerial imagery such as USDA NAIP). Realistic, not low-poly, scenery and props placed from data. Per-era palette and lighting. Two quality presets (Chromebook and desktop). Sky/lighting changes with time of day. LOD and instancing for scenery.
 
+### 4.6a Scenery
+`data/scenery/<id>.json` (one per era/corridor, named by the era's `scenery_set`): building footprints from OpenStreetMap in the route's local frame, extruded in game and set on the terrain via a CPU copy of the heightmap (`HeightField`). Heights are mostly estimated from footprint size. Merged per 1.25 km cell for few draw calls. Historic eras will need period footprints (e.g. traced from Sanborn maps or old topo maps) rather than today's buildings.
+
 ### 4.7 Audio
 Looped engine/rail sounds modulated by speed and throttle, whistle, bell, station ambience. CC0 or licensed only.
 

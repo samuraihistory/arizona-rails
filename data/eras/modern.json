@@ -28,7 +28,7 @@
   "sky_top": "#4a80c7",
   "fog": "#c7c2b8"
  },
- "scenery_set": "modern",
+ "scenery_set": "morenci_modern",
  "ui_skin": "default",
  "music": {
   "path": "res://assets/music/sunset_plains.ogg",
@@ -37,5 +37,5 @@
   "license": "CC0",
   "url": "https://opengameart.org/content/sunset-plains"
  },
- "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Scenery set 'modern' has no props yet."
+ "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Scenery is today's buildings from OpenStreetMap with estimated heights."
 }

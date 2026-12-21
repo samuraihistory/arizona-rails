@@ -13,6 +13,7 @@ func _init() -> void:
 	var cars := _check_dir("res://data/rolling_stock", func(d): return LocoSpec.validate_car(d))
 	var history := _check_dir("res://data/history", func(d): return HistoryEntry.validate(d))
 	var eras := _check_dir("res://data/eras", func(d): return Era.validate(d))
+	var sceneries := _check_dir("res://data/scenery", func(d): return Scenery.validate(d))
 	var ids := func(dict: Dictionary) -> Array: return dict.values().map(func(x): return x.get("id"))
 	for path in eras:
 		var e: Dictionary = eras[path]
@@ -20,6 +21,8 @@ func _init() -> void:
 				[e.get("train", {}).get("locomotive"), locos, "locomotive"], [e.get("train", {}).get("car"), cars, "car"]]:
 			if not ids.call(pair[1]).has(pair[0]):
 				_fail(path, "%s '%s' not found" % [pair[2], pair[0]])
+		if e.get("scenery_set", "") != "" and not ids.call(sceneries).has(e["scenery_set"]):
+			_fail(path, "scenery '%s' not found" % e["scenery_set"])
 		for h in e.get("history", []):
 			if not ids.call(history).has(h):
 				_fail(path, "history entry '%s' not found" % h)

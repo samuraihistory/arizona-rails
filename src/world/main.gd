@@ -9,6 +9,7 @@ extends Node3D
 @onready var placeholder_terrain: PlaceholderTerrain = $World/PlaceholderTerrain
 @onready var lineside: Lineside = $World/Lineside
 @onready var history_zones: HistoryZones = $World/HistoryZones
+@onready var scenery: Scenery = $World/Scenery
 @onready var train: Train = $World/Train
 @onready var environment: WorldEnvironment = $World/Environment
 @onready var cab: CanvasLayer = $Cab
@@ -37,6 +38,10 @@ func _ready() -> void:
 			return
 		terrain.build(info)
 		cab.datum_m = float(info["datum_m"])
+		if era.scenery_set != "":
+			var sc := Game.load_scenery(era.scenery_set)
+			if not sc.is_empty() and sc["route"] == era.route:
+				scenery.build(sc, terrain.ground)
 		placeholder_terrain.queue_free()
 	else:
 		placeholder_terrain.build(track)

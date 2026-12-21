@@ -149,6 +149,17 @@ func load_train(era: Era) -> LocoSpec:
 	return LocoSpec.from_consist(loco, era.units, car, era.cars)
 
 
+func load_scenery(id: String) -> Dictionary:
+	var d = load_json("%s/scenery/%s.json" % [DATA_DIR, id])
+	if typeof(d) != TYPE_DICTIONARY:
+		return {}
+	var errors := Scenery.validate(d)
+	if not errors.is_empty():
+		push_error("Scenery %s: %s" % [id, ", ".join(errors)])
+		return {}
+	return d
+
+
 func load_locomotive(id: String) -> LocoSpec:
 	var d = load_json("%s/locomotives/%s.json" % [DATA_DIR, id])
 	if typeof(d) != TYPE_DICTIONARY:
