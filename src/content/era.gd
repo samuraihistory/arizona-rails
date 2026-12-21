@@ -13,7 +13,7 @@ var car := ""
 var cars := 0
 var history: Array = []
 var palette: Dictionary = {}
-var music := ""
+var music: Dictionary = {}    ## {path, title, author, license, url} or empty
 var scenery_set := ""
 
 
@@ -29,6 +29,11 @@ static func validate(d: Dictionary) -> PackedStringArray:
 				errors.append("train missing '%s'" % key)
 		if int(t.get("units", 0)) < 1:
 			errors.append("train needs at least one locomotive")
+	if d.has("music") and d["music"] != null:
+		if typeof(d["music"]) != TYPE_DICTIONARY or not (d["music"].has("path") and d["music"].has("license")):
+			errors.append("music must be null or {path, title, author, license, url}")
+		elif not ResourceLoader.exists(d["music"]["path"]):
+			errors.append("music file not found: %s" % d["music"]["path"])
 	return errors
 
 
@@ -44,6 +49,6 @@ static func from_dict(d: Dictionary) -> Era:
 	e.cars = int(d["train"]["cars"])
 	e.history = d["history"]
 	e.palette = d["palette"]
-	e.music = d["music"] if d["music"] != null else ""
+	e.music = d["music"] if typeof(d["music"]) == TYPE_DICTIONARY else {}
 	e.scenery_set = d["scenery_set"]
 	return e

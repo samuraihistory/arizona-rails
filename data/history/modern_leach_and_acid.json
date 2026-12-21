@@ -10,8 +10,13 @@
   "to_s": 3900
  },
  "text": "Much of Morenci's copper is not smelted. Crushed ore is piled up and soaked with sulfuric acid, which dissolves the copper. Plants then pull the copper out of the solution and plate it onto sheets by electricity (\"solvent extraction and electrowinning\"). The acid tank cars behind you are part of that process. Leach piles, tailings and mine water can harm streams, soil and wildlife: in 2012 the mine's owner settled federal and state claims for such damage.",
- "image": null,
- "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "image": {
+  "path": "res://assets/history/loc_2017786572_tailings_1940.jpg",
+  "caption": "\"Tailings of copper near Morenci in Greenlee County, Arizona,\" 1940",
+  "credit": "Photograph by Russell Lee, U.S. Farm Security Administration. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/2017786572/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
  "sources": [
   {
    "what": "leaching at Morenci",

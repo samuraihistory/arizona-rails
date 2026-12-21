@@ -4,9 +4,9 @@ A Godot 4 game about driving trains on Arizona's copper-mining railroads through
 
 **Status:** Milestone 5 (first era, "Today") playable, with gaps listed below. Drive a modern train (five GP38-2-type diesels, ten loaded sulfuric acid tank cars) up the Morenci Mine Railroad from Clifton to the Morenci plant over real USGS terrain, to a timetable, with stop scoring. Eight history stops along the line (company, workers, community, environment, Indigenous perspectives) are collected in a field journal with their sources. **All history text is an unverified draft** and shows a DRAFT label in the game until checked.
 
-Still missing for this era: music, sound, photos for the history cards, scenery props, the designed fonts, and the route-select screen.
+Library of Congress photos on six history cards, CC0 engine/rail sounds, an original horn, CC0 music and the OFL fonts are in (see `assets/ATTRIBUTION.md`). Still missing for this era: scenery props and the route-select screen.
 
-**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera, P autopilot (any handle key takes back control), H close history card, J field journal.
+**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera, P autopilot (any handle key takes back control), H horn, X close history card, J field journal, M music on/off.
 
 ## Run
 

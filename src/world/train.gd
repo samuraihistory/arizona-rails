@@ -32,10 +32,14 @@ func setup(p_track: Track, spec: LocoSpec, p_timetable: Timetable = null, start_
 	sim = TrainSim.new(spec, TrackProfile.from_curve(track.curve), start_s)
 	sim.set_handle(-spec.brake_notches)   # start stopped with full service brake, like a real cab
 	_build_consist(spec)
+	var audio := TrainAudio.new()
+	audio.sim = sim
+	add_child(audio)
 	cab_camera.position = CAB_EYE
 	cab_camera.rotation = Vector3(deg_to_rad(-4.0), 0, 0)
 	if timetable:
 		monitor = RunMonitor.new(timetable)
+		monitor.skip_behind(start_s)
 		sim.stepped.connect(monitor.observe)
 	_place()
 

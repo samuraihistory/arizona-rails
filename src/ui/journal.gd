@@ -36,6 +36,7 @@ func _ready() -> void:
 	title.text = "FIELD JOURNAL"
 	title.add_theme_font_size_override("font_size", 30)
 	title.add_theme_color_override("font_color", COPPER)
+	title.add_theme_font_override("font", UiFonts.title())
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_count = Label.new()
@@ -66,7 +67,9 @@ func _ready() -> void:
 	_detail = RichTextLabel.new()
 	_detail.bbcode_enabled = true
 	_detail.add_theme_color_override("default_color", INK)
-	_detail.add_theme_font_size_override("normal_font_size", 17)
+	_detail.add_theme_font_size_override("normal_font_size", 18)
+	_detail.add_theme_font_override("normal_font", UiFonts.body())
+	_detail.add_theme_font_override("bold_font", UiFonts.title())
 	_detail.meta_clicked.connect(func(meta): OS.shell_open(str(meta)))
 	paper.add_child(_detail)
 	var hint := Label.new()
@@ -121,6 +124,9 @@ static func detail_bbcode(e: Dictionary) -> String:
 	t += "[i]Perspective: %s[/i]\n" % HistoryCard.PERSPECTIVE_LABEL.get(e["perspective"], e["perspective"])
 	if not e.get("verified", false):
 		t += "[color=#b03a2e][b]DRAFT: not yet fact-checked.[/b][/color] To check: %s\n" % e.get("needs_check", "")
+	var img = e.get("image")
+	if typeof(img) == TYPE_DICTIONARY:
+		t += "\n[img=420]%s[/img]\n[font_size=13]%s[/font_size]\n" % [img["path"], HistoryCard.image_credit(img)]
 	t += "\n%s\n\n[b]Sources[/b]\n" % e["text"]
 	for s in e["sources"]:
 		var line: String = s["source"]

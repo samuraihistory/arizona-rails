@@ -27,6 +27,16 @@ static func validate(d: Dictionary) -> PackedStringArray:
 	var t = d["trigger"]
 	if typeof(t) != TYPE_DICTIONARY or not (t.has("from_s") and t.has("to_s")) or float(t["to_s"]) <= float(t["from_s"]):
 		errors.append("trigger needs from_s < to_s")
+	var img = d.get("image")
+	if img != null:
+		if typeof(img) != TYPE_DICTIONARY:
+			errors.append("'image' must be null or an object")
+		else:
+			for key in ["path", "caption", "credit", "source_url", "rights"]:
+				if not img.has(key):
+					errors.append("image missing '%s'" % key)
+			if img.has("path") and not ResourceLoader.exists(img["path"]):
+				errors.append("image file not found: %s" % img["path"])
 	if d["perspective"] in ["workers", "indigenous"] and not d.get("review_flag", false):
 		errors.append("labor and Indigenous entries must set review_flag for Steven's review")
 	return errors

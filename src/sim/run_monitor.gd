@@ -42,6 +42,12 @@ static func score_stop(offset_m: float, seconds_off: float, overspeed_s: float, 
 		"total": roundi(pos) + roundi(tm) + roundi(drive)}
 
 
+## For runs that start partway along the line: stops behind `s` are skipped, unscored.
+func skip_behind(s: float) -> void:
+	while next_index < timetable.stops.size() - 1 and timetable.stops[next_index]["s"] < s - STOP_ZONE_M:
+		next_index += 1
+
+
 func next_stop() -> Dictionary:
 	return timetable.stops[next_index] if next_index < timetable.stops.size() else {}
 

@@ -15,7 +15,9 @@ const KEYS := {
 	"reverser_back": [KEY_Q],
 	"toggle_camera": [KEY_C],
 	"autopilot": [KEY_P],
-	"history_close": [KEY_H],
+	"history_close": [KEY_X],
+	"horn": [KEY_H],
+	"music": [KEY_M],
 	"journal": [KEY_J],
 }
 

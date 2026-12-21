@@ -11,4 +11,34 @@ Checked against (not shipped): USGS 1:24,000 Clifton, AZ quadrangle, 1997, Histo
 
 Regenerate the route and terrain with `python3 tools/build_route.py morenci_mine_railroad` (needs `tools/requirements.txt`).
 
-No models, audio, fonts, photos or documents yet.
+
+## Photos (history cards)
+
+All from the Library of Congress; resized, cropped and converted to grayscale for the game.
+
+| Photo | File | Creator and source | Rights |
+|---|---|---|---|
+| Climbing the last loop | `assets/history/loc_2014649287_last_loop.jpg` | Stereograph, Underwood & Underwood. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2014649287/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Clifton townsite at the confluence of Chase Creek and the San Francisco River (date of photograph not checked) | `assets/history/loc_habs_az0313_clifton_townsite.jpg` | Historic American Buildings Survey, HABS AZ-165. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/az0313/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Tailings of copper near Morenci in Greenlee County | `assets/history/loc_2017786572_tailings_1940.jpg` | Photograph by Russell Lee, U.S. Farm Security Administration. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017786572/ | No known restrictions on publication (Library of Congress rights advisory). |
+| A Street in the Mining Camp of Morenci | `assets/history/loc_2017652845_morenci_street_1903.jpg` | Stereograph, Underwood & Underwood. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017652845/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Panorama of Morenci | `assets/history/loc_2007661447_morenci_panorama_1909.jpg` | West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs, https://www.loc.gov/item/2007661447/ | No known restrictions on publication (Library of Congress rights advisory). |
+| Open pit copper mine at Morenci | `assets/history/loc_2017786628_open_pit_1940.jpg` | Photograph by Russell Lee, U.S. Farm Security Administration. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017786628/ | No known restrictions on publication (Library of Congress rights advisory). |
+
+## Audio
+
+| Item | File | Source | License |
+|---|---|---|---|
+| Diesel locomotive idle (loop cut from "Diesel locomotive stopped", #0369) | `assets/audio/diesel_idle_loop.ogg` | BigSoundBank, https://bigsoundbank.com/diesel-locomotive-stopped-s0369.html | CC0 |
+| Wheel and rail noise (loop cut from "Freight train crossing", #3341) | `assets/audio/rolling_loop.ogg` | BigSoundBank, https://bigsoundbank.com/freight-train-crossing-s3341.html | CC0 |
+| Horn chord | `assets/audio/horn_chord.ogg` | Synthesized for this project (no recording used) | Project's own |
+| "Sunset Plains" by Yoiyami (music, modern era) | `assets/music/sunset_plains.ogg` | OpenGameArt, https://opengameart.org/content/sunset-plains | CC0 |
+
+## Fonts
+
+| Font | Files | Source | License |
+|---|---|---|---|
+| Alegreya, Alegreya SC (Huerta Tipográfica) | `assets/fonts/Alegreya-Variable.ttf`, `assets/fonts/AlegreyaSC-Bold.ttf` | Google Fonts repository (github.com/google/fonts) | SIL Open Font License 1.1 (`assets/fonts/OFL-Alegreya*.txt`) |
+| Barlow Condensed (Jeremy Tribby) | `assets/fonts/BarlowCondensed-*.ttf` | Google Fonts repository | SIL Open Font License 1.1 (`assets/fonts/OFL-BarlowCondensed.txt`) |
+
+No 3D models from outside the project yet (rolling stock is built in code).

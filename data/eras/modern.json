@@ -30,6 +30,12 @@
  },
  "scenery_set": "modern",
  "ui_skin": "default",
- "music": null,
- "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Music not chosen yet (needs a CC0 or licensed track). Scenery set 'modern' has no props yet."
+ "music": {
+  "path": "res://assets/music/sunset_plains.ogg",
+  "title": "Sunset Plains",
+  "author": "Yoiyami",
+  "license": "CC0",
+  "url": "https://opengameart.org/content/sunset-plains"
+ },
+ "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Scenery set 'modern' has no props yet."
 }

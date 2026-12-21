@@ -99,3 +99,22 @@ func test_card_and_journal_text_show_draft_and_sources():
 	assert_string_contains(bb, "[url=https://pubs.usgs.gov/")
 	e["verified"] = true
 	assert_false(Journal.detail_bbcode(e).contains("DRAFT"))
+
+
+func test_engine_sound_level_follows_throttle():
+	assert_eq(TrainAudio.engine_level(0, 5), 0.0)
+	assert_eq(TrainAudio.engine_level(-3, 5), 0.0)
+	assert_almost_eq(TrainAudio.engine_level(5, 5), 1.0, 1e-6)
+	assert_almost_eq(TrainAudio.engine_level(2, 5), 0.4, 1e-6)
+
+
+func test_every_photo_is_credited_with_rights():
+	for f in DirAccess.get_files_at("res://data/history"):
+		var d = Game.load_json("res://data/history/" + f)
+		if d.get("image") != null:
+			assert_true(d["image"]["source_url"].begins_with("https://www.loc.gov/"), f)
+			assert_string_contains(d["image"]["rights"], "No known restrictions")
+	var att := FileAccess.get_file_as_string("res://assets/ATTRIBUTION.md")
+	for f in DirAccess.get_files_at("res://assets/history"):
+		if f.ends_with(".jpg"):
+			assert_string_contains(att, f, "%s is listed in ATTRIBUTION.md" % f)

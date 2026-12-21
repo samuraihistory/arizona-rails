@@ -10,8 +10,13 @@
   "to_s": 1300
  },
  "text": "From the interchange at Clifton, this industrial line climbs toward the Morenci mine. Railroad writers describe its grade as more than 5 percent, calling it the steepest operating freight railroad in the nation. That is why trains here run with several locomotives working together.",
- "image": null,
- "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "image": {
+  "path": "res://assets/history/loc_2014649287_last_loop.jpg",
+  "caption": "\"Climbing the last loop, on the Mountain Railway to Morenci Copper Mines, Arizona,\" 1903. This shows the earlier Morenci Southern line and its loops, not today's track",
+  "credit": "Stereograph, Underwood & Underwood. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/2014649287/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
  "sources": [
   {
    "what": "grade and interchange",

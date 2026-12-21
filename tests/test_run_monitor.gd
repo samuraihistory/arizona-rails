@@ -106,3 +106,10 @@ func test_standing_in_a_stop_zone_without_moving_does_not_count():
 	for i in 300:
 		mon.observe(sim)
 	assert_eq(scored.size(), 0)
+
+
+func test_starting_partway_skips_stops_behind():
+	mon.skip_behind(1500.0)
+	assert_eq(mon.next_stop()["name"], "C")
+	mon.skip_behind(5000.0)
+	assert_eq(mon.next_stop()["name"], "C", "never skips the last stop")

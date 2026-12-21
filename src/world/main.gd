@@ -53,6 +53,27 @@ func _ready() -> void:
 	history_zones.entered.connect(func(e):
 		Game.discover(e["id"])
 		history_card.show_entry(e))
+	_start_music(era.music)
+
+
+var _music: AudioStreamPlayer
+
+
+func _start_music(m: Dictionary) -> void:
+	if m.is_empty():
+		return
+	_music = AudioStreamPlayer.new()
+	var s: AudioStreamOggVorbis = load(m["path"]).duplicate()
+	s.loop = true
+	_music.stream = s
+	_music.volume_db = -16.0
+	add_child(_music)
+	_music.play()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _music and event.is_action_pressed("music"):
+		_music.stream_paused = not _music.stream_paused
 
 
 func _apply_palette(p: Dictionary) -> void:

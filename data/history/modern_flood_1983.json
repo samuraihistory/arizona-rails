@@ -10,8 +10,13 @@
   "to_s": 700
  },
  "text": "On October 1, 1983, the San Francisco River rose higher at Clifton than in any flood the town had recorded. Rain from the remains of Tropical Storm Octave fell across southeastern Arizona. Much of Clifton was flooded and many families lost their homes. The U.S. Geological Survey studied the flood and the long history of floods along this river.",
- "image": null,
- "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "image": {
+  "path": "res://assets/history/loc_habs_az0313_clifton_townsite.jpg",
+  "caption": "Clifton townsite at the confluence of Chase Creek and the San Francisco River (date of photograph not checked)",
+  "credit": "Historic American Buildings Survey, HABS AZ-165. Library of Congress Prints and Photographs Division",
+  "source_url": "https://www.loc.gov/item/az0313/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory). U.S. Government work (HABS)."
+ },
  "sources": [
   {
    "what": "flood size and history",
@@ -25,6 +30,6 @@
   }
  ],
  "verified": false,
- "needs_check": "Date (October 1, 1983) and \"largest flood in the town's history\" are from the USGS report summary; confirm in the report. Numbers of homes lost differ between sources, so none are given here.",
+ "needs_check": "Date (October 1, 1983) and \"largest flood in the town's history\" are from the USGS report summary; confirm in the report. Numbers of homes lost differ between sources, so none are given here. The HABS photo's date is not checked; it may be from before or after the flood.",
  "review_flag": false
 }

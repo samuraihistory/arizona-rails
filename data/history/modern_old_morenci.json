@@ -10,8 +10,13 @@
   "to_s": 8600
  },
  "text": "The houses beside the track are the newer town of Morenci. The old town, founded in the 1880s, stood farther up the mountain, on top of copper ore. As the open pit grew, the company took the old town down, starting in the 1960s, and built this new town a few miles to the south. Families who grew up in old Morenci cannot go back: their streets are now part of the pit.",
- "image": null,
- "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "image": {
+  "path": "res://assets/history/loc_2007661447_morenci_panorama_1909.jpg",
+  "caption": "\"Panorama of Morenci, Arizona,\" 1909: the old town that was later removed for the pit",
+  "credit": "West Coast Art Co. Library of Congress Prints and Photographs Division, Panoramic Photographs",
+  "source_url": "https://www.loc.gov/item/2007661447/",
+  "rights": "No known restrictions on publication (Library of Congress rights advisory)."
+ },
  "sources": [
   {
    "what": "old and new Morenci",
@@ -30,6 +35,6 @@
   }
  ],
  "verified": false,
- "needs_check": "Founding date (given as 1884 in one source), the start of demolition (1965 per Greenlee County) and the distance to the new town (\"about three miles south\") need checking. Check that the houses visible from the line are the new town.",
+ "needs_check": "Founding date (given as 1884 in one source), the start of demolition (1965 per Greenlee County) and the distance to the new town (\"about three miles south\") need checking. Check that the houses visible from the line are the new town. Check the photo caption's claim that this panorama shows the part of old Morenci later removed for the pit.",
  "review_flag": false
 }
