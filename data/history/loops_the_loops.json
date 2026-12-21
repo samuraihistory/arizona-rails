@@ -9,7 +9,7 @@
   "from_s": 13300,
   "to_s": 13700
  },
- "text": "To climb out of the canyons, the Morenci Southern turned in complete circles, crossing over its own track on bridges and passing through tunnels, so a train gained height while staying in a small space. Sources describe five loops and three tunnels, most of them in the last miles below Morenci. In 1914 several loops were replaced with switchbacks. The loops up near Morenci now lie under mine tailings.",
+ "text": "To climb out of the canyons, the Morenci Southern turned in complete circles, crossing over its own track on trestles and passing through a tunnel, so a train gained height in a small space. People called it the \"Corkscrew Railroad of America.\" Sources describe five loops, four of them in the first two miles below Morenci. In 1914 three loops whose trestles were judged unsafe were replaced with switchbacks. The loops near old Morenci now lie inside today's mine.",
  "image": {
   "path": "res://assets/history/loc_2014649287_last_loop.jpg",
   "caption": "\"Climbing the last loop, on the Mountain Railway to Morenci Copper Mines, Arizona,\" 1903",
@@ -36,5 +36,6 @@
  ],
  "verified": false,
  "needs_check": "Number of loops and tunnels, which loops were where (one source says four were in the first two miles below Morenci), and the 1914 switchback change. Which loop this stretch of track is, and whether the 1903 photo shows it, is not known.",
- "review_flag": false
+ "review_flag": false,
+ "precheck": "Arizona Backcountry Adventures (hobbyist site): '5 complete loops', 'Four of the loops occurred in the first two miles below Morenci', 'In 1914, the trestles in three of the loops were judged to be too unstable and the loops were replaced by switchback', the four loops near old Morenci 'all landed in an area of current mining operations', tunnel T1 completes the fifth loop near the San Francisco River with two more tunnels nearby, nickname 'The Corkscrew Railroad of America' (also in the Arizona Daily Star). Changed 'three tunnels, most in the last miles below Morenci' (the tunnels are near the river, not below Morenci), 'several' to 'three', and 'under mine tailings' to 'inside today's mine'. Loop count differs: Wikipedia 5, Arizona Daily Star 'three large looping trestles', another source 'four great loops'. The 1914 date has only the hobbyist source: confirm in Myrick. Hike Arizona refused to load."
 }

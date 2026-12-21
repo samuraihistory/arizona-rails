@@ -239,9 +239,10 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] This narrow-gauge line, the Morenci Southern, was built for the Detroit Copper Company, a Phelps Dodge affiliate, to carry copper from its mines at Morenci down to a junction with another railroad near Guthrie.
-- [ ] Its rails were just three feet apart, so small engines could take the sharp curves of the canyons.
-- [ ] It ran for about twenty years and was taken up around 1922.
+- [ ] This narrow-gauge line, the Morenci Southern, was built for the Detroit Copper Company, a Phelps Dodge affiliate, to connect its mines at Morenci with another railroad at Guthrie.
+- [ ] It carried freight and passengers.
+- [ ] Its rails were three feet apart, and because of the steep grades and tight curves, trains were kept to just a few cars.
+- [ ] It opened in 1901 and ran until 1922.
 
 **Photo:**
 
@@ -254,8 +255,11 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - route and purpose: Wikipedia, "Detroit Copper Mining Company of Arizona" <https://en.wikipedia.org/wiki/Detroit_Copper_Mining_Company_of_Arizona>
 - company history: Arizona Daily Star, "Detroit Copper Co. was first operation in Clifton-Morenci district" <https://tucson.com/news/local/article_ac4e666b-0952-53d6-b4bb-b8fb6bad5d0d.html>
 - line, gauge, years: Hike Arizona, Morenci Southern Railroad <https://hikearizona.com/decoder.php?ZTN=1358>
+- gauge, length, years, short trains: Arizona Backcountry Adventures, "Morenci Southern Railroad" (hobbyist site citing David Myrick, Railroads of Arizona) <http://www.azbackcountryadventures.com/morenci.htm>
 
 **What I flagged to check:** Opening year differs by source (1900, 1901; incorporation given as June 6, 1902). End of service given as 1922 in most sources. Length about 18 miles. Check the junction name (Guthrie) and the Phelps Dodge relationship.
+
+**Pre-check against the cited sources (Claude, not verification):** Builder and Guthrie: Arizona Daily Star (2016), 'As an affiliate of Phelps Dodge, the Detroit Copper Co. would go on in 1901 to incorporate the Morenci Southern Railroad'. 1901 opening: Wikipedia and the Star. 36-inch gauge, 'a bit more than 18 miles', 'remained in operation until 1922', passengers and freight, trains 'kept to just a few cars': Arizona Backcountry Adventures, a hobbyist site; confirm in Myrick, Railroads of Arizona. Changed 'carry copper' (no source says what it hauled) and 'so small engines could take the sharp curves' (a reason no source gives). Another source gives incorporation as June 6, 1902. Hike Arizona refused to load (403). The Detroit Copper Company's founding date conflicts between sources (1872 vs 1875) but is not in the text.
 
 **Corrections:**
 
@@ -269,10 +273,12 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 **Text, one claim per line:**
 
 - [ ] In 1903 a new territorial law limited underground work to eight hours a day.
-- [ ] When the companies cut pay to match, miners in Clifton, Morenci and Metcalf, most of them Mexican and Mexican American, went on strike in June.
-- [ ] The Arizona Rangers and then federal troops were sent in.
+- [ ] The companies cut the workday from ten hours to eight but paid for only nine, a pay cut.
+- [ ] On June 3, miners and smelter workers around Clifton, Morenci and Metcalf, most of them Mexican and Mexican American, went on strike.
+- [ ] The Arizona Rangers, then the National Guard and federal troops, were sent in.
 - [ ] A flood on Chase Creek struck Clifton during the strike, and the walkout collapsed.
-- [ ] Historians see it as one of the first big strikes led by Mexican workers in the Southwest.
+- [ ] Its leaders were sent to the territorial prison at Yuma.
+- [ ] It was one of the earliest copper strikes by Mexican and Mexican American miners.
 
 **Photo:**
 
@@ -288,6 +294,8 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **What I flagged to check:** Check the law's date (effective June 1, 1903), the pay cut, who sent the Rangers (acting governor Stoddard or Governor Brodie; sources differ), the troops, the flood and its date, and what happened to the strike leaders. Consider Park (1977) as a primary scholarly source. The photo is from 1909, not 1903.
 
+**Pre-check against the cited sources (Claude, not verification):** Global Nonviolent Action Database (Swarthmore): law in effect 1 June 1903, strike 3-12 June 1903, 'dropped the work day from ten hours to eight, but only paid for nine hours', 'almost entirely Mexicans', Rangers then 'Federal troops ... as well as six companies of the National Guard', torrents at the junction of Chase Creek and the San Francisco River, 'The leaders were incarcerated in the Territorial prison at Yuma' (it names leaders A. Salcido, Frank Colombo and W. H. Lastenneau). ASU Library: 'one of the earliest copper strikes', failed due to lack of support by Euro-American miners and floods. Changed 'cut pay to match' (the cut was ten hours' pay to nine), 'one of the first big strikes led by Mexican workers in the Southwest' (no source says that; ASU says 'one of the earliest copper strikes'). Added the Yuma imprisonment: check the charges and sentences in Park (1977). Sensitive: review wording.
+
 **Corrections:**
 
 &nbsp;
@@ -299,9 +307,10 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] In October 1904, Catholic nuns from New York brought about forty Irish orphans by train to Clifton and Morenci to be adopted by Mexican Catholic families in the parish.
-- [ ] Anglo residents, angry that white children would be raised by Mexican families, formed a mob, took many of the children by force and gave them to Anglo families.
-- [ ] The courts, up to the U.S. Supreme Court, let the Anglo families keep them.
+- [ ] On October 1, 1904, three Catholic nuns arrived by train in Clifton with forty children, most of them Irish, from the New York Foundling Hospital.
+- [ ] The children were to be adopted by Catholic families in Clifton and Morenci, and most of those families were Mexican.
+- [ ] Armed Anglo vigilantes, angry that white children would be raised by Mexican families, raided the Mexican homes, took the children and gave them to Anglo families.
+- [ ] The courts, up to the U.S. Supreme Court, ruled for the vigilantes.
 
 **Photo:**
 
@@ -313,8 +322,11 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 - book: Linda Gordon, The Great Arizona Orphan Abduction (Harvard University Press, 1999) <https://history.wisc.edu/publications/the-great-arizona-orphan-abduction/>
 - review: Times Higher Education, "When race came before faith" <https://www.timeshighereducation.com/books/when-race-came-before-faith/156108.article>
+- courts, vigilantes: Wikipedia, "List of historic properties in Clifton, Arizona" (orphan story) <https://en.wikipedia.org/wiki/List_of_historic_properties_in_Clifton,_Arizona>
 
 **What I flagged to check:** Check numbers (about 40 children; how many were taken, how many stayed with Anglo families), the role of the priest and the Foundling Hospital, and the court cases (the Arizona Supreme Court and U.S. Supreme Court rulings). Sensitive topic about race and children: review the wording. Book year given as 1999 here; one review lists 2001 (paperback?). Sources found say about 40 children arrived and that 18 stayed with Anglo families (one went to California).
+
+**Pre-check against the cited sources (Claude, not verification):** Times Higher Education review of Linda Gordon (1999): 'On the evening of October 1 1904, a group of 40 children in the care of three Catholic nuns arrived by train', 'from the New York Foundling Hospital', '(largely Irish)', 'armed vigilantes ... raided the Mexican homes', redistributed the children 'among a group of Anglo ladies'. Wikipedia: 'most of the Catholic families in Clifton were Mexican'; the courts 'including the U.S. Supreme Court ... ruled in favor of the vigilantes'. Changed 'about forty Irish orphans' to forty children, most Irish; 'formed a mob ... by force' to the review's 'armed vigilantes raided'; the court sentence now follows Wikipedia. Check in Gordon's book: whether all or only some children were taken, and the court cases. The University of Wisconsin page for the book is gone (404): replace the link. Sensitive: review wording.
 
 **Corrections:**
 
@@ -326,10 +338,9 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] Copper ore was smelted right in Clifton.
-- [ ] Sulfur smoke from the smelter rose over the narrow canyon town.
-- [ ] The company dug a tunnel through the mountain above town to carry the smoke away, and residents said the smoke rising from the peak made it look like a volcano.
-- [ ] A century later, Arizona's environmental agency still lists metals from the old smelter's smoke as a cleanup concern in Clifton.
+- [ ] Copper ore was smelted right in Clifton, beside the river where Chase Creek joins it.
+- [ ] Smoke from the smelters drifted over the narrow canyon town.
+- [ ] More than a century later, Arizona's environmental agency still lists metals from historic smelter emissions as the cleanup concern at the old Arizona Copper Company site in Clifton.
 
 **Photo:**
 
@@ -339,11 +350,13 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Sources given:**
 
-- smoke tunnel: Arizona Daily Star, Mine Tales column <https://tucson.com/news/local/minetales/article_5232bd37-89b2-545a-896b-e4405c5e929f.html>
 - cleanup today: Arizona Department of Environmental Quality, Arizona Copper Company site (Voluntary Remediation Program) <https://azdeq.gov/node/3545>
 - company: University of Arizona Libraries, Arizona Copper Company records <https://lib.arizona.edu/node/2383>
+- smelter site at the confluence: National Register of Historic Places nomination, Clifton (NPS, 90000339) <https://npgallery.nps.gov/NRHP/GetAsset/NRHP/90000339_text>
 
 **What I flagged to check:** Check which company ran which smelter and when (the Arizona Copper Company smelter in Clifton; sources mention another smelter south of town from 1902). Check the smoke tunnel story and that the cited Mine Tales column is the right one. Check that the smoke in the 1909 panorama is smelter smoke. No health figures given on purpose.
+
+**Pre-check against the cited sources (Claude, not verification):** REMOVED the smoke tunnel and the 'looked like a volcano' sentence: the cited Arizona Daily Star column (Ascarza, 2014) says nothing about either, and a search found no other source. If you know a source, it can go back. ADEQ: the Arizona Copper Company VRP site (US 191 and Zorilla St., accepted 2001) lists 'metals from historic mine smelter emissions' (from search results; azdeq.gov refused direct reads, 403). A separate ADEQ Clifton Soil Program tests yards near three former smelters for arsenic, copper and lead (not in the text; find its page). The NRHP nomination places the Arizona Copper smelter north of the confluence (from search results, not read in full). 'Smoke drifted over the town' has no direct source: the 1909 panorama photo shows smoke over South Clifton.
 
 **Corrections:**
 
@@ -357,17 +370,21 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 **Text, one claim per line:**
 
 - [ ] By the time this railroad was built, the U.S. government had confined most Apache people of this region to the San Carlos and White Mountain (Fort Apache) reservations.
-- [ ] Federal agents pushed Apache men toward wage work off the reservation.
-- [ ] Apache crews built roads and the Roosevelt Dam, and former boarding-school students worked on railroads.
-- [ ] One scholar argues that some Apache people avoided off-reservation wage work as a way of resisting pressure to give up their own ways of life.
+- [ ] The government then pushed Apache men toward wage work off the reservation.
+- [ ] San Carlos and other Western Apache crews built most of the roads for the Roosevelt Dam project and worked at the dam site.
+- [ ] Scholars read this history differently.
+- [ ] One argues the wages became a partial but necessary resource that helped sustain life on the reservation and the struggle for sovereignty.
+- [ ] Another argued that some Apache people avoided off-reservation wage work as a way of resisting assimilation.
 
 **Sources given:**
 
 - Apache crews on Roosevelt Dam and roads: U.S. Bureau of Reclamation, "Apache workers" (Arizona centennial history) <https://usbr.gov/lc/phoenix/AZ100/1900/apache_workers.html>
 - wage labor and reservation policy: Business History Conference abstract, "The Political Economy of the White Mountain-San Carlos Indian Reservation in Arizona's Copper Fields" <https://thebhc.org/index.php/abstract-viewer/popup/939>
-- agency reports (railroad wages): Annual Reports of the Commissioner of Indian Affairs, Arizona agencies (University of Wisconsin digital collection) <https://search.library.wisc.edu/digital/AS42PESIW7XFCE84/text/AQ7QPVFI4WMLJT82>
+- avoiding wage work as resistance: Gordon V. Krutz, part two of William Y. Adams and Gordon V. Krutz, "Wage Labor and the San Carlos Apache" (1971), in Apachean Culture History and Ethnology (eHRAF abstract) <https://ehrafworldcultures.yale.edu/cultures/nt21/documents/036>
 
 **What I flagged to check:** No source found that ties Apache workers to the Clifton-Morenci mines or this railroad, so the card speaks of the region; check before saying more. Check the resistance argument (Gordon Krutz; Adams and Krutz 1971) and the summary of reservation policy. Needs review by Apache tribal cultural offices (San Carlos Apache, White Mountain Apache) before release. No photo on purpose.
+
+**Pre-check against the cited sources (Claude, not verification):** Bureau of Reclamation: 'San Carlos and other Western Apache tribes supplied the bulk of the work force for Roosevelt Dam road construction and other infrastructure needs' (read directly). BHC abstract (from search results; the page now returns 404): the government 'shifted tactics to formally compel off-reservation wage labor', and wages 'became a partial but necessary resource that helped to sustain life on the reservation and struggles for sovereignty'. The earlier text attributed the 'avoidance as resistance' argument to that abstract; it is Krutz's argument (1971, eHRAF abstract). Title of the Adams and Krutz essay is from the catalog record: confirm. REMOVED 'former boarding-school students worked on railroads' (its source, the Commissioner of Indian Affairs reports, was not read). The first sentence (confinement to San Carlos and Fort Apache by 1901) still has no source read. Needs tribal review.
 
 **Corrections:**
 
@@ -380,20 +397,24 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] On September 1, 1915, about five thousand miners and smelter workers in Clifton, Morenci and Metcalf walked out, most of them Mexican and Mexican American, against unequal pay.
-- [ ] The mines and smelters stood idle for four months.
-- [ ] This time Governor George W.
+- [ ] On September 1, 1915, about five thousand miners in Clifton, Morenci and Metcalf, most of them Mexican and Mexican American, walked out.
+- [ ] They wanted the same pay as Anglo miners.
+- [ ] The mines stood idle for four months.
+- [ ] Governor George W.
 - [ ] P.
-- [ ] Hunt refused to send troops to break the strike.
-- [ ] It ended in January 1916 with higher wages, though not every demand was won.
+- [ ] Hunt moved to stop the companies from bringing in strikebreakers.
+- [ ] By late January 1916 wages in the district had risen as much as 60 percent, and the strike ended on January 26.
 
 **Sources given:**
 
 - strike: Encyclopedia.com, "Clifton-Morenci-Metcalf Strike" <https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/clifton-morenci-metcalf-strike>
 - book: James R. Kluger, The Clifton-Morenci Strike: Labor Difficulty in Arizona, 1915-1916 (University of Arizona Press) <https://uapress.arizona.edu/book/the-clifton-morenci-strike>
 - Mexican workers: Arizona State University Library, "Mining ~ Minería" <https://www.asu.edu/lib/archives/website/mining.htm>
+- four-month strike: Wikipedia, "Bisbee Deportation" (background) <https://en.wikipedia.org/wiki/Bisbee_Deportation>
 
 **What I flagged to check:** Check the start date, the number of strikers (about 5,000) and the share who were Mexican or Mexican American, the role of the Western Federation of Miners, Governor Hunt's actions, and the settlement terms (January 1916). Kluger's book is the main scholarly source. No public-domain photo found yet.
+
+**Pre-check against the cited sources (Claude, not verification):** Encyclopedia.com: 'on 1 September 1915, 5,000 Mexican miners in Clifton, Morenci, and Metcalf declared a work stoppage', wages rose 'to a level equal to that of the Americans', 'By 24 January 1916 workers' salaries in the area had risen as much as 60 percent'. University of Arizona Press (Kluger): Hunt 'moved to prevent the managers from importing strike-breakers', whistles blew 'on January 26, 1916, to signal the end of the strike'. Wikipedia: 'four-month strike'. Changed 'miners and smelter workers' to miners; 'refused to send troops to break the strike' to Hunt blocking strikebreakers (no source read says he refused troops in this strike); removed 'though not every demand was won' (no source). Check in Kluger: union recognition and what was not won. Sensitive: review wording.
 
 **Corrections:**
 
@@ -422,6 +443,8 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **What I flagged to check:** Check the dates (Jerome about July 10, Bisbee July 12, 1917), the number deported (sources give 1,186 to about 1,300), the strike at Clifton-Morenci in 1917 and how it ended, and the claim that no one was convicted. Regional context card, kept at Steven's request. Sensitive: review wording.
 
+**Pre-check against the cited sources (Claude, not verification):** All claims found in the sources. Gompers Papers: 'at Clifton, Morenci, and Metcalf'; 'nearly twelve hundred strikers and sympathizers, put them in cattle cars, and dropped them off in the New Mexico desert'. Wikipedia: Jerome roundup July 10, Bisbee July 12, 1917; 1,286 deported to Tres Hermanas, later Columbus; 'No individual, company, or agency was ever convicted'. JSTOR Daily: 'Most of these miners were Mexican and Eastern European immigrants, others were Mexican-Americans.' No text changes. Sensitive: review wording.
+
 **Corrections:**
 
 &nbsp;
@@ -432,10 +455,10 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 
 **Text, one claim per line:**
 
-- [ ] To climb out of the canyons, the Morenci Southern turned in complete circles, crossing over its own track on bridges and passing through tunnels, so a train gained height while staying in a small space.
-- [ ] Sources describe five loops and three tunnels, most of them in the last miles below Morenci.
-- [ ] In 1914 several loops were replaced with switchbacks.
-- [ ] The loops up near Morenci now lie under mine tailings.
+- [ ] To climb out of the canyons, the Morenci Southern turned in complete circles, crossing over its own track on trestles and passing through a tunnel, so a train gained height in a small space.
+- [ ] People called it the "Corkscrew Railroad of America." Sources describe five loops, four of them in the first two miles below Morenci.
+- [ ] In 1914 three loops whose trestles were judged unsafe were replaced with switchbacks.
+- [ ] The loops near old Morenci now lie inside today's mine.
 
 **Photo:**
 
@@ -450,6 +473,8 @@ How to use: tick each claim once a source supports it. Write fixes under Correct
 - abandoned line and tunnels today: USGS 1:24,000 Clifton, AZ quadrangle, 1997 <https://ngmdb.usgs.gov/topoview/>
 
 **What I flagged to check:** Number of loops and tunnels, which loops were where (one source says four were in the first two miles below Morenci), and the 1914 switchback change. Which loop this stretch of track is, and whether the 1903 photo shows it, is not known.
+
+**Pre-check against the cited sources (Claude, not verification):** Arizona Backcountry Adventures (hobbyist site): '5 complete loops', 'Four of the loops occurred in the first two miles below Morenci', 'In 1914, the trestles in three of the loops were judged to be too unstable and the loops were replaced by switchback', the four loops near old Morenci 'all landed in an area of current mining operations', tunnel T1 completes the fifth loop near the San Francisco River with two more tunnels nearby, nickname 'The Corkscrew Railroad of America' (also in the Arizona Daily Star). Changed 'three tunnels, most in the last miles below Morenci' (the tunnels are near the river, not below Morenci), 'several' to 'three', and 'under mine tailings' to 'inside today's mine'. Loop count differs: Wikipedia 5, Arizona Daily Star 'three large looping trestles', another source 'four great loops'. The 1914 date has only the hobbyist source: confirm in Myrick. Hike Arizona refused to load.
 
 **Corrections:**
 

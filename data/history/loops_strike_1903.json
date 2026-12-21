@@ -9,7 +9,7 @@
   "from_s": 2000,
   "to_s": 2400
  },
- "text": "In 1903 a new territorial law limited underground work to eight hours a day. When the companies cut pay to match, miners in Clifton, Morenci and Metcalf, most of them Mexican and Mexican American, went on strike in June. The Arizona Rangers and then federal troops were sent in. A flood on Chase Creek struck Clifton during the strike, and the walkout collapsed. Historians see it as one of the first big strikes led by Mexican workers in the Southwest.",
+ "text": "In 1903 a new territorial law limited underground work to eight hours a day. The companies cut the workday from ten hours to eight but paid for only nine, a pay cut. On June 3, miners and smelter workers around Clifton, Morenci and Metcalf, most of them Mexican and Mexican American, went on strike. The Arizona Rangers, then the National Guard and federal troops, were sent in. A flood on Chase Creek struck Clifton during the strike, and the walkout collapsed. Its leaders were sent to the territorial prison at Yuma. It was one of the earliest copper strikes by Mexican and Mexican American miners.",
  "image": {
   "path": "res://assets/history/loc_2007661452_clifton_panorama_1909.jpg",
   "caption": "\"Panorama of Clifton, Arizona,\" 1909",
@@ -25,7 +25,7 @@
   },
   {
    "what": "strike and flood",
-   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\"",
+   "source": "Arizona State University Library, \"Mining ~ Minería\"",
    "url": "https://www.asu.edu/lib/archives/website/mining.htm"
   },
   {
@@ -36,5 +36,6 @@
  ],
  "verified": false,
  "needs_check": "Check the law's date (effective June 1, 1903), the pay cut, who sent the Rangers (acting governor Stoddard or Governor Brodie; sources differ), the troops, the flood and its date, and what happened to the strike leaders. Consider Park (1977) as a primary scholarly source. The photo is from 1909, not 1903.",
- "review_flag": true
+ "review_flag": true,
+ "precheck": "Global Nonviolent Action Database (Swarthmore): law in effect 1 June 1903, strike 3-12 June 1903, 'dropped the work day from ten hours to eight, but only paid for nine hours', 'almost entirely Mexicans', Rangers then 'Federal troops ... as well as six companies of the National Guard', torrents at the junction of Chase Creek and the San Francisco River, 'The leaders were incarcerated in the Territorial prison at Yuma' (it names leaders A. Salcido, Frank Colombo and W. H. Lastenneau). ASU Library: 'one of the earliest copper strikes', failed due to lack of support by Euro-American miners and floods. Changed 'cut pay to match' (the cut was ten hours' pay to nine), 'one of the first big strikes led by Mexican workers in the Southwest' (no source says that; ASU says 'one of the earliest copper strikes'). Added the Yuma imprisonment: check the charges and sentences in Park (1977). Sensitive: review wording."
 }

@@ -9,7 +9,7 @@
   "from_s": 3800,
   "to_s": 4200
  },
- "text": "In October 1904, Catholic nuns from New York brought about forty Irish orphans by train to Clifton and Morenci to be adopted by Mexican Catholic families in the parish. Anglo residents, angry that white children would be raised by Mexican families, formed a mob, took many of the children by force and gave them to Anglo families. The courts, up to the U.S. Supreme Court, let the Anglo families keep them.",
+ "text": "On October 1, 1904, three Catholic nuns arrived by train in Clifton with forty children, most of them Irish, from the New York Foundling Hospital. The children were to be adopted by Catholic families in Clifton and Morenci, and most of those families were Mexican. Armed Anglo vigilantes, angry that white children would be raised by Mexican families, raided the Mexican homes, took the children and gave them to Anglo families. The courts, up to the U.S. Supreme Court, ruled for the vigilantes.",
  "image": {
   "path": "res://assets/history/loc_2007661401_south_clifton_panorama_1909.jpg",
   "caption": "\"Panorama of South Clifton, Arizona,\" 1909",
@@ -27,9 +27,15 @@
    "what": "review",
    "source": "Times Higher Education, \"When race came before faith\"",
    "url": "https://www.timeshighereducation.com/books/when-race-came-before-faith/156108.article"
+  },
+  {
+   "what": "courts, vigilantes",
+   "source": "Wikipedia, \"List of historic properties in Clifton, Arizona\" (orphan story)",
+   "url": "https://en.wikipedia.org/wiki/List_of_historic_properties_in_Clifton,_Arizona"
   }
  ],
  "verified": false,
  "needs_check": "Check numbers (about 40 children; how many were taken, how many stayed with Anglo families), the role of the priest and the Foundling Hospital, and the court cases (the Arizona Supreme Court and U.S. Supreme Court rulings). Sensitive topic about race and children: review the wording. Book year given as 1999 here; one review lists 2001 (paperback?). Sources found say about 40 children arrived and that 18 stayed with Anglo families (one went to California).",
- "review_flag": true
+ "review_flag": true,
+ "precheck": "Times Higher Education review of Linda Gordon (1999): 'On the evening of October 1 1904, a group of 40 children in the care of three Catholic nuns arrived by train', 'from the New York Foundling Hospital', '(largely Irish)', 'armed vigilantes ... raided the Mexican homes', redistributed the children 'among a group of Anglo ladies'. Wikipedia: 'most of the Catholic families in Clifton were Mexican'; the courts 'including the U.S. Supreme Court ... ruled in favor of the vigilantes'. Changed 'about forty Irish orphans' to forty children, most Irish; 'formed a mob ... by force' to the review's 'armed vigilantes raided'; the court sentence now follows Wikipedia. Check in Gordon's book: whether all or only some children were taken, and the court cases. The University of Wisconsin page for the book is gone (404): replace the link. Sensitive: review wording."
 }

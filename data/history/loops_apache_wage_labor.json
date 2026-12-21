@@ -9,7 +9,7 @@
   "from_s": 7400,
   "to_s": 7800
  },
- "text": "By the time this railroad was built, the U.S. government had confined most Apache people of this region to the San Carlos and White Mountain (Fort Apache) reservations. Federal agents pushed Apache men toward wage work off the reservation. Apache crews built roads and the Roosevelt Dam, and former boarding-school students worked on railroads. One scholar argues that some Apache people avoided off-reservation wage work as a way of resisting pressure to give up their own ways of life.",
+ "text": "By the time this railroad was built, the U.S. government had confined most Apache people of this region to the San Carlos and White Mountain (Fort Apache) reservations. The government then pushed Apache men toward wage work off the reservation. San Carlos and other Western Apache crews built most of the roads for the Roosevelt Dam project and worked at the dam site. Scholars read this history differently. One argues the wages became a partial but necessary resource that helped sustain life on the reservation and the struggle for sovereignty. Another argued that some Apache people avoided off-reservation wage work as a way of resisting assimilation.",
  "image": null,
  "sources": [
   {
@@ -23,12 +23,13 @@
    "url": "https://thebhc.org/index.php/abstract-viewer/popup/939"
   },
   {
-   "what": "agency reports (railroad wages)",
-   "source": "Annual Reports of the Commissioner of Indian Affairs, Arizona agencies (University of Wisconsin digital collection)",
-   "url": "https://search.library.wisc.edu/digital/AS42PESIW7XFCE84/text/AQ7QPVFI4WMLJT82"
+   "what": "avoiding wage work as resistance",
+   "source": "Gordon V. Krutz, part two of William Y. Adams and Gordon V. Krutz, \"Wage Labor and the San Carlos Apache\" (1971), in Apachean Culture History and Ethnology (eHRAF abstract)",
+   "url": "https://ehrafworldcultures.yale.edu/cultures/nt21/documents/036"
   }
  ],
  "verified": false,
  "needs_check": "No source found that ties Apache workers to the Clifton-Morenci mines or this railroad, so the card speaks of the region; check before saying more. Check the resistance argument (Gordon Krutz; Adams and Krutz 1971) and the summary of reservation policy. Needs review by Apache tribal cultural offices (San Carlos Apache, White Mountain Apache) before release. No photo on purpose.",
- "review_flag": true
+ "review_flag": true,
+ "precheck": "Bureau of Reclamation: 'San Carlos and other Western Apache tribes supplied the bulk of the work force for Roosevelt Dam road construction and other infrastructure needs' (read directly). BHC abstract (from search results; the page now returns 404): the government 'shifted tactics to formally compel off-reservation wage labor', and wages 'became a partial but necessary resource that helped to sustain life on the reservation and struggles for sovereignty'. The earlier text attributed the 'avoidance as resistance' argument to that abstract; it is Krutz's argument (1971, eHRAF abstract). Title of the Adams and Krutz essay is from the catalog record: confirm. REMOVED 'former boarding-school students worked on railroads' (its source, the Commissioner of Indian Affairs reports, was not read). The first sentence (confinement to San Carlos and Fort Apache by 1901) still has no source read. Needs tribal review."
 }
