@@ -1,0 +1,19 @@
+{
+  "id": "morenci_southern_lower",
+  "name": "Morenci Southern (junction to the loops)",
+  "osm_bbox": [-109.34, 32.93, -109.24, 33.03],
+  "osm_way_filter": {"name": "Morenci Southern Railway"},
+  "start_near_lonlat": [-109.255, 32.948],
+  "terrain_margin_m": 2000,
+  "heightmap_size": 1024,
+  "imagery_size": 2048,
+  "smooth_window_m": 250,
+  "grade_segment_m": 250,
+  "grade_change_weight": 0.5,
+  "max_grade": 0.06,
+  "gauge_m": 0.914,
+  "profile_dem": {"tiles": 2, "tile_px": 2048, "robust_iters": 12, "structure_threshold_m": 6, "structure_min_len_m": 20},
+  "locomotive": "placeholder_diesel",
+  "note": "Abandoned 3-ft gauge line as mapped in OpenStreetMap (ODbL), from the junction with today's Arizona Eastern line north through the loops. North of the mapped end the old line is under mine tailings (option 2 in docs/milestone-6-plan.md). Profile: robust fit to 2.5 m USGS lidar ground along the old grade; OSM-tagged tunnels and bridges excluded from the fit.",
+  "needs_check": "Check the alignment and the loops against the USGS 1902 Clifton and 1913/1915 Morenci maps and any Morenci Southern track records. The junction name (Guthrie) and where the old line ends under the tailings need confirming. Tunnels and bridges come from OSM tags; their history (trestles, tunnels) needs sources."
+}

@@ -19,6 +19,7 @@
   }
  ],
  "terrain": "morenci_mine_railroad",
+ "gauge_m": 1.435,
  "locomotive": "placeholder_diesel",
  "units": "meters; points are [x, elevation above terrain datum, z], x east, z south",
  "structures_note": "Candidate tunnels/cuts and bridges/fills, found where bare-earth lidar is far above or below the fitted rail. Positions are s in meters from the route start. Not verified.",

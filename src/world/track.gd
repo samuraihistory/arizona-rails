@@ -2,12 +2,14 @@ class_name Track
 extends Path3D
 ## Builds the track curve from route data and draws ballast, sleepers and rails.
 
-const GAUGE := 1.435        ## standard gauge, meters
+const STANDARD_GAUGE := 1.435   ## meters
 const RAIL_W := 0.07
 const RAIL_H := 0.16
 const BALLAST_W := 3.4
 const SLEEPER_SPACING := 0.6
 const SAMPLE_STEP := 2.0
+
+var gauge := STANDARD_GAUGE      ## from the route data (0.914 for 3-ft narrow gauge)
 
 @export var ballast_color := Color("6b5a4a")
 @export var rail_color := Color("5a5550")
@@ -15,13 +17,15 @@ const SAMPLE_STEP := 2.0
 
 
 func build(route: Dictionary) -> void:
+	gauge = float(route.get("gauge_m", STANDARD_GAUGE))
 	curve = RouteBuilder.build_curve(route["points"])
 	for c in get_children():
 		c.queue_free()
-	_add_ribbon("Ballast", -BALLAST_W * 0.5, BALLAST_W * 0.5, 0.02, 0.02, ballast_color)
-	_add_ribbon("ShoulderLeft", -BALLAST_W * 0.5 - 1.2, -BALLAST_W * 0.5, -0.6, 0.02, ballast_color.darkened(0.15))
-	_add_ribbon("ShoulderRight", BALLAST_W * 0.5, BALLAST_W * 0.5 + 1.2, 0.02, -0.6, ballast_color.darkened(0.15))
-	var half := GAUGE * 0.5
+	var bw := BALLAST_W * clampf(gauge / STANDARD_GAUGE, 0.6, 1.0)
+	_add_ribbon("Ballast", -bw * 0.5, bw * 0.5, 0.02, 0.02, ballast_color)
+	_add_ribbon("ShoulderLeft", -bw * 0.5 - 1.2, -bw * 0.5, -0.6, 0.02, ballast_color.darkened(0.15))
+	_add_ribbon("ShoulderRight", bw * 0.5, bw * 0.5 + 1.2, 0.02, -0.6, ballast_color.darkened(0.15))
+	var half := gauge * 0.5
 	_add_box_strip("RailLeft", -half, RAIL_W, RAIL_H, 0.2, rail_color, 0.6)
 	_add_box_strip("RailRight", half, RAIL_W, RAIL_H, 0.2, rail_color, 0.6)
 	_add_sleepers()
@@ -103,7 +107,7 @@ func _add_box_strip(node_name: String, offset: float, w: float, h: float, base_y
 
 func _add_sleepers() -> void:
 	var box := BoxMesh.new()
-	box.size = Vector3(2.6, 0.18, 0.25)
+	box.size = Vector3(gauge + 1.15, 0.18, 0.25)
 	box.material = _mat(sleeper_color)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D

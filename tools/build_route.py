@@ -67,7 +67,7 @@ class LocalFrame:
 
 def load_osm_ways(cfg):
     w, s, e, n = cfg["osm_bbox"]
-    nodes, ways = {}, {}
+    nodes, ways, way_tags = {}, {}, {}
     step = 0.05
     lon = w
     while lon < e:
@@ -83,14 +83,17 @@ def load_osm_ways(cfg):
                 excluded = any(tags.get(k) in vals for k, vals in cfg.get("osm_way_exclude", {}).items())
                 if all(tags.get(k) == v for k, v in cfg["osm_way_filter"].items()) and not excluded:
                     ways[wy.get("id")] = [x.get("ref") for x in wy.findall("nd")]
+                    way_tags[wy.get("id")] = tags
             lat += step
         lon += step
-    return nodes, ways
+    return nodes, ways, way_tags
 
 
-def chain_ways(nodes, ways, start_lonlat):
-    """Join ways end to end into the longest path, starting near start_lonlat."""
-    segs = [refs for refs in ways.values() if len(refs) > 1]
+def chain_ways(nodes, ways, start_lonlat, way_tags=None):
+    """Join ways end to end into the longest path, starting near start_lonlat.
+    Returns (lon/lat points, tags of the way each point-to-point step came from)."""
+    ids = [wid for wid, refs in ways.items() if len(refs) > 1]
+    segs = [ways[wid] for wid in ids]
     adj = {}
     for i, refs in enumerate(segs):
         adj.setdefault(refs[0], []).append((i, False))
@@ -98,22 +101,38 @@ def chain_ways(nodes, ways, start_lonlat):
     sx, sy = start_lonlat
     ends = [r for r in adj if len(adj[r]) == 1]
     start = min(ends, key=lambda r: (nodes[r][0] - sx) ** 2 + (nodes[r][1] - sy) ** 2)
-    best = []
+    best, best_tags = [], []
 
-    def walk(node, used, path):
-        nonlocal best
+    def walk(node, used, path, step_tags):
+        nonlocal best, best_tags
         extended = False
         for i, rev in adj.get(node, []):
             if i in used:
                 continue
             refs = segs[i][::-1] if rev else segs[i]
             extended = True
-            walk(refs[-1], used | {i}, path + refs[1:])
+            t = (way_tags or {}).get(ids[i], {})
+            walk(refs[-1], used | {i}, path + refs[1:], step_tags + [t] * (len(refs) - 1))
         if not extended and len(path) > len(best):
-            best = path
+            best, best_tags = path, step_tags
 
-    walk(start, frozenset(), [start])
-    return [nodes[r] for r in best if r in nodes]
+    walk(start, frozenset(), [start], [])
+    return [nodes[r] for r in best], best_tags
+
+
+def osm_structures(xz, step_tags):
+    """Tunnel and bridge stretches tagged in OSM, as distances along the raw path."""
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(xz, axis=0).T))]
+    out = []
+    for i, t in enumerate(step_tags):
+        kind = "tunnel" if t.get("tunnel") == "yes" else "bridge" if (t.get("bridge") == "yes" or t.get("ruins") == "bridge") else None
+        if kind is None:
+            continue
+        if out and out[-1]["type"] == kind and abs(out[-1]["to_s"] - d[i]) < 1.0:
+            out[-1]["to_s"] = float(d[i + 1])
+        else:
+            out.append({"type": kind, "from_s": float(d[i]), "to_s": float(d[i + 1]), "source": "OpenStreetMap tag"})
+    return out
 
 
 def resample(xz, spacing):
@@ -123,7 +142,7 @@ def resample(xz, spacing):
     return np.c_[np.interp(t, d, xz[:, 0]), np.interp(t, d, xz[:, 1])], t
 
 
-def fit_profile(dist, ground, seg_len, max_grade, change_weight=0.0, robust_iters=0):
+def fit_profile(dist, ground, seg_len, max_grade, change_weight=0.0, robust_iters=0, exclude=None):
     """Fit of constant-grade segments to the ground, each grade limited to
     +/- max_grade (an assumption to check against track charts).
     change_weight penalizes grade changes between segments, so the fit prefers
@@ -146,12 +165,14 @@ def fit_profile(dist, ground, seg_len, max_grade, change_weight=0.0, robust_iter
     for k in range(n_seg - 1):
         D[k, k + 1], D[k, k + 2] = -1.0, 1.0
     wts = np.ones(len(dist))
+    keep = np.ones(len(dist)) if exclude is None else (~exclude).astype(float)   # known tunnels/bridges carry no weight
     x = None
     for it in range(robust_iters + 1):
-        rows, rhs = [A * wts[:, None]], [ground * wts]
+        w = wts * keep
+        rows, rhs = [A * w[:, None]], [ground * w]
         if change_weight > 0 and n_seg > 1:
             # Scale with the data weights so the penalty means the same in every pass.
-            rows.append(D * change_weight * seg_len * np.sqrt(np.mean(wts ** 2)))
+            rows.append(D * change_weight * seg_len * np.sqrt(np.mean(w ** 2)))
             rhs.append(np.zeros(n_seg - 1))
         x = lsq_linear(np.vstack(rows), np.concatenate(rhs), bounds=(lo, hi)).x
         r = np.abs(A @ x - ground)
@@ -246,8 +267,9 @@ def load_fine_dem(route_id, bbox, tiles, tile_px):
 def main(route_id):
     cfg = json.load(open(os.path.join(ROOT, "tools", "route_sources", route_id + ".json")))
     print("OSM ways ...")
-    nodes, ways = load_osm_ways(cfg)
-    lonlat = np.array(chain_ways(nodes, ways, cfg["start_near_lonlat"]))
+    nodes, ways, way_tags = load_osm_ways(cfg)
+    ll, step_tags = chain_ways(nodes, ways, cfg["start_near_lonlat"], way_tags)
+    lonlat = np.array(ll)
     print(f"  {len(ways)} ways, chained {len(lonlat)} nodes")
 
     # Terrain extent: track bounds plus margin, square, centered.
@@ -279,6 +301,9 @@ def main(route_id):
     def grid_coords(px, pz):
         return (px + half) / cell - 0.5, (pz + half) / cell - 0.5
 
+    # Structures tagged in OSM, by distance along the raw mapped line.
+    tagged = osm_structures(np.c_[x, z], step_tags)
+
     # Track: resample, smooth plan and profile, sample DEM.
     xz, _ = resample(np.c_[x, z], 5.0)
     xz = np.c_[smooth(xz[:, 0], 5), smooth(xz[:, 1], 5)]
@@ -286,6 +311,9 @@ def main(route_id):
     if cfg.get("skip_start_m"):
         k = int(np.searchsorted(dist, cfg["skip_start_m"]))
         xz, dist = xz[k:], dist[k:] - dist[k]
+        for t in tagged:
+            t["from_s"] -= cfg["skip_start_m"]
+            t["to_s"] -= cfg["skip_start_m"]
     if cfg.get("max_length_m"):
         keep_n = int(np.searchsorted(dist, cfg["max_length_m"])) + 1
         xz, dist = xz[:keep_n], dist[:keep_n]
@@ -304,13 +332,23 @@ def main(route_id):
         fcell = 2 * half / fine.shape[0]
         fine_ground = bilinear(fine, (xz[:, 0] + half) / fcell - 0.5, (xz[:, 1] + half) / fcell - 0.5)
         print(f"  profile from {fcell:.1f} m lidar ground, robust fit ...")
+        excl = np.zeros(len(dist), dtype=bool)
+        for t in tagged:
+            excl |= (dist >= t["from_s"] - 10) & (dist <= t["to_s"] + 10)
         rail = fit_profile(dist, fine_ground, cfg["grade_segment_m"], cfg["max_grade"],
-                           cfg.get("grade_change_weight", 0.0), prof["robust_iters"])
+                           cfg.get("grade_change_weight", 0.0), prof["robust_iters"], excl)
         diff = np.abs(rail - fine_ground)
         print(f"   rail within 2 m of lidar ground {np.mean(diff < 2) * 100:.0f}%, within 5 m {np.mean(diff < 5) * 100:.0f}%")
         structures = find_structures(dist, rail, fine_ground, prof["structure_threshold_m"], prof["structure_min_len_m"])
+        # Mapped tunnels and bridges come first; lidar candidates that overlap them are dropped.
+        mapped = [dict(t, from_s=round(max(0.0, t["from_s"]), 1), to_s=round(min(float(dist[-1]), t["to_s"]), 1), verified=False)
+                  for t in tagged if t["to_s"] > 0 and t["from_s"] < dist[-1]]
+        structures = mapped + [s for s in structures
+                               if not any(s["from_s"] < m["to_s"] and s["to_s"] > m["from_s"] for m in mapped)]
+        structures.sort(key=lambda s: s["from_s"])
         for s in structures:
-            print(f"   candidate {s['type']}: {s['from_s']:.0f}-{s['to_s']:.0f} m, up to {s['max_depth_m']:.0f} m")
+            how = s.get("source") or "up to %.0f m off the lidar ground" % s["max_depth_m"]
+            print(f"   {s['type']}: {s['from_s']:.0f}-{s['to_s']:.0f} m ({how})")
         np.save(os.path.join(CACHE, f"{route_id}_profile_debug.npy"),
                 {"xz": xz, "dist": dist, "ground": fine_ground, "rail": rail}, allow_pickle=True)
     rail = smooth(rail, max(1, int(100 / 5)))   # round the grade changes (vertical curves)
@@ -377,6 +415,7 @@ def main(route_id):
              "url": "https://www.usgs.gov/3d-elevation-program"},
         ],
         "terrain": route_id,
+        "gauge_m": cfg.get("gauge_m", 1.435),
         "locomotive": cfg["locomotive"],
         "units": "meters; points are [x, elevation above terrain datum, z], x east, z south",
         "structures_note": "Candidate tunnels/cuts and bridges/fills, found where bare-earth lidar is far above or "

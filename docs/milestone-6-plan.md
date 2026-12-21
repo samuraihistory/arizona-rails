@@ -6,7 +6,10 @@ Decided (Steven): **terrain option 2, shorter routes first** (stop each historic
 Working defaults until Steven says otherwise: automatic fireman with an optional manage-the-fire mode; inclines as history cards only.
 Still open: confirm eras/years/names, the 1917 deportations, preferred labor-history sources, the mockup.
 
-Done: step 1 (route select screen).
+Done: step 1 (route select screen); step 2 for the Morenci Southern (route and terrain built, see below).
+
+### Step 2 result: lower Morenci Southern
+`data/routes/morenci_southern_lower.json`, 9.6 miles of 3-ft gauge, from the junction with today's Arizona Eastern line to just below the tailings. OpenStreetMap maps it as abandoned with tunnels and bridges tagged; the 1997 USGS map shows it as an abandoned line with "Tunnel(s)" at the loops. Profile from lidar along the old grade (83% within 2 m): about 3,430 ft at the junction, a summit near 3,705 ft at 9.3 km, down to a river bridge near 3,460 ft at 12.4 km, then up through the loops and a tunnel to about 3,740 ft where the mapped line ends. Not yet playable: it needs the steam locomotive (step 3) and an era (step 4).
 
 ## Proposed eras
 

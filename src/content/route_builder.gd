@@ -9,6 +9,8 @@ static func validate(route: Dictionary) -> PackedStringArray:
 	for key in ["id", "name", "points"]:
 		if not route.has(key):
 			errors.append("missing '%s'" % key)
+	if route.has("gauge_m") and (typeof(route["gauge_m"]) not in [TYPE_INT, TYPE_FLOAT] or float(route["gauge_m"]) < 0.4 or float(route["gauge_m"]) > 1.7):
+		errors.append("'gauge_m' must be a track gauge in meters (0.4 to 1.7)")
 	if not route.has("points"):
 		return errors
 	var points = route["points"]
