@@ -2,7 +2,7 @@
 
 A Godot 4 game about driving trains on Arizona's copper-mining railroads through different eras, and learning the history along the way. Made for classroom and public play in a browser.
 
-**Status:** Milestone 3 done: drive the Morenci Mine Railroad (Clifton up to the Morenci plant, about 6.3 miles) over real USGS terrain draped with aerial imagery. The track alignment and grades are derived from map and terrain data and are not yet checked against railroad records. See `DESIGN.md` for the plan and `CLAUDE.md` for project rules.
+**Status:** Milestone 3 done: drive the Morenci Mine Railroad (Clifton up to the Morenci plant, about 6.3 miles) over real USGS terrain draped with aerial imagery. The alignment matches the railroad on the 1997 USGS Clifton map; grades come from lidar ground along the line, not from railroad records. See `DESIGN.md` for the plan and `CLAUDE.md` for project rules.
 
 **Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera.
 

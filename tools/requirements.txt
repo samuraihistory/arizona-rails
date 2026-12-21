@@ -3,3 +3,6 @@ numpy
 pillow
 tifffile
 scipy
+# Only for tools/check_route_topo.py
+imagecodecs
+pyproj

@@ -123,11 +123,15 @@ def resample(xz, spacing):
     return np.c_[np.interp(t, d, xz[:, 0]), np.interp(t, d, xz[:, 1])], t
 
 
-def fit_profile(dist, ground, seg_len, max_grade, change_weight=0.0):
-    """Least-squares fit of constant-grade segments to the ground, each grade
-    limited to +/- max_grade (an assumption to check against track charts).
+def fit_profile(dist, ground, seg_len, max_grade, change_weight=0.0, robust_iters=0):
+    """Fit of constant-grade segments to the ground, each grade limited to
+    +/- max_grade (an assumption to check against track charts).
     change_weight penalizes grade changes between segments, so the fit prefers
-    long steady grades over following every bump in the sampled ground."""
+    long steady grades over following every bump in the sampled ground.
+    robust_iters > 0 turns the least-squares fit into an L1 (least absolute
+    deviation) fit by reweighting, so short humps and dips (tunnels, cuts,
+    bridges, which bare-earth lidar shows as ground far off the roadbed) do
+    not pull the profile; it follows the long benches instead."""
     from scipy.optimize import lsq_linear
     n_seg = max(1, int(round(dist[-1] / seg_len)))
     knots = np.linspace(0, dist[-1], n_seg + 1)
@@ -138,15 +142,43 @@ def fit_profile(dist, ground, seg_len, max_grade, change_weight=0.0):
         A[:, k + 1] = np.clip(dist - knots[k], 0, knots[k + 1] - knots[k])
     lo = np.r_[-np.inf, np.full(n_seg, -max_grade)]
     hi = np.r_[np.inf, np.full(n_seg, max_grade)]
-    rows, rhs = [A], [ground]
-    if change_weight > 0 and n_seg > 1:
-        D = np.zeros((n_seg - 1, n_seg + 1))
-        for k in range(n_seg - 1):
-            D[k, k + 1], D[k, k + 2] = -1.0, 1.0
-        rows.append(D * change_weight * seg_len)
-        rhs.append(np.zeros(n_seg - 1))
-    sol = lsq_linear(np.vstack(rows), np.concatenate(rhs), bounds=(lo, hi))
-    return A @ sol.x
+    D = np.zeros((max(n_seg - 1, 0), n_seg + 1))
+    for k in range(n_seg - 1):
+        D[k, k + 1], D[k, k + 2] = -1.0, 1.0
+    wts = np.ones(len(dist))
+    x = None
+    for it in range(robust_iters + 1):
+        rows, rhs = [A * wts[:, None]], [ground * wts]
+        if change_weight > 0 and n_seg > 1:
+            # Scale with the data weights so the penalty means the same in every pass.
+            rows.append(D * change_weight * seg_len * np.sqrt(np.mean(wts ** 2)))
+            rhs.append(np.zeros(n_seg - 1))
+        x = lsq_linear(np.vstack(rows), np.concatenate(rhs), bounds=(lo, hi)).x
+        r = np.abs(A @ x - ground)
+        wts = 1.0 / np.sqrt(np.maximum(r, 0.5))     # IRLS weights for an L1 fit
+    return A @ x
+
+
+def find_structures(dist, rail, ground, threshold_m, min_len_m):
+    """Stretches where bare-earth ground is far above the rail (tunnel or deep cut)
+    or far below it (bridge, trestle or tall fill). Candidates only."""
+    out = []
+    for kind, mask in (("tunnel_or_cut", ground - rail > threshold_m), ("bridge_or_fill", rail - ground > threshold_m)):
+        i = 0
+        while i < len(mask):
+            if mask[i]:
+                j = i
+                while j < len(mask) and mask[j]:
+                    j += 1
+                if dist[j - 1] - dist[i] >= min_len_m:
+                    seg = slice(i, j)
+                    out.append({"type": kind, "from_s": round(float(dist[i]), 1), "to_s": round(float(dist[j - 1]), 1),
+                                "max_depth_m": round(float(np.max(np.abs(ground[seg] - rail[seg]))), 1),
+                                "verified": False})
+                i = j
+            else:
+                i += 1
+    return sorted(out, key=lambda s: s["from_s"])
 
 
 def median(a, n):
@@ -165,11 +197,22 @@ def smooth(a, n):
 # ---------- raster helpers ----------
 
 def export_image(url, bbox, size, fmt, cache_name, extra=None):
+    """Raster for exactly `bbox` (lon/lat) at size x size pixels.
+
+    ArcGIS image servers stretch the extent to keep pixels square in degrees
+    unless adjustAspectRatio=false; at this latitude that made the terrain 19%
+    too tall north-south. The returned extent is checked before use."""
     w, s, e, n = bbox
     params = {"bbox": f"{w},{s},{e},{n}", "bboxSR": 4326, "imageSR": 4326,
-              "size": f"{size},{size}", "format": fmt, "f": "image"}
+              "size": f"{size},{size}", "format": fmt, "adjustAspectRatio": "false"}
     params.update(extra or {})
-    return fetch(url, params, cache_name)
+    meta = json.loads(fetch(url, dict(params, f="json"), cache_name + ".json"))
+    ex = meta["extent"]
+    got = (ex["xmin"], ex["ymin"], ex["xmax"], ex["ymax"])
+    if max(abs(a - b) for a, b in zip(got, bbox)) > 1e-6 or meta.get("width") != size or meta.get("height") != size:
+        os.remove(os.path.join(CACHE, cache_name + ".json"))
+        raise SystemExit(f"{url} returned extent {got} at {meta.get('width')}x{meta.get('height')}, asked {bbox}")
+    return fetch(url, dict(params, f="image"), cache_name)
 
 
 def bilinear(grid, gx, gy):
@@ -198,28 +241,6 @@ def load_fine_dem(route_id, bbox, tiles, tile_px):
             row.append(a[..., 0] if a.ndim == 3 else a)
         rows.append(np.hstack(row))
     return np.vstack(rows)
-
-
-def normals(xz):
-    t = np.gradient(xz, axis=0)
-    t /= np.linalg.norm(t, axis=1, keepdims=True)
-    return np.c_[-t[:, 1], t[:, 0]]
-
-
-def snap_to_bench(xz, rail, sample, search_m, weight_slope, weight_offset, smooth_m):
-    """Sideways offset (m) for each station of xz that puts it on the flattest
-    ground near the fitted rail height. Offsets are measured from xz itself."""
-    nrm = normals(xz)
-    offs = np.arange(-search_m, search_m + 0.1, 1.0)
-    P = xz[:, None, :] + offs[None, :, None] * nrm[:, None, :]
-    h = sample(P[..., 0], P[..., 1])
-    hl = sample(P[..., 0] - 2 * nrm[:, None, 0], P[..., 1] - 2 * nrm[:, None, 1])
-    hr = sample(P[..., 0] + 2 * nrm[:, None, 0], P[..., 1] + 2 * nrm[:, None, 1])
-    cross = np.abs(hr - hl) / 4.0
-    cost = np.abs(h - rail[:, None]) + weight_slope * cross * 10 + weight_offset * np.abs(offs)[None, :]
-    o = offs[np.argmin(cost, axis=1)]
-    win = max(1, int(smooth_m / 5))
-    return smooth(smooth(median(o, 2 * win + 1), win), win)
 
 
 def main(route_id):
@@ -276,33 +297,22 @@ def main(route_id):
     win = max(1, int(cfg["smooth_window_m"] / 5))
     rail = fit_profile(dist, median(ground, 2 * win + 1), cfg["grade_segment_m"], cfg["max_grade"],
                        cfg.get("grade_change_weight", 0.0))
-    snap = cfg.get("snap")
-    if snap:
-        fine = load_fine_dem(route_id, bbox, snap["tiles"], snap["tile_px"])
-        fsize = fine.shape[0]
-        fcell = 2 * half / fsize
-
-        def fine_sample(px, pz):
-            return bilinear(fine, (px + half) / fcell - 0.5, (pz + half) / fcell - 0.5)
-
-        print(f"  snapping to roadbed with {fcell:.1f} m elevation samples ...")
-        base, base_n = xz.copy(), normals(xz)
-        for it in range(snap["iterations"]):
-            offs = snap_to_bench(base, rail, fine_sample, snap["search_m"], snap["slope_weight"],
-                                 snap["offset_weight"], snap["smooth_m"])
-            xz = base + offs[:, None] * base_n
-            dist = np.r_[0, np.cumsum(np.hypot(*np.diff(xz, axis=0).T))]
-            ground = fine_sample(xz[:, 0], xz[:, 1])
-            rail = fit_profile(dist, median(ground, 2 * win + 1), cfg["grade_segment_m"], cfg["max_grade"],
-                               cfg.get("grade_change_weight", 0.0))
-            near = np.mean(np.abs(rail - ground) < 5)
-            print(f"   pass {it + 1}: mean shift {np.mean(np.abs(offs)):.1f} m, max {np.max(np.abs(offs)):.1f} m, "
-                  f"rail within 5 m of ground {near * 100:.0f}%")
-        new_xz, new_dist = resample(xz, 5.0)
-        rail = np.interp(new_dist, dist, rail)
-        xz, dist = new_xz, new_dist
-        gx, gy = grid_coords(xz[:, 0], xz[:, 1])
-        ground = bilinear(dem, gx, gy)
+    structures = []
+    prof = cfg.get("profile_dem")
+    if prof:
+        fine = load_fine_dem(route_id, bbox, prof["tiles"], prof["tile_px"])
+        fcell = 2 * half / fine.shape[0]
+        fine_ground = bilinear(fine, (xz[:, 0] + half) / fcell - 0.5, (xz[:, 1] + half) / fcell - 0.5)
+        print(f"  profile from {fcell:.1f} m lidar ground, robust fit ...")
+        rail = fit_profile(dist, fine_ground, cfg["grade_segment_m"], cfg["max_grade"],
+                           cfg.get("grade_change_weight", 0.0), prof["robust_iters"])
+        diff = np.abs(rail - fine_ground)
+        print(f"   rail within 2 m of lidar ground {np.mean(diff < 2) * 100:.0f}%, within 5 m {np.mean(diff < 5) * 100:.0f}%")
+        structures = find_structures(dist, rail, fine_ground, prof["structure_threshold_m"], prof["structure_min_len_m"])
+        for s in structures:
+            print(f"   candidate {s['type']}: {s['from_s']:.0f}-{s['to_s']:.0f} m, up to {s['max_depth_m']:.0f} m")
+        np.save(os.path.join(CACHE, f"{route_id}_profile_debug.npy"),
+                {"xz": xz, "dist": dist, "ground": fine_ground, "rail": rail}, allow_pickle=True)
     rail = smooth(rail, max(1, int(100 / 5)))   # round the grade changes (vertical curves)
     grade = np.gradient(rail, dist)
     datum = float(math.floor(dem.min() / 10) * 10)
@@ -358,8 +368,8 @@ def main(route_id):
         "name": cfg["name"],
         "placeholder": False,
         "verified": False,
-        "needs_check": "Alignment traced from OpenStreetMap and grades derived from USGS terrain; "
-                       "check against railroad track charts or historic maps. Direction and station names not yet set.",
+        "needs_check": cfg.get("needs_check", "Alignment from OpenStreetMap and grades derived from USGS terrain; "
+                                             "check against railroad track charts or historic maps."),
         "sources": [
             {"what": "track alignment", "source": "OpenStreetMap contributors", "license": "ODbL 1.0",
              "url": "https://www.openstreetmap.org/copyright"},
@@ -369,6 +379,9 @@ def main(route_id):
         "terrain": route_id,
         "locomotive": cfg["locomotive"],
         "units": "meters; points are [x, elevation above terrain datum, z], x east, z south",
+        "structures_note": "Candidate tunnels/cuts and bridges/fills, found where bare-earth lidar is far above or "
+                           "below the fitted rail. Positions are s in meters from the route start. Not verified.",
+        "structures": structures,
         "points": points,
     }
     json.dump(route, open(os.path.join(ROOT, "data", "routes", route_id + ".json"), "w"), indent=1)
