@@ -35,11 +35,11 @@ func _ready() -> void:
 	_panel.add_child(box)
 	_title = Label.new()
 	_title.add_theme_color_override("font_color", COPPER)
-	_title.add_theme_font_size_override("font_size", 24)
+	_title.add_theme_font_size_override("font_size", UiFonts.px(24))
 	box.add_child(_title)
 	_body = Label.new()
 	_body.add_theme_color_override("font_color", PARCHMENT)
-	_body.add_theme_font_size_override("font_size", 18)
+	_body.add_theme_font_size_override("font_size", UiFonts.px(18))
 	box.add_child(_body)
 	_timer = Timer.new()
 	_timer.one_shot = true

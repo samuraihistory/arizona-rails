@@ -21,5 +21,11 @@ static func body() -> Font:
 	return _font("res://assets/fonts/Alegreya-Variable.ttf")
 
 
+## Font size for reading surfaces (cards, journal, menus), scaled by the
+## player's text size setting. Dashboard instruments keep fixed sizes.
+static func px(size: int) -> int:
+	return roundi(size * Game.settings.ui_scale)
+
+
 static func hud_bold() -> Font:
 	return _font("res://assets/fonts/BarlowCondensed-SemiBold.ttf")

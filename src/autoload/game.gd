@@ -26,6 +26,7 @@ const KEYS := {
 	"fire_less": [KEY_G],
 	"injector": [KEY_I],
 	"journal": [KEY_J],
+	"settings": [KEY_O],
 }
 
 var current_route: Dictionary = {}
@@ -34,6 +35,9 @@ var selected_era := ""                   ## era picked on the route select scree
 var discovered: Dictionary = {}          ## history entry id -> true, saved between sessions
 
 const SAVE_PATH := "user://journal.json"
+const SETTINGS_PATH := "user://settings.json"
+
+var settings := Settings.new()
 
 
 func _ready() -> void:
@@ -45,6 +49,27 @@ func _ready() -> void:
 			ev.physical_keycode = key
 			InputMap.action_add_event(action, ev)
 	_load_journal()
+	for bus in ["Music", "SFX"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+	if FileAccess.file_exists(SETTINGS_PATH):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+		if typeof(d) == TYPE_DICTIONARY:
+			settings = Settings.from_dict(d)
+	apply_settings()
+
+
+## Apply settings that take effect at once: volumes. (Text size is read when screens are built.)
+func apply_settings() -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), Settings.volume_db(settings.music_volume))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), Settings.volume_db(settings.sfx_volume))
+
+
+func save_settings() -> void:
+	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(settings.to_dict()))
 
 
 func is_discovered(id: String) -> bool:

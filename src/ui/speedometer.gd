@@ -42,7 +42,7 @@ func _draw() -> void:
 	if limit_mph >= 0.0:
 		var la := deg_to_rad(START_DEG + SWEEP_DEG * clampf(limit_mph, 0.0, max_mph) / max_mph)
 		var ld := Vector2(cos(la), sin(la))
-		draw_line(c + ld * (r - 16.0), c + ld * (r - 1.0), Color("c8473a"), 5.0, true)
+		draw_line(c + ld * (r - 16.0), c + ld * (r - 1.0), Color("e86a58"), 5.0, true)
 	var a := deg_to_rad(START_DEG + SWEEP_DEG * clampf(mph, 0.0, max_mph) / max_mph)
 	draw_line(c, c + Vector2(cos(a), sin(a)) * (r - 14.0), accent, 3.0, true)
 	draw_circle(c, 5.0, accent)

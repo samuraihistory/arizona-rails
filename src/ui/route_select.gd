@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Era and route picker shown at start. One card per data/eras/*.json.
 
 signal chosen(era_id: String)
+signal settings_requested
 
 const BG := Color("1d1611")
 const CARD := Color("2b1f17")
@@ -37,13 +38,13 @@ func _ready() -> void:
 	var title := Label.new()
 	title.text = "Arizona Rails: Copper Country"
 	title.add_theme_font_override("font", UiFonts.title())
-	title.add_theme_font_size_override("font_size", 44)
+	title.add_theme_font_size_override("font_size", UiFonts.px(44))
 	title.add_theme_color_override("font_color", COPPER)
 	col.add_child(title)
 	var sub := Label.new()
 	sub.text = "Choose an era. Drive the line, stop on the marks, and collect history along the way."
 	sub.add_theme_font_override("font", UiFonts.body())
-	sub.add_theme_font_size_override("font_size", 20)
+	sub.add_theme_font_size_override("font_size", UiFonts.px(20))
 	sub.add_theme_color_override("font_color", PAPER)
 	col.add_child(sub)
 	var cards := VBoxContainer.new()
@@ -56,10 +57,15 @@ func _ready() -> void:
 		cards.add_child(b)
 		if first == null:
 			first = b
+	var sb := Button.new()
+	sb.text = "Settings (O): graphics, text size, captions, volume"
+	sb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	sb.pressed.connect(func(): settings_requested.emit())
+	col.add_child(sb)
 	var note := Label.new()
 	note.text = "History text in this version is a draft and has not been fact-checked yet.   Esc returns here from a run."
 	note.add_theme_color_override("font_color", PAPER.darkened(0.4))
-	note.add_theme_font_size_override("font_size", 15)
+	note.add_theme_font_size_override("font_size", UiFonts.px(15))
 	col.add_child(note)
 	if first:
 		first.call_deferred("grab_focus")
@@ -82,8 +88,9 @@ func _card(era: Dictionary) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 150)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.text = "%s\n%s\n%s\n%s\nField journal: %d of %d found" % [lines[0], lines[1], lines[2], lines[3], found, era["history"].size()]
-	b.add_theme_font_size_override("font_size", 19)
+	b.add_theme_font_size_override("font_size", UiFonts.px(19))
 	b.add_theme_color_override("font_color", PAPER)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)

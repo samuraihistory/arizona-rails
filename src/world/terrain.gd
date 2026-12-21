@@ -10,6 +10,8 @@ extends Node3D
 @export var lod_distance := 1600.0
 
 var info: Dictionary = {}
+var _near: Array = []
+var _far: Array = []
 var ground: HeightField          ## CPU heights, for placing scenery
 
 
@@ -45,11 +47,20 @@ func build(p_info: Dictionary, use_aerial := true) -> void:
 	for j in chunks_per_side:
 		for i in chunks_per_side:
 			var pos := Vector3(-size_m / 2 + (i + 0.5) * chunk, 0, -size_m / 2 + (j + 0.5) * chunk)
-			_add_chunk(near, mat, pos, aabb, 0.0, lod_distance)
-			_add_chunk(far, mat, pos, aabb, lod_distance, 0.0)
+			_near.append(_add_chunk(near, mat, pos, aabb, 0.0, lod_distance))
+			_far.append(_add_chunk(far, mat, pos, aabb, lod_distance, 0.0))
 
 
-func _add_chunk(mesh: Mesh, mat: Material, pos: Vector3, aabb: AABB, begin: float, end: float) -> void:
+## Distance at which chunks switch to the coarse mesh (quality presets).
+func set_lod_distance(m: float) -> void:
+	lod_distance = m
+	for mi in _near:
+		mi.visibility_range_end = m
+	for mi in _far:
+		mi.visibility_range_begin = m
+
+
+func _add_chunk(mesh: Mesh, mat: Material, pos: Vector3, aabb: AABB, begin: float, end: float) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.material_override = mat
@@ -59,6 +70,7 @@ func _add_chunk(mesh: Mesh, mat: Material, pos: Vector3, aabb: AABB, begin: floa
 	mi.visibility_range_end = end
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+	return mi
 
 
 func _grid(size: float, subdiv: int) -> PlaneMesh:

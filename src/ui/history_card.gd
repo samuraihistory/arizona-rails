@@ -17,7 +17,11 @@ const PERSPECTIVE_COLOR := {
 	"environment": Color("4fa391"), "indigenous": Color("8a5a8c"), "traveler": Color("7a7a3a"),
 }
 
+const DASHBOARD_TOP := 175.0      ## px from the bottom the card must stay above
+
 var _panel: PanelContainer
+var _scroll: ScrollContainer
+var _box: VBoxContainer
 var _chip: Label
 var _draft: Label
 var _title: Label
@@ -34,7 +38,8 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.anchor_left = 1.0
 	_panel.anchor_right = 1.0
-	_panel.offset_left = -450
+	var w := 400.0 * Game.settings.ui_scale
+	_panel.offset_left = -(w + 50.0)
 	_panel.offset_right = -20
 	_panel.offset_top = 20
 	var style := StyleBoxFlat.new()
@@ -48,9 +53,15 @@ func _ready() -> void:
 	style.content_margin_bottom = 14
 	_panel.add_theme_stylebox_override("panel", style)
 	add_child(_panel)
+	# Long cards (large text) scroll rather than cover the dashboard.
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_panel.add_child(_scroll)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
-	_panel.add_child(box)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(box)
+	_box = box
 	var top := HBoxContainer.new()
 	box.add_child(top)
 	_chip = _label(13, Color.WHITE)
@@ -64,20 +75,20 @@ func _ready() -> void:
 	_image = TextureRect.new()
 	_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_image.custom_minimum_size = Vector2(400, 200)
+	_image.custom_minimum_size = Vector2(w, 140)
 	box.add_child(_image)
 	_caption = _label(11, INK.lightened(0.35))
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_caption.custom_minimum_size = Vector2(400, 0)
+	_caption.custom_minimum_size = Vector2(w, 0)
 	box.add_child(_caption)
 	_text = _label(17, INK)
 	_text.add_theme_font_override("font", UiFonts.body())
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text.custom_minimum_size = Vector2(400, 0)
+	_text.custom_minimum_size = Vector2(w, 0)
 	box.add_child(_text)
 	_sources = _label(12, INK.lightened(0.3))
 	_sources.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_sources.custom_minimum_size = Vector2(400, 0)
+	_sources.custom_minimum_size = Vector2(w, 0)
 	box.add_child(_sources)
 	_hint = _label(12, INK.lightened(0.45))
 	_hint.text = "X to close · J to open the field journal"
@@ -91,7 +102,7 @@ func _ready() -> void:
 
 func _label(size: int, color: Color) -> Label:
 	var l := Label.new()
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", UiFonts.px(size))
 	l.add_theme_color_override("font_color", color)
 	return l
 
@@ -124,7 +135,9 @@ func show_entry(entry: Dictionary) -> void:
 	var img = entry.get("image")
 	if typeof(img) == TYPE_DICTIONARY and ResourceLoader.exists(img["path"]):
 		_image.texture = load(img["path"])
-		_image.custom_minimum_size.y = clampf(400.0 * _image.texture.get_height() / _image.texture.get_width(), 90.0, 160.0)
+		# Keep the whole card above the dashboard: less room for the photo at larger text sizes.
+		var max_h := 150.0 / Game.settings.ui_scale
+		_image.custom_minimum_size.y = clampf(_image.custom_minimum_size.x * _image.texture.get_height() / _image.texture.get_width(), 70.0, max_h)
 		_caption.text = image_credit(img)
 		_image.show()
 		_caption.show()
@@ -132,7 +145,15 @@ func show_entry(entry: Dictionary) -> void:
 		_image.hide()
 		_caption.hide()
 	_panel.show()
+	_fit_height.call_deferred()
 	_timer.start(SHOW_SECONDS)
+
+
+func _fit_height() -> void:
+	var avail := get_viewport().get_visible_rect().size.y - DASHBOARD_TOP - 20.0 - 28.0 - 10.0
+	_scroll.custom_minimum_size.y = minf(_box.get_combined_minimum_size().y, avail)
+	_scroll.scroll_vertical = 0
+	_panel.reset_size()
 
 
 func _next() -> void:

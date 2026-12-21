@@ -36,7 +36,7 @@ func build(data: Dictionary, ground: HeightField) -> void:
 			var st := SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
 			cells[key] = st
-		_add_building(cells[key], poly, float(b["height_m"]), str(b.get("kind", "yes")), int(b.get("osm_id", 0)), ground)
+		_add_building(cells[key], poly, float(b["height_m"]), str(b.get("kind", "yes")), int(b.get("osm_id", 0)), ground, _cell_origin(key))
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
 	mat.vertex_color_is_srgb = true      # colors above are written as sRGB
@@ -47,10 +47,15 @@ func build(data: Dictionary, ground: HeightField) -> void:
 		mi.mesh = cells[key].commit()
 		mi.material_override = mat
 		mi.visibility_range_end = 4500.0
+		mi.position = _cell_origin(key)     # view distance is measured from here
 		add_child(mi)
 
 
-static func _add_building(st: SurfaceTool, poly: PackedVector2Array, height: float, kind: String, seed: int, ground: HeightField) -> void:
+static func _cell_origin(key: Vector2i) -> Vector3:
+	return Vector3((key.x + 0.5) * CELL_M, 0.0, (key.y + 0.5) * CELL_M)
+
+
+static func _add_building(st: SurfaceTool, poly: PackedVector2Array, height: float, kind: String, seed: int, ground: HeightField, origin: Vector3) -> void:
 	var lo := INF
 	var hi := -INF
 	for p in poly:
@@ -71,12 +76,12 @@ static func _add_building(st: SurfaceTool, poly: PackedVector2Array, height: flo
 				Vector3(a.x, base, a.y), Vector3(b.x, top, b.y), Vector3(a.x, top, a.y)]:
 			st.set_color(shade)
 			st.set_normal(n)
-			st.add_vertex(v)
+			st.add_vertex(v - origin)
 	var tris := Geometry2D.triangulate_polygon(poly)
 	for i in tris:
 		st.set_color(roof)
 		st.set_normal(Vector3.UP)
-		st.add_vertex(Vector3(poly[i].x, top, poly[i].y))
+		st.add_vertex(Vector3(poly[i].x, top, poly[i].y) - origin)
 
 
 static func _area(poly: PackedVector2Array) -> float:

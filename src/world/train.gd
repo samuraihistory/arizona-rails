@@ -11,6 +11,7 @@ var sim: TrainSim
 var timetable: Timetable
 var monitor: RunMonitor
 var autopilot: AutoDriver   ## set while the demo driver is on (P)
+var audio: TrainAudio
 
 ## Engineer's seat (right side) per locomotive model, in train coordinates (front at z = 0).
 const CAB_EYES := {
@@ -37,7 +38,9 @@ func setup(p_track: Track, spec: LocoSpec, p_timetable: Timetable = null, start_
 	sim = TrainSim.new(spec, TrackProfile.from_curve(track.curve), start_s)
 	sim.set_handle(-spec.brake_notches)   # start stopped with full service brake, like a real cab
 	_build_consist(spec)
-	var audio := TrainAudio.new()
+	cab_camera.add_to_group("game_cameras")
+	chase_camera.add_to_group("game_cameras")
+	audio = TrainAudio.new()
 	audio.sim = sim
 	add_child(audio)
 	cab_camera.position = CAB_EYES.get(spec.loco_model, CAB_EYES["hood_unit"])

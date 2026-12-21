@@ -34,14 +34,14 @@ func _ready() -> void:
 	outer.add_child(head)
 	var title := Label.new()
 	title.text = "FIELD JOURNAL"
-	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_font_size_override("font_size", UiFonts.px(30))
 	title.add_theme_color_override("font_color", COPPER)
 	title.add_theme_font_override("font", UiFonts.title())
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	_count = Label.new()
 	_count.add_theme_color_override("font_color", PAPER)
-	_count.add_theme_font_size_override("font_size", 18)
+	_count.add_theme_font_size_override("font_size", UiFonts.px(18))
 	head.add_child(_count)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -67,7 +67,7 @@ func _ready() -> void:
 	_detail = RichTextLabel.new()
 	_detail.bbcode_enabled = true
 	_detail.add_theme_color_override("default_color", INK)
-	_detail.add_theme_font_size_override("normal_font_size", 18)
+	_detail.add_theme_font_size_override("normal_font_size", UiFonts.px(18))
 	_detail.add_theme_font_override("normal_font", UiFonts.body())
 	_detail.add_theme_font_override("bold_font", UiFonts.title())
 	_detail.meta_clicked.connect(func(meta): OS.shell_open(str(meta)))
@@ -80,7 +80,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("journal"):
+	if event.is_action_pressed("journal") or (_root.visible and event.is_action_pressed("menu")):
 		toggle()
 		get_viewport().set_input_as_handled()
 
@@ -117,6 +117,11 @@ func refresh() -> void:
 		_detail.text = "Drive the line to discover history along the way."
 	else:
 		show_detail(first)
+	# Keyboard: Up/Down move through found entries, Enter shows one.
+	for b in _list.get_children():
+		if b is Button and not b.disabled:
+			b.call_deferred("grab_focus")
+			break
 
 
 static func detail_bbcode(e: Dictionary) -> String:

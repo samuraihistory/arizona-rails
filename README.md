@@ -2,9 +2,9 @@
 
 A Godot 4 game about driving trains on Arizona's copper-mining railroads through different eras, and learning the history along the way. Made for classroom and public play in a browser.
 
-**Status:** Milestone 6 done: three eras playable from the route select screen. **Baby Gauge** (about 1880–1900): a tiny tank engine and empty ore cars up Chase Creek on 20-inch track. **Today**: the Morenci Mine Railroad with five diesels and acid tank cars. **The Loops** (about 1901–1922): a narrow-gauge 2-8-0 steam engine and ore cars on the lower Morenci Southern, with a water stop. Each run has a timetable with scored stops, an approach gauge for stopping on the mark, and eight history stops per era collected in a field journal. **All history text is an unverified draft** and shows a DRAFT label in the game until checked. Milestone 6 notes: `docs/milestone-6-plan.md`. Next is Milestone 7 (polish and classroom pass).
+**Status:** Milestone 6 done: three eras playable from the route select screen. **Baby Gauge** (about 1880–1900): a tiny tank engine and empty ore cars up Chase Creek on 20-inch track. **Today**: the Morenci Mine Railroad with five diesels and acid tank cars. **The Loops** (about 1901–1922): a narrow-gauge 2-8-0 steam engine and ore cars on the lower Morenci Southern, with a water stop. Each run has a timetable with scored stops, an approach gauge for stopping on the mark, and eight history stops per era collected in a field journal. **All history text is an unverified draft** and shows a DRAFT label in the game until checked. Milestone 6 notes: `docs/milestone-6-plan.md`. Milestone 7 (polish and classroom pass) in progress: settings (graphics quality, text size, captions, volumes, frame rate), faster track and building rendering, contrast and colorblind checks, and a student playtest kit in `docs/playtest-kit.md`.
 
-**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera, P autopilot (any handle key takes back control), H horn or whistle, X close history card, J field journal, M music on/off. Steam: [ and ] cutoff, F fireman auto/manual, T/G firing and I injector when manual.
+**Controls:** Up/W more power (or less brake), Down/S more brake, Space emergency brake, N neutral, E/Q reverser forward/back (only when stopped), C cab/chase camera, P autopilot (any handle key takes back control), H horn or whistle, X close history card, J field journal, M music on/off, O settings, Esc back to the menu. Every screen works with the keyboard alone. Steam: [ and ] cutoff, F fireman auto/manual, T/G firing and I injector when manual.
 
 ## Run
 
@@ -20,7 +20,7 @@ godot --headless --path . --export-release "Web" build/web/index.html
 
 To rebuild the route and terrain from source data: `pip install -r tools/requirements.txt`, then `python3 tools/build_route.py morenci_mine_railroad`.
 
-To try the web build locally, serve `build/web/` with any static server (e.g. `python3 -m http.server`). For testing, `index.html?era=modern&start_s=3700` skips the menu and starts the train 3,700 m along the line (desktop: `godot --path . -- --era=modern --start_s=3700`).
+To try the web build locally, serve `build/web/` with any static server (e.g. `python3 -m http.server`). For testing, `index.html?era=modern&start_s=3700` skips the menu and starts the train 3,700 m along the line (desktop: `godot --path . -- --era=modern --start_s=3700`). Add `&debug=1` to show the frame rate and draw calls.
 
 Timetables: `tools/curve_speed_limits.py <route>` suggests curve speed limits; `godot --headless --path . -s tools/time_run.gd -- <era>` drives an era's timetable on autopilot and prints arrival times.
 

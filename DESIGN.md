@@ -97,7 +97,7 @@ project.godot  export_presets.cfg  DESIGN.md  CLAUDE.md  README.md
 4. **Stations and goals:** stop marks, timetable, stop-result scoring (feet off the mark, seconds off time), speed limits.
 5. **One era complete:** locomotive model, scenery, music, history triggers, codex.
 6. **Second and third eras** added purely through data plus new assets.
-7. **Polish and classroom pass:** playtest with students, performance on Chromebooks, accessibility (colorblind-safe HUD, captions, keyboard-only).
+7. **Polish and classroom pass:** playtest with students, performance on Chromebooks, accessibility (colorblind-safe HUD, captions, keyboard-only). Done so far: Chromebook and Desktop quality presets with an Auto mode that drops to Chromebook below 45 fps; track and building meshes split into pieces with view distances; settings saved in `user://settings.json`; sound captions; text size 100–150% for cards, journal and menus; every color state also shown as text (OVER, Late, ft past); text contrast at least 4.5:1, tested. Still to do: a real Chromebook test and a student playtest (`docs/playtest-kit.md`).
 8. **Release:** itch.io HTML5 build, short teacher guide.
 
 ## 8. Content and accuracy plan

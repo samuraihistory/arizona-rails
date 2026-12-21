@@ -10,7 +10,7 @@ const PANEL := Color(0.17, 0.12, 0.09, 0.92)
 const PARCHMENT := Color("efe3cc")
 const COPPER := Color("e08a4a")
 const VERDIGRIS := Color("4fa391")
-const EMERGENCY := Color("c8473a")
+const EMERGENCY := Color("e86a58")
 
 var _speedo: Speedometer
 var _notch_labels: Dictionary = {}   # handle int -> Label
@@ -144,8 +144,9 @@ func show_state(sim: TrainSim) -> void:
 		_readouts["TIME"].text = Timetable.format_time(sim.time)
 		return
 	var limit := timetable.limit_at(sim.s)
-	_readouts["LIMIT"].text = "%d mph" % roundi(limit * MPS_TO_MPH)
 	var over := absf(sim.v) > limit + 0.45
+	# Text as well as color, so overspeed is clear without seeing red.
+	_readouts["LIMIT"].text = ("%d mph  OVER" if over else "%d mph") % roundi(limit * MPS_TO_MPH)
 	_readouts["LIMIT"].add_theme_color_override("font_color", EMERGENCY if over else PARCHMENT)
 	_speedo.limit_mph = limit * MPS_TO_MPH
 	_readouts["TIME"].text = Timetable.format_time(timetable.clock(sim.time))

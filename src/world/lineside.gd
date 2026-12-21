@@ -26,7 +26,7 @@ func build(track: Track, timetable: Timetable) -> void:
 		c.queue_free()
 	for st in timetable.stops:
 		_platform(track, st["s"])
-		_sign(track, st["s"], "STOP", Color("c8473a"), 1.2)
+		_sign(track, st["s"], "STOP", Color("e86a58"), 1.2)
 	for l in timetable.limits:
 		_sign(track, l["from_s"], str(roundi(l["mps"] * MPS_TO_MPH)), Color("2b1f17"), 0.9)
 		var resume := timetable.limit_at(l["to_s"] + 1.0)

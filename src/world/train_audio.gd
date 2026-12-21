@@ -8,6 +8,8 @@ extends Node
 const CHUFFS_PER_TURN := 4.0
 const DRIVER_DIAMETER_M := 0.94
 
+signal caption(text: String)
+
 var sim: TrainSim
 var _engine := AudioStreamPlayer.new()
 var _rolling := AudioStreamPlayer.new()
@@ -17,6 +19,8 @@ var _hiss := AudioStreamPlayer.new()
 var _engine_level := 0.0
 var _chuff_phase := 0.0
 var _horn_db := -6.0
+var _working := false
+var _low_water_said := false
 
 
 func _ready() -> void:
@@ -34,6 +38,7 @@ func _ready() -> void:
 		_engine.volume_db = -14.0
 		_horn.stream = load("res://assets/audio/horn_chord.ogg")
 	for p in [_engine, _rolling, _horn, _chuff, _hiss]:
+		p.bus = "SFX"
 		add_child(p)
 	_horn.volume_db = _horn_db
 	_rolling.volume_db = -60.0
@@ -70,6 +75,10 @@ func _process(delta: float) -> void:
 		_steam_sounds(delta, speed)
 		return
 	var target := engine_level(sim.handle, sim.spec.power_notches)
+	if target > _engine_level + 0.15:
+		caption.emit("[Diesel engines rev up]")
+	elif target < _engine_level - 0.3:
+		caption.emit("[Engines drop to idle]")
 	_engine_level = move_toward(_engine_level, target, delta * 0.35)      # diesels spool up slowly
 	_engine.pitch_scale = 0.85 + 0.55 * _engine_level
 	_engine.volume_db = lerpf(-16.0, -5.0, _engine_level)
@@ -80,6 +89,12 @@ func _steam_sounds(delta: float, speed: float) -> void:
 	_chuff_phase += chuffs_per_second(speed) * delta
 	if _chuff_phase >= 1.0:
 		_chuff_phase = fmod(_chuff_phase, 1.0)
+		if speed > 0.05 and regulator > 0.0 and not _working:
+			caption.emit("[Steam exhaust beats]")
+		_working = speed > 0.05 and regulator > 0.0
+		if not _low_water_said and sim.steam.water < 0.2:
+			_low_water_said = true
+			caption.emit("[Water glass low!]")
 		if speed > 0.05:
 			# Working hard: loud, sharp beats. Drifting (regulator shut): soft.
 			_chuff.volume_db = lerpf(-30.0, -4.0, regulator * sim.steam.pressure_fraction())
@@ -90,6 +105,7 @@ func _steam_sounds(delta: float, speed: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("horn") and not event.is_echo():
+		caption.emit("[Whistle]" if sim and sim.steam else "[Horn]")
 		_horn.volume_db = _horn_db
 		_horn.play()
 	elif event.is_action_released("horn"):

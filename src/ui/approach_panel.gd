@@ -9,7 +9,7 @@ const UMBER := Color(0.17, 0.12, 0.09, 0.92)
 const PARCHMENT := Color("efe3cc")
 const COPPER := Color("e08a4a")
 const VERDIGRIS := Color("4fa391")
-const LATE := Color("c8473a")
+const LATE := Color("e86a58")
 
 var _panel: PanelContainer
 var _time: Label
@@ -28,14 +28,14 @@ class _Gauge extends Control:
 		draw_rect(r, Color("e08a4a"), false, 2.0)
 		var frac := clampf(1.0 - ft / scale_ft, 0.0, 1.0) if ft >= 0.0 else 1.0
 		var fill := Rect2(r.position + Vector2(3, r.size.y * (1.0 - frac)), Vector2(r.size.x - 6, r.size.y * frac))
-		draw_rect(fill, Color("4fa391") if ft >= 0.0 else Color("c8473a"))
+		draw_rect(fill, Color("4fa391") if ft >= 0.0 else Color("e86a58"))
 		var font := ThemeDB.fallback_font
 		for k in 5:
 			var y := r.position.y + r.size.y * k / 4.0
 			draw_line(Vector2(r.position.x - 6, y), Vector2(r.position.x, y), Color("efe3cc"), 1.0)
 			var label := str(roundi(scale_ft * (1.0 - k / 4.0)))
 			draw_string(font, Vector2(r.end.x + 4, y + 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("efe3cc"))
-		draw_line(Vector2(r.position.x - 10, r.position.y + 1), Vector2(r.end.x + 2, r.position.y + 1), Color("c8473a"), 3.0)
+		draw_line(Vector2(r.position.x - 10, r.position.y + 1), Vector2(r.end.x + 2, r.position.y + 1), Color("e86a58"), 3.0)
 
 
 ## Gauge range: the whole approach, then the last 100 ft.

@@ -18,9 +18,20 @@ extends Node3D
 @onready var journal: Journal = $Journal
 @onready var approach: ApproachPanel = $ApproachPanel
 
+var quality := QualityManager.new()
+var captions := Captions.new()
+var perf := PerfOverlay.new()
+
 
 func _ready() -> void:
+	quality.main = self
+	add_child(quality)
+	add_child(captions)
+	perf.quality = quality
+	add_child(perf)
 	var dev := _dev_args()
+	if dev.has("debug"):
+		Game.settings.show_fps = true
 	if dev.has("era"):
 		Game.selected_era = dev["era"]
 	elif dev.has("start_s") and Game.selected_era == "":
@@ -35,6 +46,7 @@ func _show_route_select() -> void:
 	cab.visible = false
 	var rs := RouteSelect.new()
 	add_child(rs)
+	rs.settings_requested.connect(open_settings)
 	rs.chosen.connect(func(id):
 		Game.selected_era = id
 		get_tree().reload_current_scene())
@@ -69,6 +81,8 @@ func _load_era(era_id: String, start_s: float) -> void:
 		placeholder_terrain.build(track)
 	train.state_changed.connect(cab.show_state)
 	train.setup(track, spec, timetable, start_s)
+	train.audio.caption.connect(captions.say)
+	quality.start(Game.settings.quality)
 	lineside.build(track, timetable)
 	cab.timetable = timetable
 	cab.monitor = train.monitor
@@ -95,12 +109,30 @@ func _start_music(m: Dictionary) -> void:
 	s.loop = true
 	_music.stream = s
 	_music.volume_db = -16.0
+	_music.bus = "Music"
 	add_child(_music)
 	_music.play()
+	captions.say("[Music: \"%s\" by %s]" % [m.get("title", ""), m.get("author", "")])
+
+
+var _settings_menu: SettingsMenu
+
+
+func open_settings() -> void:
+	if _settings_menu:
+		return
+	_settings_menu = SettingsMenu.new()
+	get_tree().paused = true
+	_settings_menu.closed.connect(func():
+		_settings_menu = null
+		get_tree().paused = false)
+	add_child(_settings_menu)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _music and event.is_action_pressed("music"):
+	if event.is_action_pressed("settings"):
+		open_settings()
+	elif _music and event.is_action_pressed("music"):
 		_music.stream_paused = not _music.stream_paused
 	elif event.is_action_pressed("menu") and Game.selected_era != "":
 		Game.selected_era = ""
@@ -128,7 +160,7 @@ func _dev_args() -> Dictionary:
 	var out := {}
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
-		if kv.size() == 2 and kv[0] in ["era", "start_s"]:
+		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug"]:
 			if kv[0] == "start_s" and not kv[1].is_valid_float():
 				continue
 			out[kv[0]] = kv[1]
