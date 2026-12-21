@@ -1,6 +1,12 @@
 # Milestone 6 plan: second and third eras
 
-Status: proposal for Steven to approve. Nothing here is built yet.
+Status: in progress.
+
+Decided (Steven): **terrain option 2, shorter routes first** (stop each historic route where the mine has reshaped the ground; tell the rest in history cards).
+Working defaults until Steven says otherwise: automatic fireman with an optional manage-the-fire mode; inclines as history cards only.
+Still open: confirm eras/years/names, the 1917 deportations, preferred labor-history sources, the mockup.
+
+Done: step 1 (route select screen).
 
 ## Proposed eras
 

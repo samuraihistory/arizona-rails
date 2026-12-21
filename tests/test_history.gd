@@ -118,3 +118,13 @@ func test_every_photo_is_credited_with_rights():
 	for f in DirAccess.get_files_at("res://assets/history"):
 		if f.ends_with(".jpg"):
 			assert_string_contains(att, f, "%s is listed in ATTRIBUTION.md" % f)
+
+
+func test_route_select_lists_valid_eras():
+	var eras := Game.list_eras()
+	assert_gt(eras.size(), 0)
+	for e in eras:
+		assert_eq(Era.validate(e).size(), 0, e["id"])
+		assert_true(e.has("description") and e["description"] != "", "%s has a description for its card" % e["id"])
+	var lines := RouteSelect.card_lines(eras[0], {"name": "Test line"}, "1 × Test", 6.3)
+	assert_string_contains(lines[1], "Test line, 6.3 miles")

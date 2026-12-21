@@ -2,7 +2,7 @@ extends Node3D
 ## Main scene: loads an era (route, terrain, train, timetable, history) and wires
 ## World, Train, Cab, the stop card, the history card and the journal together.
 
-@export var era_id := "modern"
+@export var default_era := "modern"
 
 @onready var track: Track = $World/Track
 @onready var terrain: Terrain = $World/Terrain
@@ -19,6 +19,27 @@ extends Node3D
 
 
 func _ready() -> void:
+	var dev := _dev_args()
+	if dev.has("era"):
+		Game.selected_era = dev["era"]
+	elif dev.has("start_s") and Game.selected_era == "":
+		Game.selected_era = default_era
+	if Game.selected_era == "":
+		_show_route_select()
+		return
+	_load_era(Game.selected_era, float(dev.get("start_s", -1.0)))
+
+
+func _show_route_select() -> void:
+	cab.visible = false
+	var rs := RouteSelect.new()
+	add_child(rs)
+	rs.chosen.connect(func(id):
+		Game.selected_era = id
+		get_tree().reload_current_scene())
+
+
+func _load_era(era_id: String, start_s: float) -> void:
 	var era := Game.load_era(era_id)
 	if era == null:
 		return
@@ -46,7 +67,7 @@ func _ready() -> void:
 	else:
 		placeholder_terrain.build(track)
 	train.state_changed.connect(cab.show_state)
-	train.setup(track, spec, timetable, _dev_start_s())
+	train.setup(track, spec, timetable, start_s)
 	lineside.build(track, timetable)
 	cab.timetable = timetable
 	cab.monitor = train.monitor
@@ -79,6 +100,10 @@ func _start_music(m: Dictionary) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _music and event.is_action_pressed("music"):
 		_music.stream_paused = not _music.stream_paused
+	elif event.is_action_pressed("menu") and Game.selected_era != "":
+		Game.selected_era = ""
+		get_tree().paused = false
+		get_tree().reload_current_scene()
 
 
 func _apply_palette(p: Dictionary) -> void:
@@ -89,16 +114,20 @@ func _apply_palette(p: Dictionary) -> void:
 		env.sky.sky_material.sky_top_color = Color(p["sky_top"])
 
 
-## Developer option: start partway along the line, for testing and screenshots.
-## Desktop: godot --path . -- --start_s=3500   Web: index.html?start_s=3500
-func _dev_start_s() -> float:
+## Developer options, for testing and screenshots:
+##   era=<id> skips the route select screen; start_s=<m> starts partway along the line.
+## Desktop: godot --path . -- --era=modern --start_s=3500   Web: index.html?era=modern&start_s=3500
+func _dev_args() -> Dictionary:
 	var args := OS.get_cmdline_user_args()
 	if OS.has_feature("web"):
 		var q = JavaScriptBridge.eval("window.location.search", true)
 		if typeof(q) == TYPE_STRING:
 			args.append_array(q.trim_prefix("?").split("&"))
+	var out := {}
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
-		if kv.size() == 2 and kv[0] == "start_s" and kv[1].is_valid_float():
-			return float(kv[1])
-	return -1.0
+		if kv.size() == 2 and kv[0] in ["era", "start_s"]:
+			if kv[0] == "start_s" and not kv[1].is_valid_float():
+				continue
+			out[kv[0]] = kv[1]
+	return out

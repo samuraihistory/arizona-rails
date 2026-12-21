@@ -18,11 +18,13 @@ const KEYS := {
 	"history_close": [KEY_X],
 	"horn": [KEY_H],
 	"music": [KEY_M],
+	"menu": [KEY_ESCAPE],
 	"journal": [KEY_J],
 }
 
 var current_route: Dictionary = {}
 var current_terrain: Dictionary = {}
+var selected_era := ""                   ## era picked on the route select screen
 var discovered: Dictionary = {}          ## history entry id -> true, saved between sessions
 
 const SAVE_PATH := "user://journal.json"
@@ -121,6 +123,18 @@ func load_timetable(id: String) -> Timetable:
 		push_error("Timetable %s: %s" % [id, ", ".join(errors)])
 		return null
 	return Timetable.from_dict(d)
+
+
+## All eras as raw dictionaries, in their "order".
+func list_eras() -> Array:
+	var out := []
+	for f in DirAccess.get_files_at("%s/eras" % DATA_DIR):
+		if f.ends_with(".json"):
+			var d = load_json("%s/eras/%s" % [DATA_DIR, f])
+			if typeof(d) == TYPE_DICTIONARY and Era.validate(d).is_empty():
+				out.append(d)
+	out.sort_custom(func(a, b): return a.get("order", 0) < b.get("order", 0))
+	return out
 
 
 func load_era(id: String) -> Era:

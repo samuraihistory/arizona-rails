@@ -37,5 +37,7 @@
   "license": "CC0",
   "url": "https://opengameart.org/content/sunset-plains"
  },
- "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Scenery is today's buildings from OpenStreetMap with estimated heights."
+ "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Scenery is today's buildings from OpenStreetMap with estimated heights.",
+ "order": 3,
+ "description": "Haul sulfuric acid up the steepest freight line in the country, with today's mine at the top."
 }
