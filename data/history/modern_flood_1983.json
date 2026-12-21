@@ -1,0 +1,30 @@
+{
+ "id": "modern_flood_1983",
+ "title": "The Flood of October 1983",
+ "era": [
+  "modern"
+ ],
+ "perspective": "community",
+ "trigger": {
+  "from_s": 200,
+  "to_s": 700
+ },
+ "text": "On October 1, 1983, the San Francisco River rose higher at Clifton than in any flood the town had recorded. Rain from the remains of Tropical Storm Octave fell across southeastern Arizona. Much of Clifton was flooded and many families lost their homes. The U.S. Geological Survey studied the flood and the long history of floods along this river.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "flood size and history",
+   "source": "U.S. Geological Survey, Water-Resources Investigations Report 85-4225-B, \"Flood of October 1983 and history of flooding along the San Francisco River, Clifton, Arizona\"",
+   "url": "https://pubs.usgs.gov/publication/wri854225B"
+  },
+  {
+   "what": "storm",
+   "source": "National Weather Service Tucson, flood history",
+   "url": "https://www.weather.gov/twc/hydro_floodhistory"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Date (October 1, 1983) and \"largest flood in the town's history\" are from the USGS report summary; confirm in the report. Numbers of homes lost differ between sources, so none are given here.",
+ "review_flag": false
+}

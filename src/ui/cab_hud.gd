@@ -58,7 +58,7 @@ func _ready() -> void:
 	strip.name = "NotchStrip"
 	strip.add_theme_constant_override("separation", 4)
 	mid.add_child(strip)
-	mid.add_child(_caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   C camera   P autopilot", 13))
+	mid.add_child(_caption("Up/W power   Down/S brake   Space EB   N neutral   E/Q reverser   C camera   P autopilot   J journal", 13))
 
 	var grid := GridContainer.new()
 	grid.columns = 4

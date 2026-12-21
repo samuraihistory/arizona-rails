@@ -1,17 +1,17 @@
 extends SceneTree
-## Drives a timetable with the AutoDriver and prints when it reaches each stop.
+## Drives an era's timetable with the AutoDriver and prints when it reaches each stop.
 ## Use it to set realistic times. Usage:
-##   godot --headless --path . -s tools/time_run.gd -- <timetable_id>
+##   godot --headless --path . -s tools/time_run.gd -- <era_id>
 
 
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
-	var id: String = args[0] if args.size() > 0 else "morenci_mine_railroad_placeholder"
+	var era_id: String = args[0] if args.size() > 0 else "modern"
 	var game = load("res://src/autoload/game.gd").new()
-	var td = game.load_json("res://data/timetables/%s.json" % id)
-	var tt := Timetable.from_dict(td)
+	var era: Era = game.load_era(era_id)
+	var tt: Timetable = game.load_timetable(era.timetable)
 	var route = game.load_json("res://data/routes/%s.json" % tt.route)
-	var spec := LocoSpec.from_dict(game.load_json("res://data/locomotives/%s.json" % route["locomotive"]))
+	var spec: LocoSpec = game.load_train(era)
 	var profile := TrackProfile.from_curve(RouteBuilder.build_curve(route["points"]))
 	var sim := TrainSim.new(spec, profile, tt.stops[0]["s"])
 	var mon := RunMonitor.new(tt)

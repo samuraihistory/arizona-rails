@@ -1,0 +1,17 @@
+{
+ "id": "sulfuric_acid_tank_car",
+ "name": "Sulfuric acid tank car (loaded)",
+ "placeholder": true,
+ "verified": false,
+ "needs_check": "Gross weight assumed at 263,000 lb (about 119 t), a common maximum for modern 4-axle freight cars; not checked for the cars used at Morenci. Length assumed.",
+ "sources": [
+  {
+   "what": "cargo on this line",
+   "source": "RailPictures.Net caption: GP38s hauling sulfuric acid tank cars up the grade from Clifton to Morenci",
+   "url": "https://www.railpictures.net/photo/772390"
+  }
+ ],
+ "gross_t": 119.3,
+ "length_m": 15.0,
+ "rolling_resistance": 0.0018
+}

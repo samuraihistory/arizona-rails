@@ -1,0 +1,35 @@
+{
+ "id": "modern_morenci_mine",
+ "title": "The Morenci Mine Today",
+ "era": [
+  "modern"
+ ],
+ "perspective": "company",
+ "trigger": {
+  "from_s": 9400,
+  "to_s": 9900
+ },
+ "text": "Ahead is the Morenci mine, described by its owner and by Arizona's geological survey as the largest copper mining operation in North America. Open-pit mining began here in 1937. Phelps Dodge ran the mine for most of the 20th century; Freeport-McMoRan took over Phelps Dodge in 2007. The mine is the main employer in Greenlee County.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "operations",
+   "source": "Freeport-McMoRan, North America operations",
+   "url": "https://www.fcx.com/operations/north-america"
+  },
+  {
+   "what": "geology and pit",
+   "source": "Arizona Geological Survey, \"Morenci open-pit copper mine, eastern Arizona\"",
+   "url": "https://azgs.arizona.edu/morenci-open-pit-copper-mine-eastern-arizona-0"
+  },
+  {
+   "what": "history",
+   "source": "Wikipedia, \"Morenci mine\"",
+   "url": "https://en.wikipedia.org/wiki/Morenci_mine"
+  }
+ ],
+ "verified": false,
+ "needs_check": "\"Largest copper mining operation in North America\": check current wording on the sources. Open-pit start (1937) and the 2007 acquisition need confirming. \"Main employer\" is from county economic profiles; check.",
+ "review_flag": false
+}

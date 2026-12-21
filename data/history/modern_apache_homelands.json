@@ -1,0 +1,30 @@
+{
+ "id": "modern_apache_homelands",
+ "title": "Apache Homelands",
+ "era": [
+  "modern"
+ ],
+ "perspective": "indigenous",
+ "trigger": {
+  "from_s": 2300,
+  "to_s": 2800
+ },
+ "text": "Long before the mines, this river country was part of the homelands of Apache peoples. Sources and Apache descendants describe the ties of different Apache groups to this area in different ways. Clifton is often called the birthplace of Geronimo, though he named his birthplace as No-doyohn Canyon. Settlers and prospectors moved in during the 1860s and 1870s, during years of war between the U.S. Army and Apache bands.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "homeland claims and Geronimo",
+   "source": "Grant County Beat, \"Tracing ancestral Apache roots\" (by a Bedonkohe Apache descendant)",
+   "url": "https://grantcountybeat.com/category-editorials/tracing-ancestral-apache-roots-connection-to-the-gila-river-and-beyond"
+  },
+  {
+   "what": "county history",
+   "source": "Greenlee County, points of interest",
+   "url": "https://greenlee.az.gov/points-of-interest/"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Which Apache groups are tied to this place is contested (Western Apache, Chiricahua, Bedonkohe, Mogollon Apache appear in different sources, including Indian Claims Commission decisions). Geronimo's birthplace claim needs a primary source. Dates of settlement are approximate. Seek review by Apache tribal cultural offices before release.",
+ "review_flag": true
+}

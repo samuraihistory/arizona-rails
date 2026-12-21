@@ -20,10 +20,10 @@
   "imagery_size": 2048,
   "smooth_window_m": 250,
   "locomotive": "placeholder_diesel",
-  "note": "Alignment from OpenStreetMap (ODbL), checked against the USGS 1:24,000 Clifton quadrangle (1997): it follows the mapped railroad. Cut at 10.2 km (past that, the chained OSM ways climb onto the pit edge; the 1997 map shows the line continuing north toward the plant). Profile: robust fit of 250 m constant-grade sections to 2.5 m USGS 3DEP lidar ground along the line, capped at an assumed 4%. Not checked against railroad track charts.",
+  "note": "Alignment from OpenStreetMap (ODbL), checked against the USGS 1:24,000 Clifton quadrangle (1997): it follows the mapped railroad. Cut at 10.2 km (past that, the chained OSM ways climb onto the pit edge; the 1997 map shows the line continuing north toward the plant). Profile: robust fit of 250 m constant-grade sections to 2.5 m USGS 3DEP lidar ground along the line, capped at 6% (Railfan & Railroad describes grades over 5% on this line). Not checked against railroad track charts.",
   "max_length_m": 10200,
   "grade_segment_m": 250,
-  "max_grade": 0.04,
+  "max_grade": 0.06,
   "osm_way_exclude": {
     "service": [
       "spur",
@@ -39,5 +39,5 @@
     "structure_threshold_m": 6,
     "structure_min_len_m": 20
   },
-  "needs_check": "Alignment matches the railroad on the USGS 1:24,000 Clifton map (1997) at spot checks; grades come from lidar ground along the line (within 2 m everywhere) but are not from railroad records, and the 4% cap is an assumption. Tunnels, bridges, sidings, stations and speed limits not yet added. Route end is a cut-off point, not a real terminus."
+  "needs_check": "Alignment matches the railroad on the USGS 1:24,000 Clifton map (1997) at spot checks; grades come from lidar ground along the line (within 2 m everywhere) but are not from railroad records, and the 6% cap only guards against outliers; Railfan & Railroad (railfan.com/arizona-eastern-railway) describes the line's grade as over 5%. Tunnels, bridges, sidings, stations and speed limits not yet added. Route end is a cut-off point, not a real terminus."
 }

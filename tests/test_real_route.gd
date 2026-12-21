@@ -27,7 +27,7 @@ func test_grades_are_railroad_like():
 	while s < p.length:
 		steepest = maxf(steepest, absf(p.grade(s)))
 		s += 10.0
-	assert_lt(steepest, 0.045, "fitted grades are capped at 4%")
+	assert_lt(steepest, 0.061, "fitted grades are capped at 6%")
 	assert_between(p.length, 9500.0, 11000.0, "about 6.3 miles")
 
 

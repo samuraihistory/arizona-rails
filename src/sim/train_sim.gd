@@ -64,8 +64,21 @@ func tractive_force() -> float:
 
 
 ## Grade force along +s (N). Negative when going uphill in +s.
+## A long train feels the average grade under its whole length, not just at the front.
 func grade_force() -> float:
-	return -spec.mass_kg * G * profile.grade(s)
+	return -spec.mass_kg * G * train_grade()
+
+
+func train_grade() -> float:
+	var length := spec.train_length_m()
+	if length <= 1.0:
+		return profile.grade(s)
+	var tail := s - length * reverser if reverser != 0 else s - length
+	var a := clampf(minf(s, tail), 0.0, profile.length)
+	var b := clampf(maxf(s, tail), 0.0, profile.length)
+	if b - a < 1.0:
+		return profile.grade(s)
+	return (profile.elevation(b) - profile.elevation(a)) / (b - a)
 
 
 ## Magnitude of rolling, air and curve resistance (N).

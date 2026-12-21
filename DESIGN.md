@@ -1,4 +1,4 @@
-# Arizona Rails: Copper Country — Design Document (v0.5)
+# Arizona Rails: Copper Country — Design Document (v0.6)
 
 ## 1. Concept
 Drive trains across Arizona through different eras of its history. Driving is the hook; the history is the point. Each era changes the locomotive, the landscape, the people you meet, and the story you learn. The player earns understanding, not just points.
@@ -49,6 +49,9 @@ State: `s`, `v`, throttle notch, brake notch. Each notch maps to a fraction of t
 ### 4.2a Timetables and scoring
 `data/timetables/<id>.json`: route id, start clock, stops (name, stop-mark `s`, arrive/depart times), default limit and speed-limit zones. `RunMonitor` (pure, tested) counts a stop once the train has moved and then stands still within 60 m of the mark for a second. Each stop is scored out of 100: position 50 (full within 1 ft, none beyond 30 ft), time 30 (none beyond 90 s off), driving 20 (−2 per second over the limit, −10 per emergency brake). Passing a stop is a miss. `AutoDriver` keeps a timetable automatically; it proves timetables are achievable (a test) and doubles as a demo/autopilot. Curve limits can be suggested by `tools/curve_speed_limits.py` (comfort rule from curve radius). These numbers are gameplay tuning.
 
+### 4.2b Trains
+An era's train is `units` locomotives plus `cars` cars (`data/locomotives`, `data/rolling_stock`); `LocoSpec.from_consist` adds up mass, tractive effort and power. A long train feels the average grade under its whole length. Rolling stock is drawn with simple generic meshes built in code (one draw call per vehicle, unbranded paint) until real models exist; the lead unit has an open cab for the cab camera.
+
 ### 4.3 Steam vs diesel
 Same sim, different locomotive definitions. Steam adds simple boiler pressure, water, and coal. Diesel is simpler. Keep the steam model approachable, not a full simulation.
 
@@ -56,6 +59,8 @@ Same sim, different locomotive definitions. Steam adds simple boiler pressure, w
 `data/eras/<id>.json` references: route id (eras in one corridor can run on different lines), locomotive id, rolling stock, cargo, scenery set, structures present, UI skin, music, history entry ids, mission ids, and lighting/palette. Loader validates against a schema.
 
 ### 4.5 History layer
+History stops are `s` ranges (`HistoryTriggers`, pure and tested) that fire once per run; the card slides in while driving (H closes it) and the entry is saved to the field journal (J, pauses the game; saved in `user://journal.json`). Unverified entries show a DRAFT label on the card and in the journal, with what needs checking. Workers and Indigenous entries must carry `review_flag`.
+
 `data/history/<id>.json` entries: id, title, text, era(s), trigger (`s` range or station), image reference, `perspective` (one of `company`, `workers`, `community`, `environment`, `indigenous`, `traveler`), `sources[]` (at least one), `verified` (default `false`), `needs_check`. Field names are snake_case.
 
 ### 4.6 Rendering

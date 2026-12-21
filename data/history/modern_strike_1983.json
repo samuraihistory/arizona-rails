@@ -1,0 +1,35 @@
+{
+ "id": "modern_strike_1983",
+ "title": "The Strike of 1983",
+ "era": [
+  "modern"
+ ],
+ "perspective": "workers",
+ "trigger": {
+  "from_s": 6000,
+  "to_s": 6400
+ },
+ "text": "On June 30, 1983, copper workers at Morenci, Ajo, Clifton and Douglas went on strike against Phelps Dodge. The company kept the mines running with replacement workers. That August, Arizona's governor sent state police and National Guard troops to Clifton and Morenci. The unions were later decertified, and the long strike ended in defeat for the strikers. It divided families and neighbors here for years.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "overview",
+   "source": "University of Arizona Press, \"On the Great Arizona Copper Strike, 1983-1986\"",
+   "url": "https://uapress.arizona.edu/2018/08/on-the-great-arizona-copper-strike-1983-1986"
+  },
+  {
+   "what": "overview",
+   "source": "Wikipedia, \"1983 Arizona copper mine strike\"",
+   "url": "https://en.wikipedia.org/wiki/1983_Arizona_copper_mine_strike"
+  },
+  {
+   "what": "lasting effects",
+   "source": "Courthouse News, \"In remote Arizona town, scars of crushed labor strike still linger\"",
+   "url": "https://www.courthousenews.com/in-remote-arizona-town-scars-of-crushed-labor-strike-still-linger/"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check the start date, the August 1983 deployment, and the date of decertification (sources give 1984 or 1985) and of the strike's formal end (1986). Troop and police numbers differ by source, so none are given. Consider Barbara Kingsolver's Holding the Line and Jonathan Rosenblum's Copper Crucible as fuller sources. Sensitive local topic.",
+ "review_flag": true
+}

@@ -1,0 +1,35 @@
+{
+ "id": "modern_old_morenci",
+ "title": "A Town Moved for a Mine",
+ "era": [
+  "modern"
+ ],
+ "perspective": "community",
+ "trigger": {
+  "from_s": 8200,
+  "to_s": 8600
+ },
+ "text": "The houses beside the track are the newer town of Morenci. The old town, founded in the 1880s, stood farther up the mountain, on top of copper ore. As the open pit grew, the company took the old town down, starting in the 1960s, and built this new town a few miles to the south. Families who grew up in old Morenci cannot go back: their streets are now part of the pit.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "old and new Morenci",
+   "source": "Greenlee County, points of interest",
+   "url": "https://greenlee.az.gov/points-of-interest/"
+  },
+  {
+   "what": "old town and the pit",
+   "source": "Arizona Highways archive, \"The Morenci Open Pit Mine\"",
+   "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.188.Chapter.2"
+  },
+  {
+   "what": "town history",
+   "source": "Western Mining History, Morenci",
+   "url": "https://westernmininghistory.com/towns/arizona/morenci"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Founding date (given as 1884 in one source), the start of demolition (1965 per Greenlee County) and the distance to the new town (\"about three miles south\") need checking. Check that the houses visible from the line are the new town.",
+ "review_flag": false
+}

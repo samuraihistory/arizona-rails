@@ -4,7 +4,7 @@ extends RefCounted
 ## ahead and for the next stop mark, and waits for departure time. Used by tests
 ## to prove a timetable can be kept, and later for a demo mode.
 
-const PLAN_DECEL := 0.45     ## m/s^2 it plans to brake at (well under full service)
+const PLAN_DECEL := 0.35     ## m/s^2 it plans to brake at (well under full service)
 const LOOKAHEAD_M := 800.0
 const MARGIN := 0.9          ## aim this far under the limit (m/s)
 
@@ -52,11 +52,22 @@ func drive() -> void:
 	var err := sim.v - target
 	if target < 0.3 and absf(sim.v) < 0.3:
 		sim.set_handle(-sim.spec.brake_notches)          # hold at the stop
-	elif err > 0.3:
-		sim.set_handle(-clampi(1 + int(err * 3.0), 1, sim.spec.brake_notches))
+	elif err > 0.1:
+		# Firm braking at speed (heavy trains respond slowly); gentle on the final creep to a mark.
+		var gain := 8.0 if sim.v > 3.0 else 3.0
+		sim.set_handle(-clampi(1 + int(err * gain), 1, sim.spec.brake_notches))
 	elif err < -1.0:
 		sim.set_handle(sim.spec.power_notches)
 	elif err < -0.3:
-		sim.set_handle(2)
+		sim.set_handle(mini(holding_notch() + 1, sim.spec.power_notches))
 	else:
-		sim.set_handle(0)
+		sim.set_handle(holding_notch() if sim.train_grade() > 0.0 else 0)
+
+
+## Lowest power notch that holds the train's speed against grade and resistance.
+func holding_notch() -> int:
+	var needed := -sim.grade_force() + sim.resistance()
+	if needed <= 0.0:
+		return 0
+	var per_notch := sim.spec.max_tractive_n / sim.spec.power_notches
+	return clampi(ceili(needed / per_notch), 1, sim.spec.power_notches)

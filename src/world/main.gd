@@ -1,32 +1,35 @@
 extends Node3D
-## Main scene: loads the route, its terrain, locomotive and timetable, and wires
-## World, Train, Cab and the stop card together.
+## Main scene: loads an era (route, terrain, train, timetable, history) and wires
+## World, Train, Cab, the stop card, the history card and the journal together.
 
-@export var route_id := "morenci_mine_railroad"
-@export var timetable_id := "morenci_mine_railroad_placeholder"
+@export var era_id := "modern"
 
 @onready var track: Track = $World/Track
 @onready var terrain: Terrain = $World/Terrain
 @onready var placeholder_terrain: PlaceholderTerrain = $World/PlaceholderTerrain
 @onready var lineside: Lineside = $World/Lineside
+@onready var history_zones: HistoryZones = $World/HistoryZones
 @onready var train: Train = $World/Train
+@onready var environment: WorldEnvironment = $World/Environment
 @onready var cab: CanvasLayer = $Cab
 @onready var stop_card: StopCard = $StopCard
+@onready var history_card: HistoryCard = $HistoryCard
+@onready var journal: Journal = $Journal
 
 
 func _ready() -> void:
-	var route := Game.load_route(route_id)
-	if route.is_empty():
+	var era := Game.load_era(era_id)
+	if era == null:
 		return
-	var spec := Game.load_locomotive(route.get("locomotive", ""))
-	if spec == null:
+	var route := Game.load_route(era.route)
+	var spec := Game.load_train(era)
+	var timetable := Game.load_timetable(era.timetable)
+	if route.is_empty() or spec == null or timetable == null:
 		return
-	var timetable: Timetable = null
-	if timetable_id != "":
-		timetable = Game.load_timetable(timetable_id)
-		if timetable and timetable.route != route_id:
-			push_error("Timetable %s is for route %s" % [timetable_id, timetable.route])
-			timetable = null
+	if timetable.route != era.route:
+		push_error("Timetable %s is for route %s, not %s" % [era.timetable, timetable.route, era.route])
+		return
+	_apply_palette(era.palette)
 	track.build(route)
 	if route.has("terrain"):
 		var info := Game.load_terrain(route["terrain"])
@@ -39,12 +42,25 @@ func _ready() -> void:
 		placeholder_terrain.build(track)
 	train.state_changed.connect(cab.show_state)
 	train.setup(track, spec, timetable, _dev_start_s())
-	if timetable:
-		lineside.build(track, timetable)
-		cab.timetable = timetable
-		cab.monitor = train.monitor
-		train.monitor.stop_scored.connect(stop_card.show_stop)
-		train.monitor.run_finished.connect(stop_card.show_summary)
+	lineside.build(track, timetable)
+	cab.timetable = timetable
+	cab.monitor = train.monitor
+	train.monitor.stop_scored.connect(stop_card.show_stop)
+	train.monitor.run_finished.connect(stop_card.show_summary)
+	var entries := Game.load_history(era.history)
+	journal.entries = entries
+	history_zones.build(entries, train.sim)
+	history_zones.entered.connect(func(e):
+		Game.discover(e["id"])
+		history_card.show_entry(e))
+
+
+func _apply_palette(p: Dictionary) -> void:
+	var env := environment.environment
+	if p.has("fog"):
+		env.fog_light_color = Color(p["fog"])
+	if p.has("sky_top") and env.sky and env.sky.sky_material is ProceduralSkyMaterial:
+		env.sky.sky_material.sky_top_color = Color(p["sky_top"])
 
 
 ## Developer option: start partway along the line, for testing and screenshots.

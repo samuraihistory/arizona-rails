@@ -1,0 +1,30 @@
+{
+ "id": "modern_steep_grade",
+ "title": "The Climb to Morenci",
+ "era": [
+  "modern"
+ ],
+ "perspective": "company",
+ "trigger": {
+  "from_s": 900,
+  "to_s": 1300
+ },
+ "text": "From the interchange at Clifton, this industrial line climbs toward the Morenci mine. Railroad writers describe its grade as more than 5 percent, calling it the steepest operating freight railroad in the nation. That is why trains here run with several locomotives working together.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "grade and interchange",
+   "source": "Railfan & Railroad, \"Arizona Eastern Railway\"",
+   "url": "https://railfan.com/arizona-eastern-railway/"
+  },
+  {
+   "what": "locomotives on this line",
+   "source": "RailPictures.Net photo captions by Mike Danneman (FMI GP38/GP38-2 at Clifton and Morenci)",
+   "url": "https://www.railpictures.net/photo/772390"
+  }
+ ],
+ "verified": false,
+ "needs_check": "\"More than 5 percent\" and \"steepest operating freight railroad\" come from a railfan magazine; check against a railroad or company source. Note: the game's own grade profile, measured from USGS lidar, peaks near 4.9 percent over 250 m sections.",
+ "review_flag": false
+}

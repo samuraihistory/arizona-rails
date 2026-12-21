@@ -10,6 +10,19 @@ func _init() -> void:
 	var terrains := _check_dir("res://data/terrain", func(d): return TerrainInfo.validate(d))
 	var routes := _check_dir("res://data/routes", func(d): return RouteBuilder.validate(d))
 	var timetables := _check_dir("res://data/timetables", func(d): return Timetable.validate(d))
+	var cars := _check_dir("res://data/rolling_stock", func(d): return LocoSpec.validate_car(d))
+	var history := _check_dir("res://data/history", func(d): return HistoryEntry.validate(d))
+	var eras := _check_dir("res://data/eras", func(d): return Era.validate(d))
+	var ids := func(dict: Dictionary) -> Array: return dict.values().map(func(x): return x.get("id"))
+	for path in eras:
+		var e: Dictionary = eras[path]
+		for pair in [[e.get("route"), routes, "route"], [e.get("timetable"), timetables, "timetable"],
+				[e.get("train", {}).get("locomotive"), locos, "locomotive"], [e.get("train", {}).get("car"), cars, "car"]]:
+			if not ids.call(pair[1]).has(pair[0]):
+				_fail(path, "%s '%s' not found" % [pair[2], pair[0]])
+		for h in e.get("history", []):
+			if not ids.call(history).has(h):
+				_fail(path, "history entry '%s' not found" % h)
 	for path in timetables:
 		var r: String = timetables[path].get("route", "")
 		if not routes.values().any(func(x): return x.get("id") == r):

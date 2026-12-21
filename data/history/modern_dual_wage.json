@@ -1,0 +1,30 @@
+{
+ "id": "modern_dual_wage",
+ "title": "Equal Pay for Equal Work",
+ "era": [
+  "modern"
+ ],
+ "perspective": "workers",
+ "trigger": {
+  "from_s": 4600,
+  "to_s": 5000
+ },
+ "text": "For decades, mining companies in Clifton and Morenci paid Mexican and Mexican American workers less than Anglo workers doing the same jobs. Historians call this a \"dual wage\" system. Workers struck against it again and again, including in 1903, 1915 and 1946. Their fight for equal pay is part of the story of every family that worked these mines.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "dual wage and strikes",
+   "source": "Arizona State University Library, \"Mining ~ Miner\u00eda\" exhibit",
+   "url": "https://www.asu.edu/lib/archives/website/mining.htm"
+  },
+  {
+   "what": "1915 strike",
+   "source": "Encyclopedia.com, \"Clifton-Morenci-Metcalf Strike\"",
+   "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/clifton-morenci-metcalf-strike"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Strike years (1903, 1915, 1946) and the dual-wage description come from secondary sources; check against primary sources or scholarship (e.g. Christine Marin; Thomas Sheridan, Arizona: A History). Accounts of the 1903 strike's outcome conflict.",
+ "review_flag": true
+}

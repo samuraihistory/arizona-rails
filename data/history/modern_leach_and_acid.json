@@ -1,0 +1,35 @@
+{
+ "id": "modern_leach_and_acid",
+ "title": "Why This Train Carries Acid",
+ "era": [
+  "modern"
+ ],
+ "perspective": "environment",
+ "trigger": {
+  "from_s": 3500,
+  "to_s": 3900
+ },
+ "text": "Much of Morenci's copper is not smelted. Crushed ore is piled up and soaked with sulfuric acid, which dissolves the copper. Plants then pull the copper out of the solution and plate it onto sheets by electricity (\"solvent extraction and electrowinning\"). The acid tank cars behind you are part of that process. Leach piles, tailings and mine water can harm streams, soil and wildlife: in 2012 the mine's owner settled federal and state claims for such damage.",
+ "image": null,
+ "image_needs": "Public-domain or licensed photo needed (see assets/ATTRIBUTION.md rules).",
+ "sources": [
+  {
+   "what": "leaching at Morenci",
+   "source": "Copper Development Association, \"Phelps Dodge Morenci Has Converted All Copper Production to Mine-for-Leach\" (2001)",
+   "url": "https://www.copper.org/publications/newsletters/innovations/2001/08/phelpsdodge.php"
+  },
+  {
+   "what": "2012 settlement",
+   "source": "U.S. Department of the Interior, Morenci Mine consent decree (2012)",
+   "url": "https://www.doi.gov/restoration/news/Morenci-Mine-CD-entered-06-29-2012"
+  },
+  {
+   "what": "acid tank cars on this line",
+   "source": "RailPictures.Net photo caption by Mike Danneman",
+   "url": "https://www.railpictures.net/photo/772390"
+  }
+ ],
+ "verified": false,
+ "needs_check": "Check how much of Morenci's current production is leach vs. concentrator (the 2001 article predates later expansions, including a concentrator). Check the settlement's terms and year in the consent decree itself.",
+ "review_flag": false
+}

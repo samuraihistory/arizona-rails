@@ -1,0 +1,35 @@
+{
+ "id": "modern",
+ "name": "Today",
+ "years": "present day",
+ "route": "morenci_mine_railroad",
+ "timetable": "morenci_mine_railroad_placeholder",
+ "train": {
+  "locomotive": "emd_gp38_2",
+  "units": 5,
+  "car": "sulfuric_acid_tank_car",
+  "cars": 10
+ },
+ "history": [
+  "modern_steep_grade",
+  "modern_flood_1983",
+  "modern_apache_homelands",
+  "modern_leach_and_acid",
+  "modern_dual_wage",
+  "modern_strike_1983",
+  "modern_old_morenci",
+  "modern_morenci_mine"
+ ],
+ "palette": {
+  "ui_accent": "#e08a4a",
+  "ui_secondary": "#4fa391",
+  "ui_paper": "#efe3cc",
+  "ui_dark": "#2b1f17",
+  "sky_top": "#4a80c7",
+  "fog": "#c7c2b8"
+ },
+ "scenery_set": "modern",
+ "ui_skin": "default",
+ "music": null,
+ "needs_check": "Five locomotives follows one photo caption (\"a quintet of GP38/38-2s\"); ten loaded acid cars is a gameplay choice. Music not chosen yet (needs a CC0 or licensed track). Scenery set 'modern' has no props yet."
+}

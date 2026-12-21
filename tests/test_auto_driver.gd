@@ -3,10 +3,10 @@ extends GutTest
 
 
 func test_auto_driver_keeps_the_morenci_timetable():
-	var td = Game.load_json("res://data/timetables/morenci_mine_railroad_placeholder.json")
-	var tt := Timetable.from_dict(td)
+	var era := Game.load_era("modern")
+	var tt := Game.load_timetable(era.timetable)
 	var route := Game.load_route(tt.route)
-	var spec := Game.load_locomotive(route["locomotive"])
+	var spec := Game.load_train(era)
 	var profile := TrackProfile.from_curve(RouteBuilder.build_curve(route["points"]))
 	var sim := TrainSim.new(spec, profile, tt.stops[0]["s"])
 	var mon := RunMonitor.new(tt)
