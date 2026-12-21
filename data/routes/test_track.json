@@ -1,0 +1,21 @@
+{
+  "id": "test_track",
+  "name": "Test track",
+  "placeholder": true,
+  "note": "Made-up flat layout for Milestones 1-2. Not a real line. Grades are added with placeholder terrain in Milestone 2; replaced by the chosen copper line in Milestone 3.",
+  "units": "meters; points are [x, elevation, z], x east, z south",
+  "points": [
+    [0, 0, 0],
+    [0, 0, -300],
+    [40, 0, -650],
+    [180, 0, -950],
+    [420, 0, -1150],
+    [700, 0, -1250],
+    [950, 0, -1400],
+    [1100, 0, -1650],
+    [1150, 0, -2000],
+    [1100, 0, -2350],
+    [950, 0, -2650],
+    [800, 0, -2900]
+  ]
+}

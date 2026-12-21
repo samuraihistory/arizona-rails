@@ -9,8 +9,9 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 * Export targets: Web (HTML5, single-threaded export so it runs on itch.io and school Chromebooks) first; desktop later.
 * Performance target: 60 fps on integrated graphics (Chromebook quality preset). Realistic look within that budget. Keep draw calls and texture sizes in check.
 
-## Commands (adjust once the project exists)
+## Commands
 
+* First run after clone: `godot --headless --path . --import` (builds the class_name cache that tests need)
 * Run game: `godot --path .`
 * Headless tests: `godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
 * Validate data: `godot --headless --path . -s tools/validate_data.gd`
