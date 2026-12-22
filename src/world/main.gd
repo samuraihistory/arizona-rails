@@ -109,6 +109,10 @@ func _load_era(era_id: String, start_s: float) -> void:
 		$World.add_child(vegetation)
 		var t0 := Time.get_ticks_msec()
 		vegetation.build(terrain.ground, track, load(info["aerial"]), float(info["size_m"]))
+		var tunnels := Tunnels.new()
+		tunnels.name = "Tunnels"
+		$World.add_child(tunnels)
+		tunnels.build(track, terrain.ground)
 		print("vegetation: %d cells in %d ms" % [vegetation.get_child_count(), Time.get_ticks_msec() - t0])
 		cab.datum_m = float(info["datum_m"])
 		if era.scenery_set != "":

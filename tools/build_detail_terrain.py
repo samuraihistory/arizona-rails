@@ -9,7 +9,9 @@ data/routes/<route>.json (the track's control points and rail heights).
 Fetches the same square at `samples` x `samples` (default: about 2.5 m per
 sample, at most 4096), then carves a roadbed bench under the track at the
 new resolution: the ground is held 0.6 m under the rail within CORE_M of
-the centerline and blends back to the lidar ground by EDGE_M. The track
+the centerline and blends back to the lidar ground by EDGE_M, except inside
+tunnels tagged in OpenStreetMap, where the hill is left whole (the game
+builds the tunnel lining and portals). The track
 curve is sampled the way the game builds it (Catmull-Rom through the route
 points, RouteBuilder.build_curve), so the bench sits under the rails.
 Writes assets/terrain/<route>_height.bin and updates the terrain JSON.
@@ -44,11 +46,25 @@ def track_samples(points, step=2.0):
     return np.vstack(out)    # columns: x, rail height above datum, z
 
 
-def carve(hm, half, cell, pts):
+def tunnel_mask(pts, structures, keep_portal_m=6.0):
+    """True for track segments inside OpenStreetMap-tagged tunnels (less a
+    short stretch at each end, so the portal approach cut is still carved)."""
+    s = np.r_[0.0, np.cumsum(np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 2])))]
+    mid = (s[:-1] + s[1:]) / 2
+    mask = np.zeros(len(mid), bool)
+    for st in structures:
+        if st["type"] == "tunnel":
+            mask |= (mid > st["from_s"] + keep_portal_m) & (mid < st["to_s"] - keep_portal_m)
+    return mask
+
+
+def carve(hm, half, cell, pts, skip=None):
     size = hm.shape[0]
     best_d = np.full(hm.shape, np.inf)
     best_h = np.zeros(hm.shape)
-    for (ax, ah, az), (bx, bh, bz) in zip(pts[:-1], pts[1:]):
+    for i, ((ax, ah, az), (bx, bh, bz)) in enumerate(zip(pts[:-1], pts[1:])):
+        if skip is not None and skip[i]:
+            continue          # inside a tunnel: leave the hill alone
         x0 = int((min(ax, bx) - EDGE_M + half) / cell - 0.5)
         x1 = int((max(ax, bx) + EDGE_M + half) / cell - 0.5) + 2
         y0 = int((min(az, bz) - EDGE_M + half) / cell - 0.5)
@@ -93,7 +109,10 @@ def main(route_id, samples=None):
         raise SystemExit("DEM has no-data holes")
     hm = dem - datum
     pts = track_samples(route["points"])
-    hm = carve(hm, half, cell, pts)
+    skip = tunnel_mask(pts, route.get("structures", []))
+    if skip.any():
+        print(f"  tunnels (OpenStreetMap): not carving {skip.sum() * 2:.0f} m of track")
+    hm = carve(hm, half, cell, pts, skip)
     # How much the new ground differs from the old 10 m heightmap (for the log).
     old = np.fromfile(os.path.join(ROOT, terr["heightmap"].replace("res://", "")), dtype=">u2").astype(float)
     on = int(round(math.sqrt(old.size)))
