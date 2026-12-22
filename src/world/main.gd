@@ -22,6 +22,7 @@ var quality := QualityManager.new()
 var captions := Captions.new()
 var perf := PerfOverlay.new()
 var vignette := CabVignette.new()
+var vegetation := Vegetation.new()
 
 
 func _ready() -> void:
@@ -41,7 +42,23 @@ func _ready() -> void:
 	if Game.selected_era == "":
 		_show_route_select()
 		return
+	if dev.has("quality"):
+		Game.settings.quality = dev["quality"]
 	_load_era(Game.selected_era, float(dev.get("start_s", -1.0)))
+	if dev.get("view", "") == "chase":
+		train.toggle_camera()
+	if dev.has("shot"):
+		_screenshot.call_deferred(dev["shot"], float(dev.get("shot_after", "8")))
+
+
+## Developer screenshots: --shot=<file.png> [--shot_after=<seconds>] saves the
+## screen after the world has settled and quits. --view=chase starts in chase view.
+func _screenshot(path: String, after_s: float) -> void:
+	await get_tree().create_timer(after_s).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(path)
+	print("screenshot saved: ", path)
+	get_tree().quit()
 
 
 func _show_route_select() -> void:
@@ -73,6 +90,11 @@ func _load_era(era_id: String, start_s: float) -> void:
 		if info.is_empty():
 			return
 		terrain.build(info, era.ground != "period")
+		vegetation.name = "Vegetation"
+		$World.add_child(vegetation)
+		var t0 := Time.get_ticks_msec()
+		vegetation.build(terrain.ground, track, load(info["aerial"]), float(info["size_m"]))
+		print("vegetation: %d cells in %d ms" % [vegetation.get_child_count(), Time.get_ticks_msec() - t0])
 		cab.datum_m = float(info["datum_m"])
 		if era.scenery_set != "":
 			var sc := Game.load_scenery(era.scenery_set)
@@ -167,7 +189,7 @@ func _dev_args() -> Dictionary:
 	var out := {}
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
-		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug"]:
+		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality"]:
 			if kv[0] == "start_s" and not kv[1].is_valid_float():
 				continue
 			out[kv[0]] = kv[1]

@@ -33,6 +33,25 @@ All from the Library of Congress; resized, cropped and converted to grayscale fo
 | Looking up Chase Creek between Clifton and Metcalf (1903) | `assets/history/loc_2017652838_chase_creek_1903.jpg` | American Stereoscopic Company; copyright 1903 by R. Y. Young. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/2017652838/ | No known restrictions on publication (Library of Congress rights advisory). |
 | Arizona Copper Company office, Clifton | `assets/history/loc_habs_az0326_arizona_copper_office.jpg` | Historic American Buildings Survey. Library of Congress Prints and Photographs Division, https://www.loc.gov/item/az0326/ | No known restrictions on publication (Library of Congress rights advisory). U.S. Government work (HABS). |
 
+## Textures (3D surfaces)
+
+All from [Poly Haven](https://polyhaven.com), released under **CC0** (public domain). Downloaded December 2026 as JPG color, OpenGL normal and roughness maps (2K for terrain, 1K otherwise) into `assets/textures/<id>/`.
+
+| Texture | Authors | Used for | Page |
+|---|---|---|---|
+| Beige Wall 001 | Dimitrios Savva, Rico Cilliers | building stucco | https://polyhaven.com/a/beige_wall_001 |
+| Cliff Side | James Ray Cock, Jenelle van Heerden, Dario Barresi | terrain cliffs | https://polyhaven.com/a/cliff_side |
+| Corrugated Iron 02 | Jenelle van Heerden, Sergej Majboroda | roofs, industrial walls | https://polyhaven.com/a/corrugated_iron_02 |
+| Dry Ground Rocks | Rob Tuytel | terrain flats | https://polyhaven.com/a/dry_ground_rocks |
+| Gravel Stones | Amal Kumar | track ballast | https://polyhaven.com/a/gravel_stones |
+| Gravelly Sand | Dario Barresi | terrain sand, platforms | https://polyhaven.com/a/gravelly_sand |
+| Red Laterite Soil Stones | Amal Kumar | terrain red soil | https://polyhaven.com/a/red_laterite_soil_stones |
+| Rock Face | Greg Zaal, Dario Barresi | terrain cliffs | https://polyhaven.com/a/rock_face |
+| Rusty Corrugated Iron | Charlotte Baglioni | industrial roofs | https://polyhaven.com/a/rusty_corrugated_iron |
+| Rusty Metal 02 | Rob Tuytel | rails, rust on vehicles | https://polyhaven.com/a/rusty_metal_02 |
+| Rusty Painted Metal | Amal Kumar | wear on locomotives and cars | https://polyhaven.com/a/rusty_painted_metal |
+| Weathered Brown Planks | Dimitrios Savva, Rico Cilliers | sleepers (ties) | https://polyhaven.com/a/weathered_brown_planks |
+
 ## Audio
 
 | Item | File | Source | License |

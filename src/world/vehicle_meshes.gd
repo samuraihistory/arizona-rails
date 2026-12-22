@@ -16,13 +16,13 @@ const IRON_EDGE := Color("7a6656")
 const RAIL_Y := 0.0
 
 
-static func material() -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo = true
-	m.vertex_color_is_srgb = true
-	m.roughness = 0.75
-	m.metallic = 0.15
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+## Painted metal with wear and rust from CC0 scans (see vehicle.gdshader).
+static func material() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://src/world/shaders/vehicle.gdshader")
+	m.set_shader_parameter("wear_alb", SurfaceTextures.tex("rusty_painted_metal", "diff"))
+	m.set_shader_parameter("wear_nrm", SurfaceTextures.tex("rusty_painted_metal", "nor"))
+	m.set_shader_parameter("rust_alb", SurfaceTextures.tex("rusty_metal_02", "diff"))
 	return m
 
 

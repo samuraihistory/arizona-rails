@@ -6,8 +6,8 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 
 * Godot 4.x (latest stable), GDScript only. No C#.
 * Tests: GUT (Godot Unit Test) for the pure simulation code.
-* Export targets: Web (HTML5, single-threaded export so it runs on itch.io and school Chromebooks) first; desktop later.
-* Performance target: 60 fps on integrated graphics (Chromebook quality preset). Realistic look within that budget. Keep draw calls and texture sizes in check.
+* Export targets: desktop first, with the Forward+ renderer and the full look (decided by Steven, Dec 2026: "forget all the Chromebook stuff, go all out"). The Web build still exports, on the Compatibility renderer, which skips the effects it can't draw.
+* Performance target: 60 fps on a gaming PC at the Ultra preset; High and Low presets for weaker machines. Chromebooks are no longer a target.
 
 ## Commands
 
@@ -40,7 +40,7 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 ## Art and assets
 
 * Plays in the style of Japanese driving sims (driver's-eye cab view, notched controls, precision stops to a timetable). Take the genre's mechanics only: never copy a specific game's UI art, sounds, music, models or name.
-* Realistic-looking scenery, not low-poly. UI palette: dark umber, copper accent `#e08a4a`, verdigris `#4fa391`, parchment `#efe3cc`.
+* Realistic-looking scenery, not low-poly. Surfaces use CC0 photo-scanned PBR textures (Poly Haven, in `assets/textures/`), projected triplanar so meshes built in code need no UVs. UI palette: dark umber, copper accent `#e08a4a`, verdigris `#4fa391`, parchment `#efe3cc`.
 * Models as glTF/GLB, kept small (budget per model set in Milestone 3). CC0 sources preferred (Poly Haven, ambientCG; Kenney/Quaternius for placeholders). Log every third-party asset in `assets/ATTRIBUTION.md`.
 * Terrain from USGS 3DEP elevation data, processed by scripts in `tools/`. Do not hand-sculpt terrain.
 * Fonts: Alegreya SC / Alegreya / Barlow Condensed (OFL), matching the mockup.

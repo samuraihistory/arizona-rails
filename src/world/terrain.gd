@@ -32,6 +32,7 @@ func build(p_info: Dictionary, use_aerial := true) -> void:
 	mat.set_shader_parameter("heightmap", ImageTexture.create_from_image(himg))
 	mat.set_shader_parameter("aerial", load(info["aerial"]))
 	mat.set_shader_parameter("detail", _detail_texture())
+	SurfaceTextures.apply_terrain(mat)
 	mat.set_shader_parameter("use_aerial", use_aerial)
 	mat.set_shader_parameter("size_m", size_m)
 	mat.set_shader_parameter("samples", float(samples))
@@ -71,6 +72,12 @@ func _add_chunk(mesh: Mesh, mat: Material, pos: Vector3, aabb: AABB, begin: floa
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	return mi
+
+
+## Cliffs and ridges cast shadows on the Ultra preset.
+func set_cast_shadows(on: bool) -> void:
+	for mi in _near + _far:
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _grid(size: float, subdiv: int) -> PlaneMesh:

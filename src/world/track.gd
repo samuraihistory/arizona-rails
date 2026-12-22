@@ -11,9 +11,9 @@ const SAMPLE_STEP := 2.0
 
 var gauge := STANDARD_GAUGE      ## from the route data (0.914 for 3-ft narrow gauge)
 
-@export var ballast_color := Color("6b5a4a")
-@export var rail_color := Color("5a5550")
-@export var sleeper_color := Color("3b2a1e")
+@export var ballast_color := Color("e3c9b0")   ## multiplies the gravel texture
+@export var rail_tint := Color("8a7466")
+@export var sleeper_tint := Color("b49a86")
 
 
 ## The track is built in pieces with a view distance, so far-off track costs
@@ -32,11 +32,9 @@ func build(route: Dictionary) -> void:
 		c.queue_free()
 	var bw := BALLAST_W * clampf(gauge / STANDARD_GAUGE, 0.6, 1.0)
 	var half := gauge * 0.5
-	var bed_mat := _mat(Color.WHITE)
-	bed_mat.vertex_color_use_as_albedo = true
-	bed_mat.vertex_color_is_srgb = true
-	bed_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var rail_mat := _mat(rail_color, 0.6)
+	# Ballast: gravel texture tinted warm by the vertex colors (shoulders darker).
+	var bed_mat := SurfaceTextures.triplanar("gravel_stones", 1.1, Color.WHITE, 0.0, true, 0.55)
+	var rail_mat := SurfaceTextures.triplanar("rusty_metal_02", 0.6, rail_tint, 0.55)
 	var a := 0.0
 	while a < length():
 		var b := minf(a + PIECE_M, length())
@@ -126,7 +124,7 @@ func _strip(st: SurfaceTool, frames: Array[Transform3D], offset: float, w: float
 func _add_sleepers() -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3(gauge + 1.15, 0.18, 0.25)
-	box.material = _mat(sleeper_color)
+	box.material = SurfaceTextures.triplanar("weathered_brown_planks", 1.2, sleeper_tint)
 	var a := 0.0
 	while a < length():
 		var b := minf(a + SLEEPER_PIECE_M, length())

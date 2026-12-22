@@ -10,7 +10,7 @@ const MPS_TO_MPH := 2.236936
 
 var _post_mat := _mat(Color("5a5550"))
 var _board_mat := _mat(Color("efe3cc"))
-var _platform_mat := _mat(Color("6e6257"))
+var _platform_mat: Material = SurfaceTextures.triplanar("gravelly_sand", 2.0, Color("c8b8a8"))
 
 
 static func _mat(c: Color) -> StandardMaterial3D:

@@ -3,10 +3,12 @@ extends RefCounted
 ## Player settings, saved to user://settings.json. Values are clamped on load so
 ## a hand-edited or old file can't break the game.
 
-const QUALITIES := ["auto", "chromebook", "desktop"]
+const QUALITIES := ["ultra", "high", "low"]
+## Names saved by earlier versions.
+const OLD_QUALITIES := {"auto": "ultra", "desktop": "high", "chromebook": "low"}
 const UI_SCALES := [1.0, 1.25, 1.5]
 
-var quality := "auto"
+var quality := "ultra"
 var ui_scale := 1.0
 var captions := false
 var music_volume := 0.6
@@ -16,8 +18,11 @@ var show_fps := false
 
 static func from_dict(d: Dictionary) -> Settings:
 	var s := Settings.new()
-	if QUALITIES.has(d.get("quality")):
-		s.quality = d["quality"]
+	var q = d.get("quality")
+	if QUALITIES.has(q):
+		s.quality = q
+	elif OLD_QUALITIES.has(q):
+		s.quality = OLD_QUALITIES[q]
 	var u := float(d.get("ui_scale", 1.0))
 	s.ui_scale = UI_SCALES[0]
 	for v in UI_SCALES:

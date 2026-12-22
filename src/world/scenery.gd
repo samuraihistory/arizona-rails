@@ -42,11 +42,11 @@ func build(data: Dictionary, ground: HeightField) -> void:
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
 			cells[key] = st
 		_add_building(cells[key], poly, float(b["height_m"]), str(b.get("kind", "yes")), int(b.get("osm_id", 0)), ground, _cell_origin(key))
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true      # colors above are written as sRGB
-	mat.roughness = 0.95
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://src/world/shaders/building.gdshader")
+	for slot in [["stucco", "beige_wall_001"], ["metal", "corrugated_iron_02"], ["rust", "rusty_corrugated_iron"]]:
+		mat.set_shader_parameter(slot[0] + "_alb", SurfaceTextures.tex(slot[1], "diff"))
+		mat.set_shader_parameter(slot[0] + "_nrm", SurfaceTextures.tex(slot[1], "nor"))
 	for key in cells:
 		var mi := MeshInstance3D.new()
 		mi.mesh = cells[key].commit()
@@ -72,6 +72,9 @@ static func _add_building(st: SurfaceTool, poly: PackedVector2Array, height: flo
 	var industrial := kind in ["industrial", "storage_tank"] or _area(poly) > 1500.0
 	var wall: Color = METALS[seed % METALS.size()] if industrial else WALLS[seed % WALLS.size()]
 	var roof: Color = METAL_ROOFS[(seed / 7) % METAL_ROOFS.size()] if industrial else ROOFS[(seed / 7) % ROOFS.size()]
+	# Alpha tells the shader which texture to use: stucco (1) or corrugated iron (0.5).
+	wall.a = 0.5 if industrial else 1.0
+	roof.a = wall.a
 	for i in poly.size():
 		var a := poly[i]
 		var b := poly[(i + 1) % poly.size()]

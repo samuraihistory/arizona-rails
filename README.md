@@ -8,7 +8,7 @@ A Godot 4 game about driving trains on Arizona's copper-mining railroads through
 
 ## Run
 
-Needs Godot 4.8 (GL Compatibility renderer) and, for the browser build, its single-threaded web export templates.
+Needs Godot 4.8. The desktop game uses the Forward+ renderer (a graphics card with Vulkan); the browser build uses the Compatibility renderer and needs the single-threaded web export templates. For screenshots: `godot --path . -- --era=baby_gauge --start_s=900 --view=chase --shot=out.png`.
 
 ```
 godot --headless --path . --import       # first time, builds the class cache
