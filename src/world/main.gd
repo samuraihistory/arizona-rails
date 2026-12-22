@@ -62,6 +62,16 @@ func _ready() -> void:
 	if dev.has("clean"):
 		history_card.layer = -100       # screenshots: keep history cards out of the picture
 		history_card.visible = false
+	if dev.has("record"):
+		var rec := RideRecorder.new()
+		rec.main = self
+		rec.out_dir = dev["record"]
+		rec.s_from = float(dev.get("record_from", "0"))
+		rec.s_to = float(dev.get("record_to", "500"))
+		rec.mph = float(dev.get("record_mph", "10"))
+		rec.fps = float(dev.get("record_fps", "24"))
+		add_child(rec)
+		rec.start.call_deferred()
 	if dev.has("shot"):
 		_screenshot.call_deferred(dev["shot"], float(dev.get("shot_after", "8")))
 
@@ -108,7 +118,8 @@ func _load_era(era_id: String, start_s: float) -> void:
 		vegetation.name = "Vegetation"
 		$World.add_child(vegetation)
 		var t0 := Time.get_ticks_msec()
-		vegetation.build(terrain.ground, track, load(info["aerial"]), float(info["size_m"]))
+		vegetation.build(terrain.ground, track, load(info["aerial"]), float(info["size_m"]),
+			float(info["size_m"]) / terrain.chunks_per_side / (terrain.near_subdiv + 1))   # PlaneMesh: subdivisions + 1 segments
 		var tunnels := Tunnels.new()
 		tunnels.name = "Tunnels"
 		$World.add_child(tunnels)
@@ -208,7 +219,8 @@ func _dev_args() -> Dictionary:
 	var out := {}
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
-		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality", "clean"]:
+		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality", "clean",
+				"record", "record_from", "record_to", "record_mph", "record_fps"]:
 			if kv[0] == "start_s" and not kv[1].is_valid_float():
 				continue
 			out[kv[0]] = kv[1]

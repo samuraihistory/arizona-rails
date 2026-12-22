@@ -12,12 +12,14 @@ const CLEAR_M := 4.5            ## keep the roadbed clear
 const NEAR_SPACING_M := 6.0     ## average spacing in the dense set
 const FAR_SPACING_M := 13.0
 const NEAR_VIEW_M := 900.0
-const FAR_VIEW_M := 3500.0
+const FAR_VIEW_M := 2400.0     ## stop before the coarsest terrain mesh begins
 
 var _rng := RandomNumberGenerator.new()
 
 
-func build(ground: HeightField, track: Track, aerial: Texture2D, size_m: float) -> void:
+## near_grid_m: vertex spacing of the terrain mesh drawn at mid distance;
+## distant plants sit on that mesh, not on the full-detail heights, so they don't float.
+func build(ground: HeightField, track: Track, aerial: Texture2D, size_m: float, near_grid_m := 0.0) -> void:
 	for c in get_children():
 		c.queue_free()
 	_rng.seed = 7
@@ -82,7 +84,9 @@ func build(ground: HeightField, track: Track, aerial: Texture2D, size_m: float) 
 				if d < CLEAR_M + 1.6 * sc:          # big shrubs stand farther back from the rails
 					continue
 				var basis := Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(sc, sc * _rng.randf_range(0.8, 1.2), sc))
-				per_kind[kind].append(Transform3D(basis, Vector3(x, h - 0.15, z)))
+				if layer[2] > 0.0 and near_grid_m > 0.0:
+					h = ground.height_on_grid(x, z, near_grid_m)
+				per_kind[kind].append(Transform3D(basis, Vector3(x, h - 0.25, z)))
 			for kind in 3:
 				if per_kind[kind].is_empty():
 					continue

@@ -44,3 +44,22 @@ func height_at(x: float, z: float) -> float:
 	var c := _texel(ix, iy + 1)
 	var d := _texel(ix + 1, iy + 1)
 	return lerpf(lerpf(a, b, fx), lerpf(c, d, fx), fy)
+
+
+## Height as drawn by a terrain mesh whose vertices sit every `spacing` meters
+## (from the -size/2 corner): bilinear between the four nearest vertices.
+## Things placed far away use this so they sit on the coarser mesh drawn there.
+func height_on_grid(x: float, z: float, spacing: float) -> float:
+	var gx := (x + size_m * 0.5) / spacing
+	var gz := (z + size_m * 0.5) / spacing
+	var ix := floorf(gx)
+	var iz := floorf(gz)
+	var fx := gx - ix
+	var fz := gz - iz
+	var x0 := ix * spacing - size_m * 0.5
+	var z0 := iz * spacing - size_m * 0.5
+	var a := height_at(x0, z0)
+	var b := height_at(x0 + spacing, z0)
+	var c := height_at(x0, z0 + spacing)
+	var d := height_at(x0 + spacing, z0 + spacing)
+	return lerpf(lerpf(a, b, fx), lerpf(c, d, fx), fz)
