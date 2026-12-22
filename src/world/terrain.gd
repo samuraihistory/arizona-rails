@@ -2,16 +2,20 @@ class_name Terrain
 extends Node3D
 ## Real terrain from data/terrain/<id>.json: a USGS heightmap displaced in a
 ## shader, draped with aerial imagery. Built from a grid of chunks; each chunk
-## swaps between a detailed and a coarse mesh by distance.
+## swaps between three meshes by distance: one vertex per height sample close
+## to the camera (detail), about 10 m spacing (near), and coarse (far).
 
 @export var chunks_per_side := 16
 @export var near_subdiv := 63
 @export var far_subdiv := 15
 @export var lod_distance := 1600.0
+@export var detail_distance := 900.0
+const MAX_DETAIL_SUBDIV := 255
 
 var info: Dictionary = {}
 var _near: Array = []
 var _far: Array = []
+var _detail: Array = []
 var ground: HeightField          ## CPU heights, for placing scenery
 
 
@@ -41,6 +45,9 @@ func build(p_info: Dictionary, use_aerial := true) -> void:
 
 	var chunk := size_m / chunks_per_side
 	var near := _grid(chunk, near_subdiv)
+	# Close up, one vertex per height sample (2.5 m or finer on rebuilt routes).
+	var detail_subdiv := clampi(roundi(chunk / (size_m / samples)) - 1, near_subdiv, MAX_DETAIL_SUBDIV)
+	var detail: PlaneMesh = _grid(chunk, detail_subdiv) if detail_subdiv > near_subdiv * 1.5 else null
 	var far := _grid(chunk, far_subdiv)
 	var h0 := float(info["height_min_m"])
 	var h1 := float(info["height_max_m"])
@@ -48,11 +55,23 @@ func build(p_info: Dictionary, use_aerial := true) -> void:
 	for j in chunks_per_side:
 		for i in chunks_per_side:
 			var pos := Vector3(-size_m / 2 + (i + 0.5) * chunk, 0, -size_m / 2 + (j + 0.5) * chunk)
-			_near.append(_add_chunk(near, mat, pos, aabb, 0.0, lod_distance))
+			if detail:
+				_detail.append(_add_chunk(detail, mat, pos, aabb, 0.0, detail_distance))
+			_near.append(_add_chunk(near, mat, pos, aabb, detail_distance if detail else 0.0, lod_distance))
 			_far.append(_add_chunk(far, mat, pos, aabb, lod_distance, 0.0))
 
 
 ## Distance at which chunks switch to the coarse mesh (quality presets).
+## Distance at which chunks switch from the per-sample mesh to the near mesh; 0 turns it off.
+func set_detail_distance(m: float) -> void:
+	detail_distance = m
+	for mi in _detail:
+		mi.visibility_range_end = m
+		mi.visible = m > 0.0
+	for mi in _near:
+		mi.visibility_range_begin = m if not _detail.is_empty() else 0.0
+
+
 func set_lod_distance(m: float) -> void:
 	lod_distance = m
 	for mi in _near:
@@ -76,7 +95,7 @@ func _add_chunk(mesh: Mesh, mat: Material, pos: Vector3, aabb: AABB, begin: floa
 
 ## Cliffs and ridges cast shadows on the Ultra preset.
 func set_cast_shadows(on: bool) -> void:
-	for mi in _near + _far:
+	for mi in _detail + _near + _far:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 

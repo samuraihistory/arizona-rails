@@ -8,13 +8,13 @@ extends Node
 
 const PRESETS := {
 	"ultra": {"render_scale": 1.0, "msaa": Viewport.MSAA_4X, "shadows": true, "shadow_m": 1500.0,
-		"terrain_shadows": true, "terrain_lod_m": 2500.0, "far_m": 15000.0, "scenery_m": 9000.0,
+		"terrain_shadows": true, "terrain_detail_m": 1100.0, "terrain_lod_m": 2500.0, "far_m": 15000.0, "scenery_m": 9000.0,
 		"ssao": true, "ssil": true, "glow": true, "volumetric": true},
 	"high": {"render_scale": 1.0, "msaa": Viewport.MSAA_2X, "shadows": true, "shadow_m": 600.0,
-		"terrain_shadows": true, "terrain_lod_m": 1800.0, "far_m": 11000.0, "scenery_m": 6000.0,
+		"terrain_shadows": true, "terrain_detail_m": 600.0, "terrain_lod_m": 1800.0, "far_m": 11000.0, "scenery_m": 6000.0,
 		"ssao": true, "ssil": false, "glow": true, "volumetric": false},
 	"low": {"render_scale": 0.75, "msaa": Viewport.MSAA_DISABLED, "shadows": false, "shadow_m": 200.0,
-		"terrain_shadows": false, "terrain_lod_m": 900.0, "far_m": 5000.0, "scenery_m": 2000.0,
+		"terrain_shadows": false, "terrain_detail_m": 0.0, "terrain_lod_m": 900.0, "far_m": 5000.0, "scenery_m": 2000.0,
 		"ssao": false, "ssil": false, "glow": false, "volumetric": false},
 }
 
@@ -62,6 +62,7 @@ func apply(preset: String) -> void:
 	env.volumetric_fog_sky_affect = 0.0
 	var terrain: Terrain = main.get_node("World/Terrain")
 	terrain.set_lod_distance(p["terrain_lod_m"])
+	terrain.set_detail_distance(p["terrain_detail_m"])
 	terrain.set_cast_shadows(p["terrain_shadows"])
 	var scenery: Node3D = main.get_node("World/Scenery")
 	for mi in scenery.get_children():

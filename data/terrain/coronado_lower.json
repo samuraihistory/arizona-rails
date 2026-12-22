@@ -1,10 +1,10 @@
 {
  "id": "coronado_lower",
  "size_m": 5718.24,
- "samples": 1024,
+ "samples": 4096,
  "datum_m": 1040.0,
- "height_min_m": 0.689,
- "height_max_m": 638.167,
+ "height_min_m": 0.673,
+ "height_max_m": 638.25,
  "heightmap": "res://assets/terrain/coronado_lower_height.bin",
  "heightmap_format": "uint16 big-endian, row 0 = north edge, scaled between height_min_m and height_max_m; sample i is centered at -size_m/2 + (i + 0.5) * size_m / samples",
  "aerial": "res://assets/terrain/coronado_lower_aerial.jpg",
@@ -31,5 +31,6 @@
    "license": "public domain",
    "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
   }
- ]
+ ],
+ "resolution_note": "1.40 m per sample from 3DEP (best available, lidar where it exists), rebuilt by tools/build_detail_terrain.py with a roadbed bench under the track (5 m core, 25 m blend)."
 }
