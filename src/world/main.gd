@@ -62,6 +62,8 @@ func _ready() -> void:
 	if dev.has("clean"):
 		history_card.layer = -100       # screenshots: keep history cards out of the picture
 		history_card.visible = false
+	if dev.has("ride"):
+		_start_film(dev["ride"])
 	if dev.has("record"):
 		var rec := RideRecorder.new()
 		rec.main = self
@@ -74,6 +76,26 @@ func _ready() -> void:
 		rec.start.call_deferred()
 	if dev.has("shot"):
 		_screenshot.call_deferred(dev["shot"], float(dev.get("shot_after", "8")))
+
+
+var film: VideoRide
+
+
+## Film mode for a ride folder (see VideoRide); the cab camera is used, as the film is a cab view.
+func _start_film(name: String) -> void:
+	var path := VideoRide.find_dir(name)
+	if path == "":
+		push_warning("ride not found: " + name)
+		return
+	film = VideoRide.new()
+	film.world = $World
+	add_child(film)
+	if not film.load_ride(path):
+		film.queue_free()
+		film = null
+		return
+	train.state_changed.connect(func(sim): film.show_at(sim.s))
+	film.show_at(train.sim.s)
 
 
 ## Developer screenshots: --shot=<file.png> [--shot_after=<seconds>] saves the
@@ -220,7 +242,7 @@ func _dev_args() -> Dictionary:
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
 		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality", "clean",
-				"record", "record_from", "record_to", "record_mph", "record_fps"]:
+				"record", "record_from", "record_to", "record_mph", "record_fps", "ride"]:
 			if kv[0] == "start_s" and not kv[1].is_valid_float():
 				continue
 			out[kv[0]] = kv[1]
