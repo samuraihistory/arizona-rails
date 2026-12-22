@@ -10,7 +10,7 @@ func _find(n: Node, prefix: String, out: Array) -> Array:
 
 
 func test_models_load_with_moving_parts():
-	for id in ["hood_unit", "steam_2_8_0", "steam_tank_0_4_0"]:
+	for id in ["hood_unit", "steam_2_8_0", "steam_tank_0_4_0", "tank_car", "ore_car", "ore_car_empty"]:
 		assert_true(VehicleModels.has_model(id), id)
 		var root := VehicleModels.instantiate(id)
 		assert_gt(_find(root, "Wheel_r", []).size(), 1, id + " wheels")
@@ -24,8 +24,8 @@ func test_models_load_with_moving_parts():
 
 func test_every_material_role_is_known():
 	var known := ["Paint", "Seam", "Accent", "Black", "Smokebox", "Red", "Interior", "Floor", "Steel", "Brass", "Grille",
-		"Soot", "Rubber", "Seat", "Gauge", "Coal", "Lamp", "NumberBoard", "Wood", "Glass"]
-	for id in ["hood_unit", "steam_2_8_0", "steam_tank_0_4_0"]:
+		"Soot", "Rubber", "Seat", "Gauge", "Coal", "Lamp", "NumberBoard", "Wood", "Glass", "Ore", "Placard", "Reflector"]
+	for id in ["hood_unit", "steam_2_8_0", "steam_tank_0_4_0", "tank_car", "ore_car", "ore_car_empty"]:
 		var root := VehicleModels.instantiate(id)
 		for mi in _find(root, "", []):
 			if mi is MeshInstance3D:

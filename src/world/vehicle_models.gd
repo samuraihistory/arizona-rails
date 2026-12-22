@@ -9,6 +9,10 @@ const MODELS := {
 	"hood_unit": {"path": "res://assets/models/gp38_2.glb", "paint": Color("4a524d")},
 	"steam_2_8_0": {"path": "res://assets/models/steam_2_8_0.glb", "paint": Color("1f1e1c")},
 	"steam_tank_0_4_0": {"path": "res://assets/models/steam_tank_0_4_0.glb", "paint": Color("2a2f2a")},
+	# cars, keyed by the rolling-stock "model" field
+	"tank_car": {"path": "res://assets/models/tank_car.glb", "paint": Color("202224")},
+	"ore_car": {"path": "res://assets/models/ore_car.glb", "paint": Color("5a3a28")},
+	"ore_car_empty": {"path": "res://assets/models/ore_car_empty.glb", "paint": Color("4a3a2c")},
 }
 
 static var _mats := {}
@@ -79,6 +83,9 @@ static func material(role: String, paint: Color) -> Material:
 		"Seat": m = _std(Color("1c1c20"), 0.8)
 		"Gauge": m = _std(Color("f0ece0"), 0.4)
 		"Coal": m = _std(Color("0b0b0b"), 0.45, 0.2)
+		"Ore": m = SurfaceTextures.triplanar("rock_face", 0.7, Color("b59a86"), 0.0, false, 0.0, true)
+		"Placard": m = _std(Color("d8d4c8"), 0.6)
+		"Reflector": m = _std(Color("e8e0c0"), 0.25, 0.3, 0.3)
 		"Lamp": m = _std(Color("ffe2b0"), 0.2, 0.0, 2.5)
 		"NumberBoard": m = _std(Color("e8e4d8"), 0.5, 0.0, 0.4)
 		"Wood": m = SurfaceTextures.triplanar("weathered_brown_planks", 0.8, Color("b09a88"), 0.0, false, 0.0, true)

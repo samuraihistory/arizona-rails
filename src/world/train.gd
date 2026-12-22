@@ -138,6 +138,9 @@ func _build_consist(spec: LocoSpec) -> void:
 		if is_loco and use_model:
 			node = VehicleModels.instantiate(spec.loco_model)
 			anim = VehicleAnimator.new(node)
+		elif not is_loco and VehicleModels.has_model(spec.car_model):
+			node = VehicleModels.instantiate(spec.car_model)
+			anim = VehicleAnimator.new(node)
 		else:
 			var mi := MeshInstance3D.new()
 			mi.mesh = (lead_mesh if i == 0 else loco_mesh) if is_loco else car_mesh

@@ -160,3 +160,22 @@ def join_static_by_material(keep):
 def export(path):
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True,
                               export_apply=True, export_materials="EXPORT")
+
+
+def wheelset(y, z_axle, r, gauge, name_id, keep, spokes=0, width=0.12):
+    """Two wheels on an axle as one object, pivot on the axle, named for the game's animator."""
+    parts = []
+    for sx in (1, -1):
+        parts += wheel((sx * gauge / 2, y, z_axle), r, width, "Steel", "Black", spokes)
+    parts.append(cyl((0, y, z_axle), r * 0.18, gauge + 0.1, "Steel", "X", 12))
+    o = join(parts, "Wheel_r%04d_%s" % (round(r * 1000), name_id))
+    set_origin(o, (0, y, z_axle))
+    keep.append(o)
+    return o
+
+
+def coupler(y_end, z, s):
+    """Knuckle coupler at one end (s = +1 front, -1 rear)."""
+    box((0, y_end - s * 0.15, z), (0.2, 0.5, 0.15), "Black", 0.02)
+    box((0, y_end + s * 0.12, z), (0.3, 0.18, 0.26), "Black", 0.03)
+    tube([(-0.25, y_end - s * 0.05, z - 0.1), (-0.25, y_end + s * 0.15, z - 0.35)], 0.025, "Rubber")   # air hose
