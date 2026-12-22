@@ -16,6 +16,7 @@ Godot 4 game where players drive trains on Arizona's copper-mining lines through
 * Headless tests: `godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
 * Validate data: `godot --headless --path . -s tools/validate_data.gd`
 * Web export: `godot --headless --path . --export-release "Web" build/web/index.html`
+* Windows export: `godot --headless --path . --export-release "Windows Desktop" build/windows/ArizonaRails.exe`
 
 ## Architecture rules
 
