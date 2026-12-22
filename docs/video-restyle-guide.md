@@ -5,7 +5,7 @@ The game renders the real ride: lidar terrain, the real track, its real curves a
 ## What you get from me
 
 - `chase_creek_test_raw.mp4`: about 2 minutes of the Baby Gauge ride, from 500 m to about 1,040 m up Chase Creek, at 10 mph, 24 fps, 1280×720. Rendered by the game.
-- `clips/clip_01.mp4` … `clip_12.mp4`: the same ride cut into 10-second pieces, since most tools only take short clips.
+- `clips/clip_01.mp4` … `clip_12.mp4`: the same ride cut into 11-second pieces that overlap by 1 second (clip 2 starts 10 seconds in, and so on). The overlap lets the game blend each seam, so a change of light between clips fades instead of jumping. Gemini Omni takes clips of up to 15 seconds.
 - `reference/`: three period photos from the Library of Congress (public domain), to show the AI the place and the time.
 
 ## Which tool feature to use
@@ -18,6 +18,7 @@ Settings, where the tool has them:
 - **Keep structure / motion as high as it goes.** The camera path and the shapes of the hills must stay the same.
 - **Same prompt, same style reference, same seed for every clip,** so the clips match.
 - **Output at 24 fps, same length as the input.** If a tool changes the length, tell me.
+- **Resolution 720p or higher.** The first Gemini test came back at 640×360, which looks soft full-screen; pick 720p or 1080p if the tool offers it.
 
 ## Prompt (copy for every clip)
 
@@ -33,7 +34,9 @@ Saguaros don't grow around Clifton, and the canyon is steep gravel and rock, not
 
 ## What to send back
 
-The restyled clips, named as they came (`clip_01` …). I'll put them back in order, check that each still lines up with the track, and load them into the game's film mode.
+The restyled clips, renamed to match (`clip_01.mp4` … `clip_12.mp4`). I'll check that each still lines up with the track, join them with `tools/join_restyled_clips.py` (which blends the overlaps), and load the result into film mode with `tools/import_ride_video.py`.
+
+**First result (December 2026):** Gemini Omni restyled clip 1 well. The layout matched, the don't-add list held, it kept the clip's length and frame rate, and Steven judged the speed the same as the original. It came back at 640×360.
 
 ## Things to know
 
