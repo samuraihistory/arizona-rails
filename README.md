@@ -18,7 +18,7 @@ godot --headless --path . -s tools/validate_data.gd
 godot --headless --path . --export-release "Web" build/web/index.html
 ```
 
-Locomotive models are built in Blender from scripts (needs Blender 4 with numpy): `blender -b -P tools/models/gp38_2.py -- assets/models/gp38_2.glb` (also `steam_2_8_0.py`, `steam_tank_0_4_0.py`). `tools/models/preview.py` renders quick check images.
+Locomotive models are built in Blender from scripts (needs Blender 4 with numpy): `blender -b -P tools/models/gp38_2.py -- assets/models/gp38_2.glb` (also `steam_2_8_0.py`, `steam_tank_0_4_0.py`). `tools/models/preview.py` renders quick check images. After rebuilding a model, run `godot --headless --path . --import` so the game picks it up.
 
 To rebuild the route and terrain from source data: `pip install -r tools/requirements.txt`, then `python3 tools/build_route.py morenci_mine_railroad`.
 

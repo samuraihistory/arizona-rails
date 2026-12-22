@@ -53,6 +53,9 @@ func _ready() -> void:
 		var pos := Vector3(maxf(l * 0.32, 3.5), maxf(l * 0.15, 1.8), l * 0.18)
 		var target := Vector3(0, maxf(l * 0.08, 0.9), l * 0.45)
 		train.chase_camera.transform = Transform3D(Basis.looking_at(target - pos, Vector3.UP), pos)
+	if dev.has("clean"):
+		history_card.layer = -100       # screenshots: keep history cards out of the picture
+		history_card.visible = false
 	if dev.has("shot"):
 		_screenshot.call_deferred(dev["shot"], float(dev.get("shot_after", "8")))
 
@@ -195,7 +198,7 @@ func _dev_args() -> Dictionary:
 	var out := {}
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
-		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality"]:
+		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality", "clean"]:
 			if kv[0] == "start_s" and not kv[1].is_valid_float():
 				continue
 			out[kv[0]] = kv[1]

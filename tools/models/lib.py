@@ -106,7 +106,12 @@ def wheel(c, r, width, m_tread, m_center, spokes=0, flange=0.025):
     parts.append(cyl((fx, c[1], c[2]), r + flange, width * 0.3, m_tread, "X", 32))
     face_x = c[0] + math.copysign(width * 0.52, c[0] if c[0] != 0 else 1)
     if spokes:
-        parts.append(cyl((face_x, c[1], c[2]), r * 0.82, 0.03, m_center, "X", 32))  # rim face
+        bpy.ops.mesh.primitive_torus_add(major_radius=r * 0.86, minor_radius=0.03, major_segments=32,
+                                          minor_segments=6, location=(face_x, c[1], c[2]))
+        ring = bpy.context.active_object                                     # open rim, spokes show through
+        ring.rotation_euler = (0, math.pi / 2, 0)
+        _apply_xform(ring)
+        parts.append(_finish(ring, m_center, 0, 2, True))
         parts.append(cyl((face_x, c[1], c[2]), r * 0.22, 0.08, m_center, "X", 16))  # hub
         for i in range(spokes):
             a = 2 * math.pi * i / spokes
