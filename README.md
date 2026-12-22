@@ -18,6 +18,8 @@ godot --headless --path . -s tools/validate_data.gd
 godot --headless --path . --export-release "Web" build/web/index.html
 ```
 
+Locomotive models are built in Blender from scripts (needs Blender 4 with numpy): `blender -b -P tools/models/gp38_2.py -- assets/models/gp38_2.glb` (also `steam_2_8_0.py`, `steam_tank_0_4_0.py`). `tools/models/preview.py` renders quick check images.
+
 To rebuild the route and terrain from source data: `pip install -r tools/requirements.txt`, then `python3 tools/build_route.py morenci_mine_railroad`.
 
 To try the web build locally, serve `build/web/` with any static server (e.g. `python3 -m http.server`). For testing, `index.html?era=modern&start_s=3700` skips the menu and starts the train 3,700 m along the line (desktop: `godot --path . -- --era=modern --start_s=3700`). Add `&debug=1` to show the frame rate and draw calls.

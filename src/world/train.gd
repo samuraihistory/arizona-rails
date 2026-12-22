@@ -15,9 +15,9 @@ var audio: TrainAudio
 
 ## Engineer's seat (right side) per locomotive model, in train coordinates (front at z = 0).
 const CAB_EYES := {
-	"hood_unit": Vector3(0.65, 3.55, 3.9),      # behind the short hood
-	"steam_2_8_0": Vector3(0.65, 2.95, 8.7),
-	"steam_tank_0_4_0": Vector3(0.32, 1.95, 3.7),   # looking along the boiler
+	"hood_unit": Vector3(0.95, 3.5, 4.5),       # engineer's seat, behind the short hood
+	"steam_2_8_0": Vector3(0.82, 2.8, 8.75),    # right front window, beside the boiler
+	"steam_tank_0_4_0": Vector3(0.32, 1.95, 3.7),   # looking along the saddle tank
 }
 const TRUCK_FROM_END := 2.8
 
@@ -130,15 +130,23 @@ func _build_consist(spec: LocoSpec) -> void:
 			"ore_car_empty": car_mesh = VehicleMeshes.ore_car_empty(spec.car_length_m, gauge)
 			_: car_mesh = VehicleMeshes.tank_car(spec.car_length_m)
 	var offset := 0.0
+	var use_model := VehicleModels.has_model(spec.loco_model)
 	for i in spec.units + spec.cars:
 		var is_loco := i < spec.units
-		var mi := MeshInstance3D.new()
-		mi.mesh = (lead_mesh if i == 0 else loco_mesh) if is_loco else car_mesh
-		mi.material_override = mat
-		mi.top_level = true
-		add_child(mi)
+		var node: Node3D
+		var anim: VehicleAnimator = null
+		if is_loco and use_model:
+			node = VehicleModels.instantiate(spec.loco_model)
+			anim = VehicleAnimator.new(node)
+		else:
+			var mi := MeshInstance3D.new()
+			mi.mesh = (lead_mesh if i == 0 else loco_mesh) if is_loco else car_mesh
+			mi.material_override = mat
+			node = mi
+		node.top_level = true
+		add_child(node)
 		var length := spec.unit_length_m if is_loco else spec.car_length_m
-		_vehicles.append({"node": mi, "offset": offset, "length": length})
+		_vehicles.append({"node": node, "offset": offset, "length": length, "anim": anim})
 		offset += length + 0.6   # coupler gap
 
 
@@ -157,6 +165,8 @@ func _place() -> void:
 			t.basis = Basis.looking_at(dir, mid.basis.y)
 		t.origin = (pf.origin + pr.origin) / 2.0
 		v["node"].global_transform = track.global_transform * t
+		if v["anim"]:
+			v["anim"].update(sim.s)
 	state_changed.emit(sim)
 
 

@@ -45,8 +45,14 @@ func _ready() -> void:
 	if dev.has("quality"):
 		Game.settings.quality = dev["quality"]
 	_load_era(Game.selected_era, float(dev.get("start_s", -1.0)))
-	if dev.get("view", "") == "chase":
+	if dev.get("view", "") in ["chase", "side"]:
 		train.toggle_camera()
+	if dev.get("view", "") == "side":
+		# Close three-quarter view of the locomotive, for model screenshots.
+		var l := train.sim.spec.unit_length_m
+		var pos := Vector3(maxf(l * 0.32, 3.5), maxf(l * 0.15, 1.8), l * 0.18)
+		var target := Vector3(0, maxf(l * 0.08, 0.9), l * 0.45)
+		train.chase_camera.transform = Transform3D(Basis.looking_at(target - pos, Vector3.UP), pos)
 	if dev.has("shot"):
 		_screenshot.call_deferred(dev["shot"], float(dev.get("shot_after", "8")))
 

@@ -9,6 +9,8 @@ uniform sampler2D wear_nrm : hint_normal, filter_linear_mipmap_anisotropic, repe
 uniform sampler2D rust_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float tile_m = 1.6;
 uniform float rust_amount = 0.35;
+uniform bool use_paint = false;              // models: paint color from here, not vertex colors
+uniform vec4 paint : source_color = vec4(0.3, 0.3, 0.3, 1.0);
 
 varying vec3 op;
 varying vec3 on;
@@ -36,10 +38,10 @@ void fragment() {
 	tz = vec3(tz.xy * 0.6 + n.xy, abs(tz.z) * n.z);
 	vec3 nw = normalize(tx.zyx * w.x + ty.xzy * w.y + tz.xyz * w.z);
 
-	vec3 paint = pow(COLOR.rgb, vec3(2.2));
+	vec3 base = use_paint ? paint.rgb : pow(COLOR.rgb, vec3(2.2));
 	// Keep the scan's light and dark (streaks, chips), not its red color.
 	float grime = clamp(lum(wear) / 0.22, 0.45, 1.35);
-	vec3 col = paint * grime;
+	vec3 col = base * grime;
 	// Rust: where the scan is darkest (chipped paint), more toward the bottom.
 	float low = 1.0 - smoothstep(0.3, 1.8, op.y);
 	float chip = smoothstep(0.12, 0.05, lum(wear));
