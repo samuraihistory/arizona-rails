@@ -47,8 +47,8 @@ for s in (1, -1):
 tube([(-0.55, H - 0.15, 1.08), (0.55, H - 0.15, 1.08)], 0.015, "Black")       # top rim irons
 tube([(-0.55, -H + 0.15, 1.08), (0.55, -H + 0.15, 1.08)], 0.015, "Black")
 for i in range(25):                                                            # ore dust and a few lumps
-    sphere((random.uniform(-0.4, 0.4), random.uniform(-H + 0.35, H - 0.35), 0.58),
-           random.uniform(0.03, 0.07), "Ore", (1, 1, 0.5), 6)
+    rock((random.uniform(-0.4, 0.4), random.uniform(-H + 0.35, H - 0.35), 0.58),
+         random.uniform(0.03, 0.07), "Ore", (1, 1, 0.6), i)
 
 join_static_by_material(keep)
 export(out)

@@ -179,3 +179,17 @@ def coupler(y_end, z, s):
     box((0, y_end - s * 0.15, z), (0.2, 0.5, 0.15), "Black", 0.02)
     box((0, y_end + s * 0.12, z), (0.3, 0.18, 0.26), "Black", 0.03)
     tube([(-0.25, y_end - s * 0.05, z - 0.1), (-0.25, y_end + s * 0.15, z - 0.35)], 0.025, "Rubber")   # air hose
+
+
+def rock(c, r, m, scale=(1, 1, 1), seed=0):
+    """An angular rock: a low-subdivision icosphere, squashed and turned."""
+    import random as _r
+    rng = _r.Random(seed)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r, location=c)
+    o = bpy.context.active_object
+    for v in o.data.vertices:
+        v.co *= rng.uniform(0.75, 1.2)
+    o.scale = scale
+    o.rotation_euler = (rng.uniform(0, 6.3), rng.uniform(0, 6.3), rng.uniform(0, 6.3))
+    _apply_xform(o)
+    return _finish(o, m)

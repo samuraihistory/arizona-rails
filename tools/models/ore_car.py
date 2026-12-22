@@ -69,7 +69,7 @@ for i in range(160):
     hump = (1 - (x / 0.95) ** 2) * (1 - (y / H) ** 4)
     z = 1.75 + 0.35 * hump + random.uniform(-0.05, 0.05)
     r = random.uniform(0.1, 0.2)
-    o = sphere((x, y, z), r, "Ore", (random.uniform(0.8, 1.3), random.uniform(0.8, 1.3), random.uniform(0.6, 0.9)), 8)
+    rock((x, y, z), r, "Ore", (random.uniform(0.8, 1.3), random.uniform(0.8, 1.3), random.uniform(0.6, 0.9)), i)
 box((0, 0, 1.55), (1.9, L - 0.25, 0.5), "Ore")                                 # load below the heap
 
 join_static_by_material(keep)
