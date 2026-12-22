@@ -157,6 +157,8 @@ func _load_era(era_id: String, start_s: float) -> void:
 		placeholder_terrain.build(track)
 	train.state_changed.connect(cab.show_state)
 	train.setup(track, spec, timetable, start_s)
+	if era.film != "" and Game.settings.film and not _dev_args().has("record"):
+		_start_film(era.film)
 	train.audio.caption.connect(captions.say)
 	vignette.camera = train.cab_camera
 	quality.start(Game.settings.quality)

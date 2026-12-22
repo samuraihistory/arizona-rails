@@ -53,6 +53,7 @@ func _ready() -> void:
 	_slider(col, "Music volume", s.music_volume, func(v): s.music_volume = v)
 	_slider(col, "Sound effects volume", s.sfx_volume, func(v): s.sfx_volume = v)
 	_toggle(col, "Show frame rate", s.show_fps, func(v): s.show_fps = v)
+	_toggle(col, "Film mode (where filmed)", s.film, func(v): s.film = v)
 	var note := Label.new()
 	note.text = "Graphics and text size apply from the next screen or run. Esc or O closes."
 	note.add_theme_color_override("font_color", PAPER.darkened(0.35))

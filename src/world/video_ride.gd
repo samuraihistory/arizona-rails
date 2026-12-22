@@ -15,6 +15,7 @@ var s_list := PackedFloat64Array()
 var dir := ""
 var pattern := "frame_%05d.png"
 var _rect := TextureRect.new()
+var _label := Label.new()
 var _cache := {}          ## frame index -> ImageTexture
 var _order: Array = []
 var _shown := -1
@@ -36,6 +37,7 @@ func load_ride(path: String) -> bool:
 	dir = path
 	s_list = PackedFloat64Array(d["s"])
 	pattern = d.get("frame_pattern", "frame_%05d.png")
+	_label.text = d.get("label", "Film mode: rendered from real terrain and track")
 	return s_list.size() > 1
 
 
@@ -46,6 +48,13 @@ func _ready() -> void:
 	_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rect)
+	# Always say what this is: a reconstruction, not historical footage.
+	_label.position = Vector2(12, 8)
+	_label.add_theme_font_size_override("font_size", 14)
+	_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.8))
+	_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_label.add_theme_constant_override("outline_size", 4)
+	add_child(_label)
 	visible = false
 
 

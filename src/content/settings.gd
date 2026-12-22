@@ -14,6 +14,7 @@ var captions := false
 var music_volume := 0.6
 var sfx_volume := 0.9
 var show_fps := false
+var film := true             ## use an era's filmed ride where it has one
 
 
 static func from_dict(d: Dictionary) -> Settings:
@@ -32,12 +33,13 @@ static func from_dict(d: Dictionary) -> Settings:
 	s.music_volume = clampf(float(d.get("music_volume", 0.6)), 0.0, 1.0)
 	s.sfx_volume = clampf(float(d.get("sfx_volume", 0.9)), 0.0, 1.0)
 	s.show_fps = bool(d.get("show_fps", false))
+	s.film = bool(d.get("film", true))
 	return s
 
 
 func to_dict() -> Dictionary:
 	return {"quality": quality, "ui_scale": ui_scale, "captions": captions,
-		"music_volume": music_volume, "sfx_volume": sfx_volume, "show_fps": show_fps}
+		"music_volume": music_volume, "sfx_volume": sfx_volume, "show_fps": show_fps, "film": film}
 
 
 ## Linear 0..1 volume to decibels for an audio bus (0 = silent).

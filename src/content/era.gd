@@ -16,6 +16,7 @@ var palette: Dictionary = {}
 var music: Dictionary = {}    ## {path, title, author, license, url} or empty
 var scenery_set := ""
 var ground := "aerial"       ## "aerial" (today's photo) or "period" (no photo, desert colors)
+var film := ""               ## optional film-mode ride folder name (see VideoRide)
 
 
 static func validate(d: Dictionary) -> PackedStringArray:
@@ -53,4 +54,5 @@ static func from_dict(d: Dictionary) -> Era:
 	e.music = d["music"] if typeof(d["music"]) == TYPE_DICTIONARY else {}
 	e.scenery_set = d["scenery_set"]
 	e.ground = d.get("ground", "aerial")
+	e.film = d.get("film", "")
 	return e

@@ -38,5 +38,6 @@
   "url": "https://opengameart.org/content/desert-loop"
  },
  "ground": "period",
- "needs_check": "Locomotive and cars are placeholders. The run goes uphill with empty cars, the way empties went back to the mines; loaded cars came down. Route follows today's Chase Creek (see the route's needs_check). No period buildings yet."
+ "needs_check": "Locomotive and cars are placeholders. The run goes uphill with empty cars, the way empties went back to the mines; loaded cars came down. Route follows today's Chase Creek (see the route's needs_check). No period buildings yet.",
+ "film": "chase_creek_test"
 }

@@ -27,15 +27,14 @@ func start() -> void:
 	# Let the world settle (shader compile, streaming) before the first frame.
 	train.sim.s = s_from
 	train._place()
-	for i in 30:
+	for i in 4:
 		await RenderingServer.frame_post_draw
 	var frames := []
 	for i in n:
 		var s := s_from + i * step
 		train.sim.s = s
 		train._place()
-		await RenderingServer.frame_post_draw
-		await RenderingServer.frame_post_draw          # the frame drawn after the move
+		await RenderingServer.frame_post_draw          # the frame drawn with the train moved
 		main.get_viewport().get_texture().get_image().save_png("%s/frame_%05d.png" % [out_dir, i])
 		frames.append(snappedf(s, 0.001))
 		if i % 100 == 0:
