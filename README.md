@@ -28,6 +28,8 @@ To try the web build locally, serve `build/web/` with any static server (e.g. `p
 
 History fact-check: pre-check reports in `docs/precheck-baby-gauge.md`, `docs/precheck-loops.md` and `docs/precheck-today.md`; `docs/fact-check-sheet.md` lists every claim with its sources (regenerate with `python3 tools/fact_check_sheet.py`); `python3 tools/mark_verified.py <entry_id>` marks a checked entry and removes its DRAFT label.
 
+Film mode: record a cab ride with `godot --path . --rendering-method gl_compatibility -- --era=baby_gauge --record=<dir> --record_from=500 --record_to=1036 --record_mph=10 --record_fps=12` (PNG frames plus `ride.json`), restyle it with an AI video tool (`docs/video-restyle-guide.md`), then `python3 tools/import_ride_video.py <video> <ride.json> <out_dir>`. An era plays a ride named in its `film` field from `assets/rides/<name>/` or a `rides/<name>/` folder next to the executable.
+
 Timetables: `tools/curve_speed_limits.py <route>` suggests curve speed limits; `godot --headless --path . -s tools/time_run.gd -- <era>` drives an era's timetable on autopilot and prints arrival times.
 
 Track alignment © OpenStreetMap contributors (ODbL). Elevation and imagery: USGS / USDA, public domain. See `assets/ATTRIBUTION.md`.
