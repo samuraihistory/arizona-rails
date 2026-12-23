@@ -66,6 +66,9 @@ func _ready() -> void:
 		history_card.visible = false
 	if dev.has("ride"):
 		_start_film(dev["ride"])
+	if dev.has("autopilot") and train.monitor:
+		# Dev: let the demo driver run the timetable (test drives, frame-rate checks).
+		train.autopilot = AutoDriver.new(train.sim, train.timetable, train.monitor)
 	if dev.has("record"):
 		var rec := RideRecorder.new()
 		rec.main = self
@@ -246,7 +249,7 @@ func _dev_args() -> Dictionary:
 	for a in args:
 		var kv := a.trim_prefix("--").split("=")
 		if kv.size() == 2 and kv[0] in ["era", "start_s", "debug", "shot", "shot_after", "view", "quality", "clean",
-				"record", "record_from", "record_to", "record_mph", "record_fps", "ride"]:
+				"record", "record_from", "record_to", "record_mph", "record_fps", "ride", "autopilot"]:
 			if kv[0] == "start_s" and not kv[1].is_valid_float():
 				continue
 			out[kv[0]] = kv[1]
