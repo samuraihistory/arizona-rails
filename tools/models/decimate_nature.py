@@ -16,9 +16,73 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=src)
 meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 total = sum(len(o.data.polygons) for o in meshes)
+import bmesh, random
+random.seed(1)
+
+
+def thin_leaves(o, keep):
+    """Leaves are many small alpha cards: collapsing them destroys them. Instead
+    delete whole cards at random, keeping `keep` of them, and enlarge the rest
+    about their own centers so the plant still looks full."""
+    leaf_slots = [i for i, m in enumerate(o.data.materials) if m and "leaves" in m.name.lower()]
+    if not leaf_slots:
+        return False
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.faces.ensure_lookup_table()
+    seen, kill = set(), []
+    grow = 1.0 / max(keep, 0.05) ** 0.5
+    for f in bm.faces:
+        if f.material_index not in leaf_slots or f.index in seen:
+            continue
+        island, stack = [], [f]           # one card = faces linked by edges
+        while stack:
+            g = stack.pop()
+            if g.index in seen:
+                continue
+            seen.add(g.index)
+            island.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h.index not in seen and h.material_index == g.material_index:
+                        stack.append(h)
+        if random.random() > keep:
+            kill += island
+        else:
+            verts = {v for g in island for v in g.verts}
+            c = sum((v.co for v in verts), __import__("mathutils").Vector()) / len(verts)
+            for v in verts:
+                v.co = c + (v.co - c) * grow
+    bmesh.ops.delete(bm, geom=list(set(kill)), context="FACES")
+    bm.to_mesh(o.data)
+    bm.free()
+    return True
+
+
 for o in meshes:
     tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
-    ratio = min(1.0, target * (tris / max(total, 1)) / max(tris, 1))
+    budget = target * (tris / max(total, 1))
+    leaves_mi = [i for i, m in enumerate(o.data.materials) if m and "leaves" in m.name.lower()]
+    if leaves_mi:
+        leaf_tris = sum(len(p.vertices) - 2 for p in o.data.polygons if p.material_index in leaves_mi)
+        thin_leaves(o, min(1.0, budget * 0.75 / max(leaf_tris, 1)))
+        tris = sum(len(p.vertices) - 2 for p in o.data.polygons)
+        # Simplify only the branches (collapse would wreck the leaf cards).
+        branch_tris = tris - sum(len(p.vertices) - 2 for p in o.data.polygons if p.material_index in leaves_mi)
+        if branch_tris > budget * 0.25:
+            bpy.ops.object.select_all(action="DESELECT")
+            o.select_set(True)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.mode_set(mode="EDIT")
+            bpy.ops.mesh.select_all(action="DESELECT")
+            for i, m in enumerate(o.data.materials):
+                if i not in leaves_mi:
+                    o.active_material_index = i
+                    bpy.ops.object.material_slot_select()
+            bpy.ops.mesh.decimate(ratio=max(0.02, budget * 0.25 / branch_tris))
+            bpy.ops.object.mode_set(mode="OBJECT")
+        continue
+    ratio = min(1.0, budget / max(tris, 1))
     if ratio < 1.0:
         m = o.modifiers.new("dec", "DECIMATE")
         m.ratio = ratio

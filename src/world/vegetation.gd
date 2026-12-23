@@ -22,16 +22,16 @@ const DIR := "res://assets/models/scatter/"
 ## follows the photo's vegetation, how much it sinks into the ground, shadows.
 ## Budget: the scans are 200-6,000 triangles, so densities are kept low.
 const SETS := [
-	{"models": ["searsia_lucida_0", "searsia_lucida_1", "searsia_lucida_2", "searsia_lucida_3"], "spacing": 13.0,
+	{"models": ["searsia_lucida_0", "searsia_lucida_1", "searsia_lucida_2", "searsia_lucida_3"], "spacing": 10.0,
 		"cell": 125.0, "view": [0.0, 650.0], "scale": [0.7, 1.3], "reach": 650.0, "photo": true, "sink": 0.05, "shadow": true},
 	{"models": ["searsia_lucida_5", "searsia_lucida_6"], "spacing": 15.0, "cell": 500.0,
 		"view": [600.0, 2200.0], "scale": [2.0, 3.2], "reach": 900.0, "photo": true, "sink": 0.05, "shadow": false},
-	{"models": ["wild_rooibos_bush_0", "wild_rooibos_bush_1"], "spacing": 10.0, "cell": 125.0,
-		"view": [0.0, 260.0], "scale": [1.3, 2.3], "reach": 260.0, "photo": true, "sink": 0.05, "shadow": false},
-	{"models": ["namaqualand_boulder_04_0", "namaqualand_boulder_06_0", "namaqualand_boulder_02_0"], "spacing": 40.0,
-		"cell": 250.0, "view": [0.0, 1200.0], "scale": [0.5, 1.6], "reach": 900.0, "photo": false, "sink": 0.2, "shadow": true},
+	{"models": ["searsia_lucida_4", "searsia_lucida_5", "searsia_lucida_6"], "spacing": 8.0, "cell": 125.0,
+		"view": [0.0, 300.0], "scale": [0.8, 1.6], "reach": 300.0, "photo": true, "sink": 0.05, "shadow": false},
+	{"models": ["namaqualand_boulder_04_0", "namaqualand_boulder_06_0", "namaqualand_boulder_02_0"], "spacing": 20.0,
+		"cell": 250.0, "view": [0.0, 1200.0], "scale": [0.4, 1.8], "reach": 700.0, "photo": false, "sink": 0.2, "shadow": true},
 	{"models": ["namaqualand_rocks_01_0", "namaqualand_rocks_01_1", "namaqualand_rocks_01_2", "namaqualand_rocks_01_3"],
-		"spacing": 5.0, "cell": 125.0, "view": [0.0, 130.0], "scale": [1.5, 5.0], "reach": 45.0, "photo": false, "sink": 0.3, "shadow": false},
+		"spacing": 3.2, "cell": 125.0, "view": [0.0, 150.0], "scale": [1.5, 6.0], "reach": 70.0, "photo": false, "sink": 0.3, "shadow": false},
 ]
 
 var _rng := RandomNumberGenerator.new()
@@ -43,6 +43,14 @@ static func _mesh(name: String) -> Mesh:
 	for n in scene.find_children("*", "MeshInstance3D", true, false):
 		found = n.mesh
 		break
+	# Leaf cards: alpha scissor is much cheaper to draw than the imported depth pre-pass.
+	if found:
+		for i in found.get_surface_count():
+			var mat = found.surface_get_material(i)
+			if mat is BaseMaterial3D and mat.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				mat.alpha_scissor_threshold = 0.45
+				mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	scene.free()
 	return found
 

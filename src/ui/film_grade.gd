@@ -7,13 +7,13 @@ extends CanvasLayer
 const SHADER := """
 shader_type canvas_item;
 uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap;
-uniform float desaturate = 0.28;
+uniform float desaturate = 0.22;
 uniform float lift = 0.05;          // raises the blacks, like old film stock
 uniform float fade = 0.92;          // compresses the highlights
-uniform vec3 tint = vec3(1.04, 1.0, 0.9);
+uniform vec3 tint = vec3(1.02, 1.0, 0.95);  // gray-tan, not sepia
 uniform float haze = 0.18;          // soft glow from a blurred copy
 uniform float grain = 0.035;
-uniform float vignette = 0.28;
+uniform float vignette = 0.18;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 

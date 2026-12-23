@@ -46,7 +46,7 @@ uniform vec3 slate : source_color = vec3(0.247, 0.267, 0.278);        // #3F4447
 uniform float band_m = 22.0;
 uniform float band_strength = 0.15;   // poster strata, kept faint (film look)
 uniform float film_desaturate = 0.35; // gray-tan rock like the film reference
-uniform float rubble = 0.45;          // broken rock on the flats
+uniform float rubble = 0.7;           // broken rock on the flats
 
 varying vec3 world_pos;
 varying vec3 world_n;
@@ -118,7 +118,7 @@ void fragment() {
 	float dist = length(p - CAMERA_POSITION_WORLD);
 	float near = 1.0 - smoothstep(detail_fade_m * 0.4, detail_fade_m, dist);
 	float up = n.y;
-	float steep = smoothstep(0.92, 0.70, up);
+	float steep = smoothstep(0.97, 0.80, up);     // rock shows on gentler slopes too (film reference)
 
 	float n2 = texture(detail, p.xz * 0.008).r;     // ~125 m blobs
 	float n3 = texture(detail, p.xz * 0.0013).r;    // ~750 m regions
@@ -182,7 +182,7 @@ void fragment() {
 	}
 
 	// Film grade on the ground itself: less saturated, toward warm gray.
-	col = mix(col, vec3(lum(col)) * vec3(1.05, 1.0, 0.92), film_desaturate);
+	col = mix(col, vec3(lum(col)) * vec3(1.02, 1.0, 0.95), film_desaturate);
 	nw = normalize(mix(n, nw, normal_strength * (0.25 + 0.75 * near)));
 	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
 	ALBEDO = col * (1.0 - baked);
