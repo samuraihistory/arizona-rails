@@ -45,7 +45,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", COPPER)
 	col.add_child(title)
 	var s: Settings = Game.settings
-	_first = _choice(col, "Graphics", ["Ultra (full look)", "High", "Low (older computers)"],
+	_first = _choice(col, "Graphics", ["Auto (picks for this computer)", "Ultra (gaming PC)", "High", "Low (older computers)"],
 		Settings.QUALITIES.find(s.quality), func(i): s.quality = Settings.QUALITIES[i])
 	_choice(col, "Text size (cards, journal, menus)", ["100%", "125%", "150%"], Settings.UI_SCALES.find(s.ui_scale),
 		func(i): s.ui_scale = Settings.UI_SCALES[i])
@@ -54,6 +54,7 @@ func _ready() -> void:
 	_slider(col, "Sound effects volume", s.sfx_volume, func(v): s.sfx_volume = v)
 	_toggle(col, "Show frame rate", s.show_fps, func(v): s.show_fps = v)
 	_toggle(col, "Film mode (where filmed)", s.film, func(v): s.film = v)
+	_toggle(col, "Film look (grade and grain)", s.film_look, func(v): s.film_look = v)
 	var note := Label.new()
 	note.text = "Graphics and text size apply from the next screen or run. Esc or O closes."
 	note.add_theme_color_override("font_color", PAPER.darkened(0.35))

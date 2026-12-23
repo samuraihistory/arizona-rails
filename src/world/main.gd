@@ -23,6 +23,7 @@ var captions := Captions.new()
 var perf := PerfOverlay.new()
 var vignette := CabVignette.new()
 var vegetation := Vegetation.new()
+var film_grade := FilmGrade.new()
 
 
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 	add_child(quality)
 	add_child(captions)
 	add_child(vignette)
+	add_child(film_grade)
 	perf.quality = quality
 	add_child(perf)
 	var dev := _dev_args()

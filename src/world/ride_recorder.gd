@@ -22,6 +22,8 @@ func start() -> void:
 		layer.visible = false
 	main.history_card.layer = -100
 	main.vignette.camera = null             # the cab frame shading is added in the game, not baked in
+	main.film_grade.visible = false
+	main.film_grade.set_process(false)
 	var step := mph * 0.44704 / fps
 	var n := int((s_to - s_from) / step) + 1
 	# Let the world settle (shader compile, streaming) before the first frame.

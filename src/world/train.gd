@@ -21,7 +21,8 @@ const CAB_EYES := {
 }
 const TRUCK_FROM_END := 2.8
 
-var _vehicles: Array = []   ## [{node, offset (m from train front to vehicle front), length}]
+var _vehicles: Array = []
+var _smokes: Array = []      ## StackSmoke on steam engines   ## [{node, offset (m from train front to vehicle front), length}]
 
 @onready var cab_camera: Camera3D = $CabCamera
 @onready var chase_camera: Camera3D = $ChaseCamera
@@ -110,6 +111,7 @@ func _build_consist(spec: LocoSpec) -> void:
 	for v in _vehicles:
 		v["node"].queue_free()
 	_vehicles.clear()
+	_smokes.clear()
 	var mat := VehicleMeshes.material()
 	var gauge := track.gauge
 	var lead_mesh: Mesh
@@ -138,6 +140,12 @@ func _build_consist(spec: LocoSpec) -> void:
 		if is_loco and use_model:
 			node = VehicleModels.instantiate(spec.loco_model)
 			anim = VehicleAnimator.new(node)
+			var stack = VehicleModels.MODELS[spec.loco_model].get("stack")
+			if stack != null:
+				var smoke := StackSmoke.new()
+				smoke.position = stack
+				node.add_child(smoke)
+				_smokes.append(smoke)
 		elif not is_loco and VehicleModels.has_model(spec.car_model):
 			node = VehicleModels.instantiate(spec.car_model)
 			anim = VehicleAnimator.new(node)
@@ -170,6 +178,8 @@ func _place() -> void:
 		v["node"].global_transform = track.global_transform * t
 		if v["anim"]:
 			v["anim"].update(sim.s)
+	for sm in _smokes:
+		sm.set_work(float(maxi(sim.handle, 0)) / maxf(sim.spec.power_notches, 1.0))
 	state_changed.emit(sim)
 
 

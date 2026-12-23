@@ -44,7 +44,9 @@ uniform vec3 terracotta : source_color = vec3(0.651, 0.306, 0.196);   // #A64E32
 uniform vec3 sand_tint : source_color = vec3(0.835, 0.620, 0.408);    // #D59E68
 uniform vec3 slate : source_color = vec3(0.247, 0.267, 0.278);        // #3F4447
 uniform float band_m = 22.0;
-uniform float band_strength = 0.45;
+uniform float band_strength = 0.15;   // poster strata, kept faint (film look)
+uniform float film_desaturate = 0.35; // gray-tan rock like the film reference
+uniform float rubble = 0.45;          // broken rock on the flats
 
 varying vec3 world_pos;
 varying vec3 world_n;
@@ -148,7 +150,11 @@ void fragment() {
 	vec3 soil = texture(soil_alb, p.xz * gs * 0.9).rgb;
 	float w_sand = smoothstep(0.45, 0.7, n2) * (1.0 - smoothstep(0.6, 0.8, n3));
 	float w_soil = smoothstep(0.55, 0.75, n3);
-	vec3 flat_col = mix(mix(ground, sand, w_sand), soil, w_soil) * 0.78;
+	vec3 flat_col = mix(mix(ground, sand, w_sand), soil, w_soil * 0.4) * 0.78;
+	// Broken rock and rubble on the open ground, as in the film reference.
+	vec3 rubble_col = texture(rock_b_alb, p.xz * gs * 0.7).rgb;
+	float w_rubble = rubble * smoothstep(0.35, 0.65, texture(detail, p.xz * 0.05).r);
+	flat_col = mix(flat_col, rubble_col * 0.95, w_rubble);
 	// Darker, rockier patches break up the open ground.
 	flat_col *= mix(0.82, 1.08, smoothstep(0.3, 0.7, texture(detail, p.xz * 0.03).r));
 	vec3 flat_macro = texture(ground_alb, p.xz * ms).rgb;
@@ -175,6 +181,8 @@ void fragment() {
 		baked = photo_light * (1.0 - steep * 0.5);
 	}
 
+	// Film grade on the ground itself: less saturated, toward warm gray.
+	col = mix(col, vec3(lum(col)) * vec3(1.05, 1.0, 0.92), film_desaturate);
 	nw = normalize(mix(n, nw, normal_strength * (0.25 + 0.75 * near)));
 	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
 	ALBEDO = col * (1.0 - baked);

@@ -7,8 +7,9 @@ extends RefCounted
 
 const MODELS := {
 	"hood_unit": {"path": "res://assets/models/gp38_2.glb", "paint": Color("4a524d")},
-	"steam_2_8_0": {"path": "res://assets/models/steam_2_8_0.glb", "paint": Color("1f1e1c")},
-	"steam_tank_0_4_0": {"path": "res://assets/models/steam_tank_0_4_0.glb", "paint": Color("2a2f2a")},
+	# stack: top of the smokestack in model coordinates (forward is -Z)
+	"steam_2_8_0": {"path": "res://assets/models/steam_2_8_0.glb", "paint": Color("1f1e1c"), "stack": Vector3(0, 3.6, -7.45)},
+	"steam_tank_0_4_0": {"path": "res://assets/models/steam_tank_0_4_0.glb", "paint": Color("2a2f2a"), "stack": Vector3(0, 2.27, -2.0)},
 	# cars, keyed by the rolling-stock "model" field
 	"tank_car": {"path": "res://assets/models/tank_car.glb", "paint": Color("202224")},
 	"ore_car": {"path": "res://assets/models/ore_car.glb", "paint": Color("5a3a28")},
