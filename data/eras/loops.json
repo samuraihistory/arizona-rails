@@ -23,10 +23,10 @@
   "loops_deportations_1917"
  ],
  "palette": {
-  "sky_top": "#93aec2",
-  "fog": "#dbb38c",
-  "sky_horizon": "#f0d5b5",
-  "sky_mid": "#dabb8e"
+  "sky_top": "#a2b6c6",
+  "fog": "#d2cbbf",
+  "sky_horizon": "#e4e0d8",
+  "sky_mid": "#cdc8bc"
  },
  "scenery_set": "",
  "ui_skin": "default",

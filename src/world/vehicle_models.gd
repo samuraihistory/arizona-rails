@@ -77,7 +77,7 @@ static func material(role: String, paint: Color) -> Material:
 		"Interior": m = _painted(Color("6f8772"), 0.12)
 		"Floor": m = _painted(Color("3a3836"), 0.5)
 		"Steel": m = _std(Color("7a756f"), 0.35, 0.85)
-		"Brass": m = _std(Color("b5913f"), 0.3, 1.0)
+		"Brass": m = _std(Color("8c6f34"), 0.45, 0.85)       # aged brass, not polished gold
 		"Grille": m = _std(Color("141414"), 0.5, 0.4)
 		"Soot": m = _std(Color("0d0d0d"), 0.9)
 		"Rubber": m = _std(Color("111111"), 0.9)

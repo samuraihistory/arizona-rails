@@ -22,7 +22,7 @@ const DIR := "res://assets/models/scatter/"
 ## follows the photo's vegetation, how much it sinks into the ground, shadows.
 ## Budget: the scans are 200-6,000 triangles, so densities are kept low.
 const SETS := [
-	{"models": ["searsia_lucida_0", "searsia_lucida_1", "searsia_lucida_2", "searsia_lucida_3"], "spacing": 10.0,
+	{"models": ["searsia_lucida_0", "searsia_lucida_1", "searsia_lucida_2", "searsia_lucida_3"], "spacing": 7.5,
 		"cell": 125.0, "view": [0.0, 650.0], "scale": [0.7, 1.3], "reach": 650.0, "photo": true, "sink": 0.05, "shadow": true},
 	{"models": ["searsia_lucida_5", "searsia_lucida_6"], "spacing": 15.0, "cell": 500.0,
 		"view": [600.0, 2200.0], "scale": [2.0, 3.2], "reach": 900.0, "photo": true, "sink": 0.05, "shadow": false},
@@ -110,7 +110,8 @@ func build(ground: HeightField, track: Track, aerial: Texture2D, size_m: float, 
 						var u := clampi(int((x / size_m + 0.5) * img.get_width()), 0, img.get_width() - 1)
 						var v := clampi(int((z / size_m + 0.5) * img.get_height()), 0, img.get_height() - 1)
 						var c: Color = img.get_pixel(u, v)
-						keep *= clampf(0.35 + (c.g - (c.r + c.b) * 0.5) * 9.0 + (0.5 - c.v) * 1.2, 0.0, 1.0)
+						# Today's photo nudges where plants grow, but scrub covers most of the ground.
+						keep *= clampf(0.6 + (c.g - (c.r + c.b) * 0.5) * 6.0 + (0.5 - c.v) * 0.8, 0.0, 1.0)
 				else:
 					keep *= 0.5 + smoothstep(0.2, 0.6, slope)        # rock gathers on slopes and at their feet
 				if _rng.randf() > keep:

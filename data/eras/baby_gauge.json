@@ -23,10 +23,10 @@
   "baby_floods"
  ],
  "palette": {
-  "sky_top": "#98b0c0",
-  "fog": "#ddb58e",
-  "sky_horizon": "#f1d7b7",
-  "sky_mid": "#dcbd90"
+  "sky_top": "#a2b6c6",
+  "fog": "#d2cbbf",
+  "sky_horizon": "#e4e0d8",
+  "sky_mid": "#cdc8bc"
  },
  "scenery_set": "",
  "ui_skin": "default",
@@ -38,6 +38,5 @@
   "url": "https://opengameart.org/content/desert-loop"
  },
  "ground": "period",
- "needs_check": "Locomotive and cars are placeholders. The run goes uphill with empty cars, the way empties went back to the mines; loaded cars came down. Route follows today's Chase Creek (see the route's needs_check). No period buildings yet.",
- "film": "chase_creek_test"
+ "needs_check": "Locomotive and cars are placeholders. The run goes uphill with empty cars, the way empties went back to the mines; loaded cars came down. Route follows today's Chase Creek (see the route's needs_check). No period buildings yet."
 }
